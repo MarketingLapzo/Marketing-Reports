@@ -181,14 +181,13 @@ def red_chart(titulo, key, fmt, pts=False, nota="", extra_html=""):
     for r in R:
         n_ = agg([p for p in nv if p['red'] == r]); o_ = agg([p for p in M["2026-10"] if p['red'] == r])
         s_ = agg([p for p in M["2026-09"] if p['red'] == r])
-        vals[r] = (n_[key], o_[key], s_[key]); extra[r] = (n_, o_)
+        vals[r] = (n_[key], o_[key]); extra[r] = (n_, o_)
     mx = max(max(v) for v in vals.values())
     rows = ""
     for r in R:
-        nvv, ovv, svv = vals[r]
+        nvv, ovv = vals[r]
         sub = f'<div class="vsub">1 de cada {round(extra[r][0]["imp"]/extra[r][0]["it"])}</div>' if key == "t" else ""
         rows += f'''<div class="vg"><div class="vbars">
-        <div class="vb sep"><span>{fmt(svv).replace(" %", "%")}</span><i style="height:{max(1.5,100*svv/mx):.1f}%"></i></div>
         <div class="vb old"><span>{fmt(ovv).replace(" %", "%")}</span><i style="height:{max(1.5,100*ovv/mx):.1f}%"></i></div>
         <div class="vb"><span>{fmt(nvv).replace(" %", "%")}</span><i style="height:{max(1.5,100*nvv/mx):.1f}%;background:{COL[r]}"></i></div></div>
         <div class="vlab">{r}</div>{sub}<div class="vch">{delta(nvv, ovv, pts).replace("subió ", "+").replace("bajó ", "−")}</div></div>'''
@@ -514,7 +513,7 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .rgrid{{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
 .vchart{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px}}
 .vbars{{height:170px;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--line)}}
-.vb{{flex:0 1 28px;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}}
+.vb{{flex:0 1 34px;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}}
 .vb i{{display:block;width:100%;border-radius:4px 4px 0 0}}
 .vb span{{font-size:10px;letter-spacing:-.03em;font-weight:700;white-space:nowrap;margin-bottom:3px;font-variant-numeric:tabular-nums}}
 .vb.old i{{background:light-dark(#B9B5CC,#5A5672)}}.vb.sep i{{background:light-dark(#E6E3F0,#332F48)}}.vb.sep span{{font-weight:400;color:var(--mut)}}.vb.old span{{font-weight:400;color:var(--mut)}}
@@ -614,7 +613,7 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <section class="tab" data-id="portada">
 <h2>Portada y resumen ejecutivo</h2>
 <div class="chap"><span class="chn">1</span>Noviembre en cifras</div><div class="segs res">
-<div class="resh"><p class="ri">Comparativo contra septiembre y octubre completo. Las métricas de impresiones e interacciones incluyen todas las redes. La tasa de interacción también se analiza sin Facebook para distinguir el desempeño de las demás plataformas.</p></div>
+<div class="resh"><p class="ri">Comparativo contra octubre completo. Las métricas de impresiones e interacciones incluyen todas las redes. La tasa de interacción también se analiza sin Facebook para distinguir el desempeño de las demás plataformas.</p></div>
 <div class="rsub">Visibilidad e interacción <span style="text-transform:none;letter-spacing:0;font-weight:500;color:rgba(255,255,255,.6)">· la línea muestra las últimas 8 semanas</span></div>
 <div class="rkpis">
 <div class="rk"><div class="rkl">Impresiones</div><div class="rkrow"><span class="rkv">26,732</span><span class="rkc">↑ +112 %</span></div>{SPK["imp"]}<div class="rks">26,732 en noviembre vs. 12,636 en octubre.</div></div>
@@ -651,8 +650,8 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 {kcard("Interacciones", [("Total","399","381",delta(399,381),"tot")], "Casi igual que octubre, aunque las impresiones se duplicaron.<br>Llegamos a más gente, pero reaccionó la misma cantidad.", '<ul><li><b>Por qué casi no cambió:</b> Facebook sumó 47 interacciones más que en octubre por los virales, y eso compensó que Instagram bajara de 156 a 96.</li><li>Por red: LinkedIn 127 (−2 %) · Instagram 96 (−38 %) · Facebook 76 (+162 %) · TikTok 100 (+49 %).</li><li>Comentarios: 5 (octubre 4). Compartidos: 27 (octubre 56).</li></ul>')}
 {kcard("Tasa de interacción (calidad)", [("Total","1.5 %","3.0 %",delta(1.49,3.02,True),""),("Sin Facebook","3.9 %","3.6 %",delta(3.93,3.60,True),"tot")], "Quien sí vio las piezas reaccionó un poco más.<br>El total baja solo por Facebook.", '<ul><li>La tasa sin Facebook es una comparación analítica para evaluar mejor el desempeño de las demás redes, ya que Facebook genera muchas vistas, pero poca interacción (0.4 %). Sus reels llegan a personas que no necesariamente siguen a Lapzo.</li><li>Al incluir Facebook, la tasa baja porque sus reels sumaron 17,947 vistas con solo 0.4 % de interacción, reduciendo el promedio general.</li><li>Sin Facebook, la tasa sube: nos vio menos gente, pero reaccionó una parte mayor: 1 de cada 25 personas, contra 1 de cada 28 en octubre.</li></ul><p style="margin:10px 0 4px;font-weight:600">Tasa por red:</p><ul><li>LinkedIn: 3.1 % (oct. 2.4 %)</li><li>Instagram: 6.9 % (oct. 6.3 %)</li><li>Facebook: 0.4 % (oct. 1.0 %)</li><li>TikTok: 3.7 % (oct. 3.6 %)</li></ul><p style="margin:10px 0 0">Tasa = interacciones ÷ impresiones × 100.</p>')}
 </div>
-<div class="chap"><span class="chn">4</span>Cada red</div><div class="card"><h3>Por red: septiembre, octubre y noviembre</h3>
-<div class="legend" style="margin:0 0 10px"><span><span class="sw" style="background:conic-gradient(#0A66C2 0 25%,#E1306C 0 50%,#01A86C 0 75%,#1D1B2E 0)"></span>Noviembre (color de cada red)</span><span><span class="sw" style="background:light-dark(#E6E3F0,#332F48)"></span>Septiembre</span><span><span class="sw" style="background:light-dark(#B9B5CC,#5A5672)"></span>Octubre</span><span>El cambio es contra octubre. Septiembre tuvo solo 9 publicaciones.</span></div>
+<div class="chap"><span class="chn">4</span>Cada red</div><div class="card"><h3>Por red: noviembre contra octubre</h3>
+<div class="legend" style="margin:0 0 10px"><span><span class="sw" style="background:conic-gradient(#0A66C2 0 25%,#E1306C 0 50%,#01A86C 0 75%,#1D1B2E 0)"></span>Noviembre (color de cada red)</span><span><span class="sw" style="background:light-dark(#B9B5CC,#5A5672)"></span>Octubre</span><span>Septiembre está en la pestaña 2 · Meses.</span></div>
 <div class="rgrid">{POR_RED}</div>
 </div>
 <div class="chap"><span class="chn">5</span>Contenido</div><div class="card"><h3>Qué contenido funcionó</h3><p class="note" style="margin:0 0 12px">Tasa sin Facebook, 22 piezas de noviembre. La barra violeta es el destacado.</p><div class="rgrid">{CONTENIDO}</div></div>
