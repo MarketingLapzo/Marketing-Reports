@@ -524,6 +524,12 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .alrt1{{font-size:12px;font-weight:700;color:var(--rd);text-transform:uppercase;letter-spacing:.03em}}
 .alrv{{font-size:26px;font-weight:800;color:var(--rd);line-height:1.1;letter-spacing:-.02em}}.alrv small{{font-size:14px;font-weight:600}}
 .alrs{{font-size:13px;color:var(--ink)}}
+.mhead{{font-size:clamp(22px,2.8vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 14px;color:var(--ink)}}
+.mnums{{display:flex;flex-wrap:wrap;gap:12px 40px;margin-bottom:14px}}.mbig{{color:var(--ink);font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1}}.mlab{{font-size:14px;color:var(--mut);margin-top:4px}}
+.mpair{{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
+.mp{{border-radius:14px;padding:14px 18px;color:#fff}}.mp.dark{{background:linear-gradient(135deg,#0F172A,#1E1B4B);box-shadow:0 12px 26px -14px rgba(15,23,42,.8)}}.mp.green{{background:linear-gradient(135deg,#047857,#059669);box-shadow:0 12px 26px -14px rgba(4,120,87,.8)}}
+.mpv{{font-size:clamp(24px,2.8vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}}.mps{{font-size:15px;margin-top:4px}}.mpd{{font-size:12px;opacity:.8;margin-top:6px}}
+.mwarn{{margin-top:12px;font-size:15px;font-weight:600;color:var(--rd)}}
 .narr{{margin:0;font-size:17px;line-height:1.35}}.big2{{font-size:22px;color:var(--vio)}}
 .leadsn{{background:var(--soft);border-radius:14px;padding:16px 20px}}
 .lrow{{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:12px 0}}
@@ -689,12 +695,11 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="lmrow"><span><b>18</b> contactos</span><span class="lfa">→</span><span><b>7</b> leads a Ventas <small>(6 a Julio · 1 a Fer, reescalado a Ricardo Garza)</small></span><span class="lsep">·</span><span><b>1</b> SQL <small>(AI Course Builder)</small></span></div>
 <div class="lmw"><b>3 por contactar</b><br>José Luis Morales (Todo mundo a las 12, 17 nov)<br>Maite Rodríguez (Shamex Consultor, 24 nov)<br>Rubén S. Nava (Siscal, 25 nov)</div></div>
 <div class="meta"><div class="mh">Pauta en Meta Ads · noviembre</div>
-<div class="mtop"><div class="mk"><div class="ml">Inversión total</div><div class="mv">48,024 <small>MXN</small></div><div class="ms">Octubre: 27,491 MXN</div></div>
-<div class="mk"><div class="ml">Costo promedio por resultado</div><div class="mv">222 <small>MXN</small></div><div class="ms">Octubre: 529 MXN · 216 resultados = 168 registros + 48 leads</div></div></div>
-<div class="ml" style="margin-top:14px">Costo real, separado por tipo de campaña</div>
-<div class="msplit"><div class="mc strong"><div class="mct">Campañas de producto</div><div class="mv">960 <small>MXN por lead</small></div><div class="ms">48 leads · 46,090 MXN · octubre: 529 MXN por lead</div><div class="mdet">Universidad corporativa 697 (21) · AI Course Builder 993 (17) · TaaS 1,457 (10)</div></div>
-<div class="mc light"><div class="mct">Campaña webinar</div><div class="mv">11.51 <small>MXN por registro</small></div><div class="ms">168 registros · 1,934 MXN</div><div class="mdet">Registro = se inscribió al webinar del 8 dic. No es un lead de venta: no pidió demo ni cotización.</div></div></div>
-<div class="mbar"><i style="flex:46090"></i><i style="flex:1934"></i></div><div class="ms" style="margin-top:4px">De cada 100 MXN invertidos, 96 fueron a producto y 4 al webinar.</div></div>
+<div class="mhead">Un registro de producto nos cuesta $960, no $222</div>
+<div class="mnums"><div><div class="mbig">$48,024</div><div class="mlab">invertidos en noviembre</div></div><div><div class="mbig">216</div><div class="mlab">registros</div></div><div><div class="mbig">$222</div><div class="mlab">promedio general (octubre $529)</div></div></div>
+<div class="mpair"><div class="mp dark"><div class="mpv">48 registros · $960</div><div class="mps">3 campañas de producto · 96 % del presupuesto</div><div class="mpd">Universidad corporativa $697 (21) · AI Course Builder $993 (17) · TaaS $1,457 (10)</div></div>
+<div class="mp green"><div class="mpv">168 registros · $11.51</div><div class="mps">Webinar gratuito · 83 veces más barato</div><div class="mpd">Inscripción al webinar del 8 dic: no es una solicitud de demo</div></div></div>
+<div class="mwarn">Últimos 7 días (24 al 30 nov): las 3 campañas de producto gastaron $10,979 por solo 4 registros.</div></div>
 <div class="alrt"><div class="alri">!</div><div class="alrb"><div class="alrt1">Contactos de pauta sin atender</div><div class="alrv">82 <small>de 104</small></div><div class="alrs">no tienen primer contacto de Ventas en HubSpot · en los atendidos, la espera promedio fue de 31 h</div></div></div>
 </div>
 
