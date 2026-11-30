@@ -263,15 +263,9 @@ SPK={k:spark([w[k] for w in WK]) for k in ("imp","it","t","seg")}
 def okrc(kr, que, val, meta_txt, pct, nota):
     w = min(pct, 100)
     return f'''<div class="okc2"><div class="okh"><span class="okkr">{kr}</span><span class="okok">✔ Cumplida</span></div><div class="okq">{que}</div><div class="okv">{val} <small>{meta_txt}</small></div><div class="okbar"><i style="width:{w}%"></i></div><div class="okn">{nota}</div></div>'''
-OKRC = (okrc("KR1", "Piezas publicadas", "28", "de 25", 112, "3 más que la meta<br>(22 orgánicas + 6 BOFU)")
-      + okrc("KR3", "Leads de redes", "7", "de 4", 175, "Meta: 1 por semana")
-      + okrc("KR4", "Reporte semanal", "3", "de 3", 100, "Una por semana desde el 10 nov")
-      + '''<div class="okc2 okwide"><div class="okh"><span class="okkr">KR2</span><span class="okok">✔ Cumplida</span></div><div class="okq">Engagement</div>
-<table class="kt"><thead><tr><th></th><th class="num">Nov</th><th class="num">Oct</th><th class="num">Cambio</th></tr></thead><tbody>
-<tr class="tot"><th scope="row">Interacciones</th><td class="num kn">399</td><td class="num">381</td><td class="num"><span class="ch up">▲ +5 %</span></td></tr>
-<tr><th scope="row">Tasa total</th><td class="num kn">1.5 %</td><td class="num">3.0 %</td><td class="num"><span class="ch down">▼ bajó 1.5 pts</span></td></tr>
-<tr class="tot"><th scope="row">Tasa sin Facebook</th><td class="num kn">3.9 %</td><td class="num">3.6 %</td><td class="num"><span class="ch up">▲ subió 0.3 pts</span></td></tr></tbody></table>
-<div class="okn" style="margin-top:6px">La meta es que las interacciones suban: subieron 18 (381 → 399).</div></div>''')
+OKRC = (okrc("KR1", "Piezas publicadas", "28", "de 25", 112, "22 orgánicas + 6 BOFU")
+      + okrc("KR2", "Engagement", "+5 %", "interacciones", 100, '381 → 399 · <span class="ch up">▲ subió 18</span>')
+      + okrc("KR3", "Leads de redes", "7", "de 4", 175, "Meta: 1 por semana"))
 
 # TAB 2 tabla meses
 FOL = {"Facebook": {"2026-09": "+26", "2026-10": "+12", "2026-11": "+50*"}, "Instagram": {"2026-09": "n. d.", "2026-10": "+21", "2026-11": "+32*"}}
@@ -515,11 +509,11 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .lmw{{font-size:12px;color:var(--rd);margin-top:6px}}
 .okgrid{{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}}
 @media(max-width:700px){{.okgrid{{grid-template-columns:1fr}}}}
-.okc2{{background:var(--card);border-radius:12px;padding:12px 14px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35)}}
+.okc2{{background:var(--card);border-radius:12px;padding:10px 12px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35)}}
 .okh{{display:flex;justify-content:space-between;align-items:center}}.okkr{{font-size:11px;font-weight:800;color:#fff;background:var(--vio);border-radius:99px;padding:2px 8px}}
 .okok{{font-size:12px;font-weight:700;color:var(--gr);background:var(--grs);border-radius:99px;padding:2px 8px}}
-.okq{{font-weight:700;font-size:14px;margin-top:8px}}.okv{{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}}.okv small{{font-size:13px;font-weight:600;color:var(--mut)}}
-.okbar{{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0 6px}}.okbar i{{display:block;height:100%;background:linear-gradient(90deg,#4A2AA8,#8B5CF6)}}
+.okq{{font-weight:700;font-size:13px;margin-top:6px}}.okv{{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}}.okv small{{font-size:13px;font-weight:600;color:var(--mut)}}
+.okbar{{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 4px}}.okbar i{{display:block;height:100%;background:linear-gradient(90deg,#4A2AA8,#8B5CF6)}}
 .okn{{font-size:12px;color:var(--mut)}}
 .okwide{{grid-column:1/-1}}.okwide .kt td.kn{{font-size:18px}}
 .narr{{margin:0;font-size:17px;line-height:1.35}}.big2{{font-size:22px;color:var(--vio)}}
@@ -682,7 +676,7 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 </div>
 </div>
 <div class="chap"><span class="chn">2</span>Metas, leads y pauta</div><div class="leadsn">
-<div class="okrs"><div class="cl" style="width:100%">Metas del mes (OKRs) · 4 de 4 cumplidas</div><div class="okgrid">{OKRC}</div></div>
+<div class="okrs"><div class="cl" style="width:100%">Metas del mes (OKRs) · 3 de 3 cumplidas</div><div class="okgrid">{OKRC}</div></div>
 <div class="lmini"><div class="lmt">Leads de redes</div>
 <div class="lmrow"><span><b>18</b> contactos</span><span class="lfa">→</span><span><b>7</b> leads a Ventas <small>(6 a Julio · 1 a Fer, reescalado a Ricardo Garza)</small></span><span class="lsep">·</span><span><b>1</b> SQL <small>(AI Course Builder)</small></span></div>
 <div class="lmw">⚠ 3 por contactar:<br>José Luis Morales (Todo mundo a las 12, 17 nov)<br>Maite Rodríguez (Shamex Consultor, 24 nov)<br>Rubén S. Nava (Siscal, 25 nov)</div></div>
