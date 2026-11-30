@@ -41,6 +41,10 @@ El diseño aprobado está en el lienzo https://claude.ai/artifact/5Fgr9QjJrsWAwQ
 - **Explicaciones en viñetas,** una por red y en el orden de las redes.
 - Mismo corte para todo el reporte; lo que salió después del corte se dice («entra en el siguiente corte»).
 
+## Dónde se ve la página de reportes (30 de noviembre de 2026)
+
+La usuaria ve los reportes en la página privada de Claude «Reportes de redes Lapzo»: https://claude.ai/artifact/3Uxd9Hrrx9rx6uH8DRXqkX. GitHub Pages no está activado en este repo, así que subir a `main` no cambia esa página. Cada vez que se regenera el sitio (al correr la semana, al cerrar el mes o al cambiar el diseño), además de subir a `main` se arma la versión para esa página con `SALIDA=<carpeta temporal> ARTIFACT=1 python3 herramientas/generar_rrss.py` y se vuelve a publicar en ese mismo link con todos sus archivos (`index.html` como página y las demás páginas como archivos). Si no se publica ahí, la usuaria sigue viendo la versión anterior.
+
 ## Chats de reportes con dos repos
 
 En los chats de reportes se abren dos repos, los dos en su rama `main`:
