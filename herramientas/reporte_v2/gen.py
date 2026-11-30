@@ -671,7 +671,7 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <tr><td><span class="dot" style="background:#0A66C2"></span>LinkedIn</td><td class="num">N. D.</td><td class="num">N. D.</td></tr>
 </tbody></table>
 <p class="rfoot">TikTok se comenzó a medir el 8 de noviembre. HubSpot no proporciona el dato de seguidores de LinkedIn.</p></div>
-<div class="rhall"><div class="rsub">Hallazgo del mes</div><p class="hl1"><b>60 %</b><br>de las impresiones vino de 2 reels de Facebook,<br>sin más interacción ni leads orgánicos.</p></div>
+<div class="rhall"><div class="rsub">Hallazgo del mes</div><p class="hl1"><b>60 %</b> de las impresiones vino de 2 reels de Facebook,<br>sin más interacción ni leads orgánicos.</p></div>
 </div>
 </div>
 <div class="chap"><span class="chn">2</span>Metas, leads y pauta</div><div class="leadsn">
