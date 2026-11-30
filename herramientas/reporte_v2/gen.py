@@ -474,6 +474,12 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .rtab td{{padding:8px;border-bottom:1px solid rgba(255,255,255,.12)}}.rtab .num{{text-align:right}}
 .rfoot{{font-size:12px;color:rgba(255,255,255,.7);margin:8px 0 0}}
 .rhall{{background:rgba(255,255,255,.95);color:#1D1B2E;border-radius:14px;padding:4px 18px 16px;box-shadow:0 18px 36px -18px rgba(0,0,0,.5)}}.rhall .rsub{{color:#6E3FD8}}.rhall p{{margin:0;font-size:16px;line-height:1.5}}.rhall .hl1 b{{font-size:30px;letter-spacing:-.02em;margin-right:4px}}.rhall b{{color:#6E3FD8}}
+.lflow{{display:flex;align-items:center;gap:14px;flex-wrap:wrap}}
+.lf{{background:var(--card);border-radius:12px;padding:12px 16px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35);flex:1;min-width:180px}}
+.lfv{{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--vio)}}.lfl{{font-weight:700;margin-top:4px}}.lfs{{font-size:12px;color:var(--mut);margin-top:2px}}
+.lfa{{font-size:26px;color:var(--vio);font-weight:800}}
+.lnote{{margin:10px 0 0;font-size:14px;color:var(--rd);font-weight:600}}
+.lsql{{margin:8px 0 14px;font-size:14px}}.lsql span{{color:var(--mut);font-size:12px}}
 .narr{{margin:0;font-size:17px;line-height:1.35}}.big2{{font-size:22px;color:var(--vio)}}
 .leadsn{{background:var(--soft);border-radius:14px;padding:16px 20px}}
 .lrow{{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:12px 0}}
@@ -633,10 +639,10 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="rhall"><div class="rsub">Hallazgo del mes</div><p class="hl1"><b>60 %</b> de las impresiones vino de 2 reels de Facebook,<br>sin más interacción ni leads orgánicos.</p></div>
 </div>
 </div>
-<div class="chap"><span class="chn">2</span>Leads, pauta y metas</div><div class="leadsn"><p class="narr">Con el community management se registraron <b class="big2">7 leads</b> de 18 contactos en redes.</p>
-<div class="lrow"><div><div class="cv">7 <small>pasados a Ventas</small></div><div class="cs">todos los leads del registro</div></div>
-<div><div class="cv">1 SQL · 1 cliente</div><div class="cs">de los 108 contactos de redes en HubSpot (ambos por anuncio) · demos: Ventas no las registra</div></div>
-<div><div class="cv" style="color:var(--rd)">2 <small>esperando a Ventas</small></div><div class="cs">universidad corporativa (25 nov) y AI Course Builder (2 nov)</div></div></div>
+<div class="chap"><span class="chn">2</span>Leads, pauta y metas</div><div class="leadsn"><div class="lflow"><div class="lf"><div class="lfv">18</div><div class="lfl">contactos en redes</div></div><div class="lfa">→</div><div class="lf"><div class="lfv">7</div><div class="lfl">leads registrados y pasados a Ventas</div><div class="lfs">6 a Julio · 1 reescalado a Fer y Ricardo Garza</div></div></div>
+<p class="lnote">⚠ 2 esperando respuesta de Ventas: universidad corporativa desde el 25 nov y AI Course Builder desde el 2 nov.</p>
+<p class="lsql"><b>1 SQL</b> en todas las campañas de Meta Ads <span>· AI Course Builder 1 · Universidad corporativa 0 · TaaS 0 · Webinar 0 (HubSpot)</span></p>
+
 <div class="cl" style="margin-top:4px">Pauta en Meta Ads</div><div class="lrow">
 <div><div class="cv">48,024 <small>MXN</small></div><div class="cs">invertidos · octubre: 27,491 MXN</div></div>
 <div><div class="cv">222 <small>MXN</small></div><div class="cs">costo promedio por resultado (216): mezcla registros y leads</div></div>
