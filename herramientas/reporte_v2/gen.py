@@ -476,9 +476,9 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .rhall{{background:rgba(255,255,255,.95);color:#1D1B2E;border-radius:14px;padding:4px 18px 16px;box-shadow:0 18px 36px -18px rgba(0,0,0,.5)}}.rhall .rsub{{color:#6E3FD8}}.rhall p{{margin:0;font-size:16px;line-height:1.5}}.rhall .hl1 b{{font-size:30px;letter-spacing:-.02em;margin-right:4px}}.rhall b{{color:#6E3FD8}}
 .lflow{{display:flex;align-items:center;gap:14px;flex-wrap:wrap}}
 .lf{{background:var(--card);border-radius:12px;padding:12px 16px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35);flex:1;min-width:180px}}
-.lfv{{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--vio)}}.lfl{{font-weight:700;margin-top:4px}}.lfs{{font-size:12px;color:var(--mut);margin-top:2px}}
+.lfv{{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--vio)}}.lfl{{font-weight:700;font-size:13px;color:var(--mut);margin-bottom:4px}}.lfs{{font-size:12px;color:var(--mut);margin-top:2px}}
 .lfa{{font-size:26px;color:var(--vio);font-weight:800}}
-.lnote{{margin:10px 0 0;font-size:14px;color:var(--rd);font-weight:600}}
+.lnote{{margin:12px 0 0;font-size:14px;color:var(--rd);line-height:1.6;background:var(--rds);border-radius:10px;padding:10px 14px}}
 .lsql{{margin:8px 0 14px;font-size:14px}}.lsql span{{color:var(--mut);font-size:12px}}
 .meta{{margin:14px 0;border-radius:18px;padding:18px 20px;background:linear-gradient(135deg,rgba(186,230,253,.55),rgba(165,180,252,.35));border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 18px 40px -24px rgba(14,116,144,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
 :root[data-theme=dark] .meta{{background:linear-gradient(135deg,rgba(14,116,144,.35),rgba(67,56,202,.25));border-color:rgba(255,255,255,.12)}}
@@ -654,8 +654,8 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="rhall"><div class="rsub">Hallazgo del mes</div><p class="hl1"><b>60 %</b> de las impresiones vino de 2 reels de Facebook,<br>sin más interacción ni leads orgánicos.</p></div>
 </div>
 </div>
-<div class="chap"><span class="chn">2</span>Leads, pauta y metas</div><div class="leadsn"><div class="lflow"><div class="lf"><div class="lfv">18</div><div class="lfl">contactos en redes</div></div><div class="lfa">→</div><div class="lf"><div class="lfv">7</div><div class="lfl">leads registrados y pasados a Ventas</div><div class="lfs">6 a Julio · 1 reescalado a Fer y Ricardo Garza</div></div></div>
-<p class="lnote">⚠ 2 esperando respuesta de Ventas: universidad corporativa desde el 25 nov y AI Course Builder desde el 2 nov.</p>
+<div class="chap"><span class="chn">2</span>Leads, pauta y metas</div><div class="leadsn"><div class="lflow"><div class="lf"><div class="lfl">Contactos en redes</div><div class="lfv">18</div></div><div class="lfa">→</div><div class="lf"><div class="lfl">Leads registrados y pasados a Ventas</div><div class="lfv">7</div><div class="lfs">6 a Julio<br>1 a Fer (reescalado a Ricardo Garza)</div></div></div>
+<div class="lnote"><b>⚠ 3 por contactar por Ventas</b> (hoja de leads, 30 nov):<br>José Luis Morales · Todo mundo a las 12 · desde el 17 nov<br>Maite Rodríguez · Shamex Consultor · desde el 24 nov<br>Rubén S. Nava · Siscal · desde el 25 nov</div>
 <p class="lsql"><b>1 SQL</b> en todas las campañas de Meta Ads <span>· AI Course Builder 1 · Universidad corporativa 0 · TaaS 0 · Webinar 0 (HubSpot)</span></p>
 
 <div class="meta"><div class="mh">Pauta en Meta Ads · noviembre</div>
