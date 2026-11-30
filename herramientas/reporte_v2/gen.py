@@ -495,10 +495,14 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .mc.light{{background:rgba(255,255,255,.7);border:1px solid rgba(186,230,253,.9)}}.mc.light .mv{{color:#0369A1}}
 :root[data-theme=dark] .mc.light{{background:rgba(255,255,255,.08);border-color:rgba(125,211,252,.3)}}
 .mbar{{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:12px;gap:2px}}.mbar i:first-child{{background:#1D4ED8}}.mbar i:last-child{{background:#7DD3FC}}
+.lmini{{background:var(--card);border-radius:12px;padding:10px 14px;margin-top:14px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35)}}
+.lmt{{font-size:12px;font-weight:700;color:var(--vio);text-transform:uppercase;letter-spacing:.03em}}
+.lmrow{{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;margin-top:4px}}.lmrow b{{font-size:20px;color:var(--vio)}}.lmrow small{{color:var(--mut);font-size:12px}}.lmrow .lfa{{font-size:16px}}.lsep{{color:var(--mut)}}
+.lmw{{font-size:12px;color:var(--rd);margin-top:6px}}
 .narr{{margin:0;font-size:17px;line-height:1.35}}.big2{{font-size:22px;color:var(--vio)}}
 .leadsn{{background:var(--soft);border-radius:14px;padding:16px 20px}}
 .lrow{{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:12px 0}}
-.okrs{{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px}}
+.okrs{{display:flex;flex-wrap:wrap;align-items:center;gap:10px}}
 .okc{{font-size:12px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 10px}}.okc b{{color:var(--ink)}}
 .cierre{{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));background:var(--soft);border-radius:14px;padding:16px 18px}}
 .cl{{font-size:13px;font-weight:600;color:var(--mut)}}
@@ -654,19 +658,20 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="rhall"><div class="rsub">Hallazgo del mes</div><p class="hl1"><b>60 %</b> de las impresiones vino de 2 reels de Facebook,<br>sin más interacción ni leads orgánicos.</p></div>
 </div>
 </div>
-<div class="chap"><span class="chn">2</span>Leads, pauta y metas</div><div class="leadsn"><div class="lflow"><div class="lf"><div class="lfl">Contactos en redes</div><div class="lfv">18</div></div><div class="lfa">→</div><div class="lf"><div class="lfl">Leads registrados y pasados a Ventas</div><div class="lfv">7</div><div class="lfs">6 a Julio<br>1 a Fer (reescalado a Ricardo Garza)</div></div></div>
-<div class="lnote"><b>⚠ 3 por contactar por Ventas</b> (hoja de leads, 30 nov):<br>José Luis Morales · Todo mundo a las 12 · desde el 17 nov<br>Maite Rodríguez · Shamex Consultor · desde el 24 nov<br>Rubén S. Nava · Siscal · desde el 25 nov</div>
-<p class="lsql"><b>1 SQL</b> en todas las campañas de Meta Ads <span>· AI Course Builder 1 · Universidad corporativa 0 · TaaS 0 · Webinar 0 (HubSpot)</span></p>
-
+<div class="chap"><span class="chn">2</span>Metas, leads y pauta</div><div class="leadsn">
+<div class="okrs"><div class="cl" style="width:100%">Metas del mes (OKRs)</div>{GAUGES}<span class="okc">Webinar 8 dic <b>168 registros</b></span><span class="okc">KR6 por red: arranca en diciembre</span></div>
+<div class="lmini"><div class="lmt">Leads de redes</div>
+<div class="lmrow"><span><b>18</b> contactos</span><span class="lfa">→</span><span><b>7</b> leads a Ventas <small>(6 a Julio · 1 a Fer, reescalado a Ricardo Garza)</small></span><span class="lsep">·</span><span><b>1</b> SQL <small>(AI Course Builder)</small></span></div>
+<div class="lmw">⚠ 3 por contactar: José Luis Morales (Todo mundo a las 12, 17 nov) · Maite Rodríguez (Shamex Consultor, 24 nov) · Rubén S. Nava (Siscal, 25 nov)</div></div>
 <div class="meta"><div class="mh">Pauta en Meta Ads · noviembre</div>
 <div class="mtop"><div class="mk"><div class="ml">Inversión total</div><div class="mv">48,024 <small>MXN</small></div><div class="ms">Octubre: 27,491 MXN</div></div>
-<div class="mk"><div class="ml">Costo promedio por resultado</div><div class="mv">222 <small>MXN</small></div><div class="ms">Octubre: 529 MXN · 216 resultados (registros + leads)</div></div></div>
+<div class="mk"><div class="ml">Costo promedio por resultado</div><div class="mv">222 <small>MXN</small></div><div class="ms">Octubre: 529 MXN · 216 resultados = 168 registros + 48 leads</div></div></div>
 <div class="ml" style="margin-top:14px">Costo real, separado por tipo de campaña</div>
 <div class="msplit"><div class="mc strong"><div class="mct">Campañas de producto</div><div class="mv">960 <small>MXN por lead</small></div><div class="ms">48 leads · 46,090 MXN · octubre: 529 MXN por lead</div><div class="mdet">Universidad corporativa 697 (21) · AI Course Builder 993 (17) · TaaS 1,457 (10)</div></div>
-<div class="mc light"><div class="mct">Campaña webinar</div><div class="mv">11.51 <small>MXN por registro</small></div><div class="ms">168 registros · 1,934 MXN</div><div class="mdet">Webinar «Registro de jornada 2027», 8 dic</div></div></div>
+<div class="mc light"><div class="mct">Campaña webinar</div><div class="mv">11.51 <small>MXN por registro</small></div><div class="ms">168 registros · 1,934 MXN</div><div class="mdet">Registro = se inscribió al webinar del 8 dic. No es un lead de venta: no pidió demo ni cotización.</div></div></div>
 <div class="mbar"><i style="flex:46090"></i><i style="flex:1934"></i></div><div class="ms" style="margin-top:4px">De cada 100 MXN invertidos, 96 fueron a producto y 4 al webinar.</div></div>
 <div class="alert" style="margin:0 0 12px">⚠ 82 de 104 contactos de pauta sin primer contacto de Ventas (31 h de espera promedio en los atendidos).</div>
-<div class="okrs"><div class="cl" style="width:100%">Metas del mes (OKRs)</div>{GAUGES}<span class="okc">Webinar 8 dic <b>168 registros</b></span><span class="okc">KR6 por red: arranca en diciembre</span></div></div>
+</div>
 
 <div class="chap"><span class="chn">3</span>Números del mes contra octubre</div><div class="grid g2">
 {kcard("Piezas publicadas", [("Únicas (orgánicas)","22","19",delta(22,19),""),("Anuncios BOFU","6","5",delta(6,5),""),("Total","28","24",delta(28,24),"tot")], "Se publicó más: 4 piezas más que en octubre y arriba de la meta de 25.<br>Se rediseñaron y crearon piezas para TaaS.", "")}
