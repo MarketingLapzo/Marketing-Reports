@@ -127,13 +127,15 @@ section[data-id=portada] .card>h3{background:linear-gradient(90deg,#4A2AA8,#8B5C
 .lmt{font-size:12px;font-weight:700;color:var(--vio);text-transform:uppercase;letter-spacing:.03em}
 .lmrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;margin-top:4px}.lmrow b{font-size:20px;color:var(--vio)}.lmrow small{color:var(--mut);font-size:12px}.lmrow .lfa{font-size:16px}.lsep{color:var(--mut)}
 .lmw{font-size:12px;color:var(--rd);margin-top:6px}
-.okgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));width:100%}
+.okgrid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+@media(max-width:700px){.okgrid{grid-template-columns:1fr}}
 .okc2{background:var(--card);border-radius:12px;padding:12px 14px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35)}
 .okh{display:flex;justify-content:space-between;align-items:center}.okkr{font-size:11px;font-weight:800;color:#fff;background:var(--vio);border-radius:99px;padding:2px 8px}
 .okok{font-size:12px;font-weight:700;color:var(--gr);background:var(--grs);border-radius:99px;padding:2px 8px}
 .okq{font-weight:700;font-size:14px;margin-top:8px}.okv{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.okv small{font-size:13px;font-weight:600;color:var(--mut)}
 .okbar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0 6px}.okbar i{display:block;height:100%;background:linear-gradient(90deg,#4A2AA8,#8B5CF6)}
 .okn{font-size:12px;color:var(--mut)}
+.okwide{grid-column:1/-1}.okwide .kt td.kn{font-size:18px}
 .narr{margin:0;font-size:17px;line-height:1.35}.big2{font-size:22px;color:var(--vio)}
 .leadsn{background:var(--soft);border-radius:14px;padding:16px 20px}
 .lrow{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:12px 0}
@@ -294,7 +296,12 @@ footer{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px so
 </div>
 </div>
 <div class="chap"><span class="chn">2</span>Metas, leads y pauta</div><div class="leadsn">
-<div class="okrs"><div class="cl" style="width:100%">Metas del mes (OKRs) · 4 de 4 cumplidas</div><div class="okgrid"><div class="okc2"><div class="okh"><span class="okkr">KR1</span><span class="okok">✔ Cumplida</span></div><div class="okq">Piezas publicadas</div><div class="okv">28 <small>de 25</small></div><div class="okbar"><i style="width:100%"></i></div><div class="okn">3 más que la meta<br>(22 orgánicas + 6 BOFU)</div></div><div class="okc2"><div class="okh"><span class="okkr">KR3</span><span class="okok">✔ Cumplida</span></div><div class="okq">Leads de redes</div><div class="okv">7 <small>de 4</small></div><div class="okbar"><i style="width:100%"></i></div><div class="okn">Meta: 1 por semana</div></div><div class="okc2"><div class="okh"><span class="okkr">KR4</span><span class="okok">✔ Cumplida</span></div><div class="okq">Reporte semanal</div><div class="okv">3 <small>de 3</small></div><div class="okbar"><i style="width:100%"></i></div><div class="okn">Una por semana desde el 10 nov</div></div><div class="okc2"><div class="okh"><span class="okkr">KR2</span><span class="okok">✔ Cumplida</span></div><div class="okq">Engagement</div><div class="okv">+5 % <small>de crecimiento</small></div><div class="okbar"><i style="width:100%"></i></div><div class="okn">Octubre <b>381</b> → noviembre <b>399</b> interacciones<br><span class="ch up">▲ subió 18</span> (18 ÷ 381 = 4.7 %, redondeado a 5 %)</div></div></div></div>
+<div class="okrs"><div class="cl" style="width:100%">Metas del mes (OKRs) · 4 de 4 cumplidas</div><div class="okgrid"><div class="okc2"><div class="okh"><span class="okkr">KR1</span><span class="okok">✔ Cumplida</span></div><div class="okq">Piezas publicadas</div><div class="okv">28 <small>de 25</small></div><div class="okbar"><i style="width:100%"></i></div><div class="okn">3 más que la meta<br>(22 orgánicas + 6 BOFU)</div></div><div class="okc2"><div class="okh"><span class="okkr">KR3</span><span class="okok">✔ Cumplida</span></div><div class="okq">Leads de redes</div><div class="okv">7 <small>de 4</small></div><div class="okbar"><i style="width:100%"></i></div><div class="okn">Meta: 1 por semana</div></div><div class="okc2"><div class="okh"><span class="okkr">KR4</span><span class="okok">✔ Cumplida</span></div><div class="okq">Reporte semanal</div><div class="okv">3 <small>de 3</small></div><div class="okbar"><i style="width:100%"></i></div><div class="okn">Una por semana desde el 10 nov</div></div><div class="okc2 okwide"><div class="okh"><span class="okkr">KR2</span><span class="okok">✔ Cumplida</span></div><div class="okq">Engagement</div>
+<table class="kt"><thead><tr><th></th><th class="num">Nov</th><th class="num">Oct</th><th class="num">Cambio</th></tr></thead><tbody>
+<tr class="tot"><th scope="row">Interacciones</th><td class="num kn">399</td><td class="num">381</td><td class="num"><span class="ch up">▲ +5 %</span></td></tr>
+<tr><th scope="row">Tasa total</th><td class="num kn">1.5 %</td><td class="num">3.0 %</td><td class="num"><span class="ch down">▼ bajó 1.5 pts</span></td></tr>
+<tr class="tot"><th scope="row">Tasa sin Facebook</th><td class="num kn">3.9 %</td><td class="num">3.6 %</td><td class="num"><span class="ch up">▲ subió 0.3 pts</span></td></tr></tbody></table>
+<div class="okn" style="margin-top:6px">La meta es que las interacciones suban: subieron 18 (381 → 399).</div></div></div></div>
 <div class="lmini"><div class="lmt">Leads de redes</div>
 <div class="lmrow"><span><b>18</b> contactos</span><span class="lfa">→</span><span><b>7</b> leads a Ventas <small>(6 a Julio · 1 a Fer, reescalado a Ricardo Garza)</small></span><span class="lsep">·</span><span><b>1</b> SQL <small>(AI Course Builder)</small></span></div>
 <div class="lmw">⚠ 3 por contactar:<br>José Luis Morales (Todo mundo a las 12, 17 nov)<br>Maite Rodríguez (Shamex Consultor, 24 nov)<br>Rubén S. Nava (Siscal, 25 nov)</div></div>

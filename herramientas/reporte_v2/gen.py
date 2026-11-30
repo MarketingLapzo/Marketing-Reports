@@ -266,7 +266,12 @@ def okrc(kr, que, val, meta_txt, pct, nota):
 OKRC = (okrc("KR1", "Piezas publicadas", "28", "de 25", 112, "3 más que la meta<br>(22 orgánicas + 6 BOFU)")
       + okrc("KR3", "Leads de redes", "7", "de 4", 175, "Meta: 1 por semana")
       + okrc("KR4", "Reporte semanal", "3", "de 3", 100, "Una por semana desde el 10 nov")
-      + okrc("KR2", "Engagement", "+5 %", "de crecimiento", 100, 'Octubre <b>381</b> → noviembre <b>399</b> interacciones<br><span class="ch up">▲ subió 18</span> (18 ÷ 381 = 4.7 %, redondeado a 5 %)'))
+      + '''<div class="okc2 okwide"><div class="okh"><span class="okkr">KR2</span><span class="okok">✔ Cumplida</span></div><div class="okq">Engagement</div>
+<table class="kt"><thead><tr><th></th><th class="num">Nov</th><th class="num">Oct</th><th class="num">Cambio</th></tr></thead><tbody>
+<tr class="tot"><th scope="row">Interacciones</th><td class="num kn">399</td><td class="num">381</td><td class="num"><span class="ch up">▲ +5 %</span></td></tr>
+<tr><th scope="row">Tasa total</th><td class="num kn">1.5 %</td><td class="num">3.0 %</td><td class="num"><span class="ch down">▼ bajó 1.5 pts</span></td></tr>
+<tr class="tot"><th scope="row">Tasa sin Facebook</th><td class="num kn">3.9 %</td><td class="num">3.6 %</td><td class="num"><span class="ch up">▲ subió 0.3 pts</span></td></tr></tbody></table>
+<div class="okn" style="margin-top:6px">La meta es que las interacciones suban: subieron 18 (381 → 399).</div></div>''')
 
 # TAB 2 tabla meses
 FOL = {"Facebook": {"2026-09": "+26", "2026-10": "+12", "2026-11": "+50*"}, "Instagram": {"2026-09": "n. d.", "2026-10": "+21", "2026-11": "+32*"}}
@@ -508,13 +513,15 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .lmt{{font-size:12px;font-weight:700;color:var(--vio);text-transform:uppercase;letter-spacing:.03em}}
 .lmrow{{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;margin-top:4px}}.lmrow b{{font-size:20px;color:var(--vio)}}.lmrow small{{color:var(--mut);font-size:12px}}.lmrow .lfa{{font-size:16px}}.lsep{{color:var(--mut)}}
 .lmw{{font-size:12px;color:var(--rd);margin-top:6px}}
-.okgrid{{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));width:100%}}
+.okgrid{{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}}
+@media(max-width:700px){{.okgrid{{grid-template-columns:1fr}}}}
 .okc2{{background:var(--card);border-radius:12px;padding:12px 14px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35)}}
 .okh{{display:flex;justify-content:space-between;align-items:center}}.okkr{{font-size:11px;font-weight:800;color:#fff;background:var(--vio);border-radius:99px;padding:2px 8px}}
 .okok{{font-size:12px;font-weight:700;color:var(--gr);background:var(--grs);border-radius:99px;padding:2px 8px}}
 .okq{{font-weight:700;font-size:14px;margin-top:8px}}.okv{{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}}.okv small{{font-size:13px;font-weight:600;color:var(--mut)}}
 .okbar{{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0 6px}}.okbar i{{display:block;height:100%;background:linear-gradient(90deg,#4A2AA8,#8B5CF6)}}
 .okn{{font-size:12px;color:var(--mut)}}
+.okwide{{grid-column:1/-1}}.okwide .kt td.kn{{font-size:18px}}
 .narr{{margin:0;font-size:17px;line-height:1.35}}.big2{{font-size:22px;color:var(--vio)}}
 .leadsn{{background:var(--soft);border-radius:14px;padding:16px 20px}}
 .lrow{{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:12px 0}}
