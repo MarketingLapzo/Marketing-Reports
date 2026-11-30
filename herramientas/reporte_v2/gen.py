@@ -729,9 +729,9 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="crb"><div class="crl"><span>Gasto</span><div class="crt"><i class="g" style="width:4.0%"></i></div><em>4 % · $1,934</em></div>
 <div class="crl"><span>Registros</span><div class="crt"><i class="r" style="width:77.8%"></i></div><em>78 % · 168</em></div></div>
 <div class="crc"><b>$11.51</b><small>por registro</small><small class="c7">7 días: 168 reg. · $1,946</small></div></div></div>
-<p class="ms" style="margin-top:6px">Barra gris: parte del gasto. Barra de color: parte de los registros. Si el gasto es mucho más largo que los registros, la campaña sale cara.</p>
+<p class="ms" style="margin-top:6px">Barra gris: parte del gasto. Barra de color: parte de los registros. Si el gasto es mucho más largo que los registros, el costo de la campaña es elevado.</p>
 <div class="mwarn">Últimos 7 días (24 al 30 nov): las 3 campañas de producto gastaron $10,979 por solo 4 registros.</div></div>
-<div class="alrt"><div class="alri">!</div><div class="alrb"><div class="alrt1">Contactos de pauta sin atender</div><div class="alrv">82 <small>de 104</small></div><div class="alrs">no tienen primer contacto de Ventas en HubSpot · en los atendidos, la espera promedio fue de 31 h</div></div></div>
+<div class="alrt"><div class="alri">!</div><div class="alrb"><div class="alrt1">Contactos de producto sin primer contacto de Ventas (SDR) · HubSpot</div><div class="alrv">5 <small>de 27</small></div><div class="alrs">AI Course Builder 3 · universidad corporativa 1 · TaaS 1. Los otros 22 sí tienen primer contacto; esperaron 31 h en promedio.<br><span style="color:var(--mut)">Los 77 registros al webinar no se cuentan aquí: no se asignan a Ventas.</span></div></div></div>
 </div>
 
 <div class="chap"><span class="chn">3</span>Números del mes contra octubre</div><div class="grid g2">
