@@ -7,7 +7,7 @@ explícale todo en español, sin jerga técnica, y encárgate tú de Git.
 
 | Red | Fuente | Nota |
 |---|---|---|
-| **LinkedIn** | **HubSpot** (Social) | Nunca desde Metricool (ahí requiere plan de pago). HubSpot no da clics ni seguidores: márcalos como "no disponible". |
+| **LinkedIn** | **HubSpot** (Social) para las cifras por post; **Metricool** para lo que HubSpot no da | Impresiones, reacciones, comentarios y compartidos por post salen siempre de HubSpot, para que la comparación con septiembre y octubre siga pareja. Desde el 30 nov 2026 LinkedIn está conectado en Metricool (marca go_lapzo): de ahí salen solo seguidores (totales y nuevos), clics, tipo de post, video (reproducciones y tiempo visto) y perfil de seguidores (industria, nivel, tamaño de empresa, función, país), marcados «de Metricool». Si Metricool no tiene un dato, se marca "no disponible". |
 | **Instagram, Facebook, TikTok** | **Metricool** (conector MCP) | Si Metricool no está conectado, avisa y pide conectarlo en claude.ai → Connectors y abrir un chat nuevo. No uses otra fuente en su lugar. Si Metricool sí está conectado pero le falta un dato o una publicación que HubSpot sí tiene (por ejemplo, comentarios y compartidos de reels de Facebook o historias), complétalo con HubSpot y márcalo en el reporte como «de HubSpot». Lo mismo si Metricool se queda atrás en una publicación (no se ha actualizado y da una cifra mucho menor que HubSpot, por ejemplo menos de la mitad o 0): usa la de HubSpot, márcala «de HubSpot» y anota en el reporte qué pasó. Las diferencias pequeñas en reels de Facebook no cuentan: Metricool da reproducciones y HubSpot impresiones. |
 | **Meta Ads (pagado)** | Conector de Facebook Ads | |
 
