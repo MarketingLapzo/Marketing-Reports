@@ -264,7 +264,7 @@ def okrc(kr, que, val, meta_txt, pct, nota):
     w = min(pct, 100)
     return f'''<div class="okc2"><div class="okh"><span class="okkr">{kr}</span><span class="okok">✔ Cumplida</span></div><div class="okq">{que}</div><div class="okv">{val} <small>{meta_txt}</small></div><div class="okbar"><i style="width:{w}%"></i></div><div class="okn">{nota}</div></div>'''
 OKRC = (okrc("KR1", "Piezas publicadas", "28", "de 25", 112, "22 orgánicas + 6 BOFU")
-      + okrc("KR2", "Engagement", "+5 %", "interacciones", 100, '381 → 399 · <span class="ch up">▲ subió 18</span>')
+      + okrc("KR2", "Engagement", "+5 %", "interacciones", 100, 'Tasa sin Facebook: oct 3.6 % → nov 3.9 %<br><span class="ch up">▲ subió 18 interacciones (381 → 399)</span>')
       + okrc("KR3", "Leads de redes", "7", "de 4", 175, "Meta: 1 por semana"))
 
 # TAB 2 tabla meses
