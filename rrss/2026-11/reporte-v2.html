@@ -149,6 +149,14 @@ section[data-id=portada] .card>h3{background:linear-gradient(90deg,#4A2AA8,#8B5C
 .msbd{background:#1E1B4B;min-width:260px!important}.msb b{white-space:nowrap}.msbg{background:#059669}
 .msbc{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:12px;color:var(--mut);margin-top:6px}.msbc span:last-child{text-align:right}
 @media(max-width:700px){.msb{flex-direction:column}.msbc{grid-template-columns:1fr}.msbc span:last-child{text-align:left}}
+.cmp{display:grid;gap:8px}
+.cr{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 150px;gap:14px;align-items:center;background:rgba(255,255,255,.75);border:1px solid #BAE6FD;border-radius:12px;padding:10px 14px}
+.cr.w{border-color:#6EE7B7;background:rgba(236,253,245,.85)}
+.crn b{display:block;font-size:14px}.crn small{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.crb{display:grid;gap:5px}.crl{display:grid;grid-template-columns:62px minmax(0,1fr) 108px;gap:8px;align-items:center;font-size:12px}.crl span{color:var(--mut)}.crl em{font-style:normal;font-weight:600;white-space:nowrap}
+.crt{height:10px;border-radius:99px;background:rgba(15,23,42,.06);overflow:hidden}.crt i{display:block;height:100%;border-radius:99px}.crt i.g{background:#94A3B8}.cr.p .crt i.r{background:#1E1B4B}.cr.w .crt i.r{background:#059669}
+.crc{text-align:right}.crc b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.cr.p .crc b{color:#1E1B4B}.cr.w .crc b{color:#047857}.crc small{display:block;font-size:11px;color:var(--mut)}.crc .c7{margin-top:2px}
+@media(max-width:700px){.cr{grid-template-columns:1fr}.crc{text-align:left}}
 .mpair{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .mp{border-radius:14px;padding:14px 18px;color:#fff}.mp.dark{background:linear-gradient(135deg,#0F172A,#1E1B4B);box-shadow:0 12px 26px -14px rgba(15,23,42,.8)}.mp.green{background:linear-gradient(135deg,#047857,#059669);box-shadow:0 12px 26px -14px rgba(4,120,87,.8)}
 .mpv{font-size:clamp(24px,2.8vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}.mps{font-size:15px;margin-top:4px}.mpd{font-size:12px;opacity:.8;margin-top:6px}
@@ -325,9 +333,21 @@ footer{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px so
 <div class="mnums"><div><div class="mbig">$48,024</div><div class="mlab">invertidos en noviembre</div></div><div><div class="mbig">216</div><div class="mlab">registros</div></div><div><div class="mbig">$222</div><div class="mlab">promedio general (octubre $529)</div></div></div>
 <div class="msb"><div class="msbd" style="flex:48"><span><b>48</b> registros · producto</span><b>22 %</b></div><div class="msbg" style="flex:168"><span><b>168</b> registros · webinar</span><b>78 %</b></div></div>
 <div class="msbc"><span>Últimos 30 días: 48 registros ($960 c/u) · últimos 7 días: 4 registros ($2,745 c/u)</span><span>Desde el 23 nov (8 días): 168 registros ($11.51 c/u)</span></div>
-<div class="ml" style="margin:16px 0 8px">Desglose por tipo de campaña</div>
-<div class="mpair"><div class="mp dark"><div class="mpv">48 registros · $960</div><div class="mps">3 campañas de producto · 96 % del presupuesto</div><div class="mpd">Universidad corporativa $697 (21) · AI Course Builder $993 (17) · TaaS $1,457 (10)</div></div>
-<div class="mp green"><div class="mpv">168 registros · $11.51</div><div class="mps">Webinar gratuito · 83 veces más barato</div><div class="mpd">Inscripción al webinar del 8 dic: no es una solicitud de demo</div></div></div>
+<div class="ml" style="margin:16px 0 8px">Desglose por campaña · noviembre</div>
+<div class="cmp"><div class="cr p"><div class="crn"><b>Universidad corporativa</b><small>Producto</small></div>
+<div class="crb"><div class="crl"><span>Gasto</span><div class="crt"><i class="g" style="width:30.5%"></i></div><em>30 % · $14,642</em></div>
+<div class="crl"><span>Registros</span><div class="crt"><i class="r" style="width:9.7%"></i></div><em>10 % · 21</em></div></div>
+<div class="crc"><b>$697</b><small>por registro</small><small class="c7">7 días: 1 reg. · $3,156</small></div></div><div class="cr p"><div class="crn"><b>AI Course Builder</b><small>Producto</small></div>
+<div class="crb"><div class="crl"><span>Gasto</span><div class="crt"><i class="g" style="width:35.2%"></i></div><em>35 % · $16,882</em></div>
+<div class="crl"><span>Registros</span><div class="crt"><i class="r" style="width:7.9%"></i></div><em>8 % · 17</em></div></div>
+<div class="crc"><b>$993</b><small>por registro</small><small class="c7">7 días: 1 reg. · $5,304</small></div></div><div class="cr p"><div class="crn"><b>TaaS</b><small>Producto</small></div>
+<div class="crb"><div class="crl"><span>Gasto</span><div class="crt"><i class="g" style="width:30.3%"></i></div><em>30 % · $14,566</em></div>
+<div class="crl"><span>Registros</span><div class="crt"><i class="r" style="width:4.6%"></i></div><em>5 % · 10</em></div></div>
+<div class="crc"><b>$1,457</b><small>por registro</small><small class="c7">7 días: 2 reg. · $2,519</small></div></div><div class="cr w"><div class="crn"><b>Webinar 8 dic</b><small>Webinar</small></div>
+<div class="crb"><div class="crl"><span>Gasto</span><div class="crt"><i class="g" style="width:4.0%"></i></div><em>4 % · $1,934</em></div>
+<div class="crl"><span>Registros</span><div class="crt"><i class="r" style="width:77.8%"></i></div><em>78 % · 168</em></div></div>
+<div class="crc"><b>$11.51</b><small>por registro</small><small class="c7">7 días: 168 reg. · $1,946</small></div></div></div>
+<p class="ms" style="margin-top:6px">Barra gris: parte del gasto. Barra de color: parte de los registros. Si el gasto es mucho más largo que los registros, la campaña sale cara.</p>
 <div class="mwarn">Últimos 7 días (24 al 30 nov): las 3 campañas de producto gastaron $10,979 por solo 4 registros.</div></div>
 <div class="alrt"><div class="alri">!</div><div class="alrb"><div class="alrt1">Contactos de pauta sin atender</div><div class="alrv">82 <small>de 104</small></div><div class="alrs">no tienen primer contacto de Ventas en HubSpot · en los atendidos, la espera promedio fue de 31 h</div></div></div>
 </div>
