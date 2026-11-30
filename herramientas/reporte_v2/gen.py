@@ -138,11 +138,13 @@ def fmt_rows():
 data = dict(PZ=PZ)
 
 # ================= HTML =================
+KDEF = {"Interacciones (engagement)": "<b>Qué mide:</b> cuántas reacciones hubo (likes + comentarios + compartidos). Es cantidad.",
+        "Tasa de interacción (engagement rate)": "<b>Qué mide:</b> de cada 100 personas que vieron el contenido, cuántas reaccionaron (interacciones ÷ impresiones). Es calidad: puede bajar aunque las interacciones suban."}
 def kcard(titulo, filas, lectura, mas):
     tr = "".join(f'<tr class="{c}"><th scope="row">{l}</th><td class="num kn">{a}</td><td class="num">{b}</td><td class="num">{d}</td></tr>' for l, a, b, d, c in filas)
     return f'''<div class="kpi"><div class="kl">{titulo}</div>
     <table class="kt"><thead><tr><th></th><th class="num">Nov</th><th class="num">Oct</th><th class="num">Cambio</th></tr></thead><tbody>{tr}</tbody></table>
-    <p class="lect">{lectura}</p>{f'<details class="mas"><summary>Ver más</summary>{mas}</details>' if mas else ''}</div>'''
+    <p class="lect">{lectura}</p>{f'<p class="kdef">{KDEF[titulo]}</p>' if titulo in KDEF else ''}{f'<details class="mas"><summary>Ver más</summary>{mas}</details>' if mas else ''}</div>'''
 def kpi(val, lab, ch, sub="", mas=""):
     det = f'<details class="mas"><summary>Ver más</summary>{mas}</details>' if mas else ""
     return f'<div class="kpi"><div class="kv">{val}</div><div class="kl">{lab}</div><div>{ch}</div><div class="ks">{sub}</div>{det}</div>'
@@ -516,6 +518,7 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .okbar{{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 4px}}.okbar i{{display:block;height:100%;background:linear-gradient(90deg,#4A2AA8,#8B5CF6)}}
 .okn{{font-size:12px;color:var(--mut)}}
 .okwide{{grid-column:1/-1}}.okwide .kt td.kn{{font-size:18px}}
+.kdef{{margin:10px 0 0;font-size:13px;color:var(--mut);background:var(--soft);border-radius:8px;padding:8px 10px}}
 .narr{{margin:0;font-size:17px;line-height:1.35}}.big2{{font-size:22px;color:var(--vio)}}
 .leadsn{{background:var(--soft);border-radius:14px;padding:16px 20px}}
 .lrow{{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:12px 0}}
