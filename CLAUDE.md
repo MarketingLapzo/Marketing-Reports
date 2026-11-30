@@ -66,7 +66,12 @@ En los chats de reportes se abren dos repos, los dos en su rama `main`:
 
 ## Al terminar un trabajo: SIEMPRE preguntar antes de subir
 
-Cuando termines un reporte o un análisis, **pregunta cada vez**:
+Antes de preguntar si se sube, **muestra siempre un resumen corto en dos listas** (decidido el 30 nov 2026):
+
+1. **Cambios que se van a subir:** qué cambió, en palabras simples (por ejemplo: «reporte semanal del 23 al 29 nov», «sección de leads en el semanal», «instrucciones: nueva regla de BOFU»), y si también se actualiza la página «Reportes de redes Lapzo».
+2. **Lo que queda pendiente:** lo que no se termina en este chat (por ejemplo: cierre de mes, preguntas sin contestar de la tarea de análisis, datos que faltan en la hoja, plugin por publicar), para que no se pierda.
+
+Después de las dos listas, **pregunta cada vez**:
 
 > "¿Subimos al `main` de Marketing-Reports el reporte y lo aprendido?"
 
