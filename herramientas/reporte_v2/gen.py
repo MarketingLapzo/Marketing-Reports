@@ -776,5 +776,6 @@ document.querySelectorAll('.tog button').forEach(b=>b.addEventListener('click',(
 addEventListener('hashchange',()=>{{show();scrollTo({{top:0}})}});show();
 }}
 </script>'''
+page += open(os.path.join(AQUI, 'editor.html')).read()
 open(os.path.join(AQUI, '..', '..', 'rrss', '2026-11', 'reporte-v2.html'), 'w').write(page)
 print("written", len(page))
