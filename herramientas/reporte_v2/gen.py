@@ -266,7 +266,7 @@ def okrc(kr, que, val, meta_txt, pct, nota):
 OKRC = (okrc("KR1", "Piezas publicadas", "28", "de 25", 112, "3 más que la meta<br>(22 orgánicas + 6 BOFU)")
       + okrc("KR3", "Leads de redes", "7", "de 4", 175, "Meta: 1 por semana")
       + okrc("KR4", "Reporte semanal", "3", "de 3", 100, "Una por semana desde el 10 nov")
-      + okrc("KR2", "Engagement", "+5 %", '<span class="ch up">▲ subió 18 interacciones</span>', 100, "399 interacciones<br>contra 381 en octubre"))
+      + okrc("KR2", "Engagement", "+5 %", "de crecimiento", 100, 'Octubre <b>381</b> → noviembre <b>399</b> interacciones<br><span class="ch up">▲ subió 18</span> (18 ÷ 381 = 4.7 %, redondeado a 5 %)'))
 
 # TAB 2 tabla meses
 FOL = {"Facebook": {"2026-09": "+26", "2026-10": "+12", "2026-11": "+50*"}, "Instagram": {"2026-09": "n. d.", "2026-10": "+21", "2026-11": "+32*"}}
