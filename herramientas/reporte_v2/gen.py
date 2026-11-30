@@ -209,8 +209,21 @@ def var_bars(idx, titulo, nota=""):
     best = max(rows, key=lambda r: (r[1] >= 3, r[2]))[0]
     html_ = "".join(f'''<div class="cb{" cbest" if k == best else ""}"><span class="cbl">{e(k)}<small>{n}</small></span><span class="cbt"><i style="width:{100*t/mx:.0f}%"></i></span><span class="cbv">{t:.1f} %</span></div>''' for k, n, t in rows)
     return f'<div class="ccol"><h4 class="ch4">{titulo}</h4>{html_}</div>'
-CONTENIDO = var_bars(0, "Pilar") + var_bars(1, "Modo de comunicación") + var_bars(2, "Tipo de contenido")
-GANA = "".join(f'<div class="gw"><span class="gwk">{k}</span><span class="gwv">{v}</span><span class="gws">{s_}</span></div>' for k, v, s_ in [("Pilar", "Experta en talento", "4.1 % · 15 piezas"), ("Modo", "B · Reflexiva", "4.3 % · 10 piezas"), ("Tipo", "Opinión", "4.5 % · 3 piezas"), ("Formato", "Reel", "61 % de las interacciones"), ("Horario", "Noche · 18 o más", "5.4 % · solo 7 pub.")])
+def _rows(q, idx):
+    g = collections.defaultdict(list)
+    for p in q: g[CL[p['pz']][idx]].append(p)
+    r = [(k, len({p['pz'] for p in v}), agg(sinfb(v))['t'] or 0) for k, v in g.items()]
+    return sorted(r, key=lambda x: -x[2])
+def _bars(rows):
+    mx = rows[0][2]; best = max(rows, key=lambda r: (r[1] >= 3, r[2]))[0]
+    return "".join(f'''<div class="cb{" cbest" if k == best else ""}"><span class="cbl">{e(k)}<small>{n} pieza{"s" if n != 1 else ""}</small></span><span class="cbt"><i style="width:{100*t/mx:.0f}%"></i></span><span class="cbv">{t:.1f} %</span></div>''' for k, n, t in rows)
+_pil = _rows(nv, 0); _tot = sum(n for _, n, _ in _pil); _top = "Experta en talento"
+_PCOL = {"Experta en talento": "var(--vio)", "Confiable": "#A98BFF", "Innovadora": "#D7CCFB"}
+PASO1 = '<div class="pstk">' + "".join(f'<div style="flex:{n};background:{_PCOL.get(k, "#ccc")}" class="{"dk" if k == _top else ""}"><b>{n}</b><span>{e(k)}</span></div>' for k, n, _ in sorted(_pil, key=lambda r: -r[1])) + f'</div><p class="c5n">{_tot} piezas: {", ".join(f"{k} {round(100*n/_tot)} %" for k, n, _ in sorted(_pil, key=lambda r: -r[1]))}.</p>'
+PASO2 = _bars(_pil) + '<p class="c5n">Experta en talento gana: la más usada y la mejor tasa.</p>'
+PASO3 = _bars(_rows([p for p in nv if CL[p['pz']][0] == _top], 1)) + '<p class="c5n">Reflexiva gana con 7 piezas. Directa (4.5 %) es una sola: el webinar P31.</p>'
+_tip = _rows(nv, 2)
+TIPOS = _bars(_tip)
 FUN = [("TOFU", 8, "Atraer: que nos conozcan", "P2, P4, P9, P10, P13, P14, P18, P30"), ("MOFU", 10, "Educar: que confíen", "P3, P7, P8, P11, P12, P15, P17, P19, P22, P29"), ("BOFU", 10, "Vender: piden demo o registro<br><b>9 destinados para ads</b> (3 de ellos también se subieron orgánicamente) · 1 solo orgánico", "Ads: P5, P6, P21, P24 a P28, P31 · Orgánico: P16")]
 FUNNEL = "".join(f'''<div class="fsg" style="flex:{n}"><b>{n}</b> {k}<small>{d.split("<br>")[0].split(":")[0]}</small></div>''' for k, n, d, p in FUN)
 FUNP = "".join(f'<div><b>{k}</b> · {p}</div>' for k, n, d, p in FUN)
@@ -528,6 +541,14 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .alrs{{font-size:13px;color:var(--ink)}}
 .mhead{{font-size:clamp(22px,2.8vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 14px;color:var(--ink)}}
 .mnums{{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:6px 0 12px}}.mnums>div{{background:rgba(255,255,255,.85);border:1px solid #BAE6FD;border-radius:14px;padding:12px 16px;box-shadow:0 10px 22px -16px rgba(3,105,161,.6)}}.mbig{{color:#0369A1;font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1}}.mlab{{font-size:14px;color:var(--mut);margin-top:4px}}
+.flow{{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:14px;counter-reset:f}}
+.fstep{{position:relative;background:var(--vios);border-radius:14px;padding:12px 14px 12px}}.fstep .ch4{{margin:0 0 10px 30px;min-height:22px;display:flex;align-items:center;color:var(--ink,inherit);text-transform:none;letter-spacing:0;font-size:14px}}
+.fsn{{position:absolute;left:12px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--vio);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}}
+.fstep:not(:last-child)::after{{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--vio);font-size:12px;font-weight:800;display:grid;place-items:center;z-index:1}}
+.fstep .cb{{grid-template-columns:minmax(0,1fr) 56px 42px}}.fstep .cbt{{background:rgba(255,255,255,.7)}}.fstep .c5n{{margin-top:6px}}
+.pstk{{display:flex;gap:2px;border-radius:8px;overflow:hidden;height:58px}}.pstk>div{{min-width:44px;padding:6px 8px;display:flex;flex-direction:column;justify-content:center;color:#1D1B2E;overflow:hidden}}.pstk>div.dk{{color:#fff}}.pstk b{{font-size:18px;line-height:1}}.pstk span{{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.tgrid{{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
+@media(max-width:600px){{.fstep:not(:last-child)::after{{content:"↓";right:50%;top:auto;bottom:-15px;transform:translateX(50%)}}}}
 .c5 h3{{margin-bottom:4px}}.c5n{{font-size:12.5px;color:var(--mut);margin:0}}
 .gwin{{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:14px 0 18px}}
 .gw{{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:12px;background:var(--vios);border:1px solid color-mix(in srgb,var(--vio) 18%,transparent)}}
@@ -766,9 +787,14 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="legend" style="margin:0 0 10px"><span><span class="sw" style="background:conic-gradient(#0A66C2 0 25%,#E1306C 0 50%,#01A86C 0 75%,#1D1B2E 0)"></span>Noviembre (color de cada red)</span><span><span class="sw" style="background:light-dark(#B9B5CC,#5A5672)"></span>Octubre</span><span>Septiembre está en la pestaña 2 · Meses.</span></div>
 <div class="rgrid">{POR_RED}</div>
 </div>
-<div class="chap"><span class="chn">5</span>Contenido</div><div class="card c5"><h3>Qué contenido funcionó</h3><p class="c5n">Tasa de interacción sin Facebook · 22 piezas de noviembre</p>
-<div class="gwin">{GANA}</div>
-<div class="c5g">{CONTENIDO}</div>
+<div class="chap"><span class="chn">5</span>Contenido</div><div class="card c5"><h3>Qué contenido funcionó</h3><p class="c5n">Tasa de interacción sin Facebook · 22 piezas orgánicas de noviembre</p>
+<div class="flow">
+<div class="fstep"><div class="fsn">1</div><h4 class="ch4">¿Cuántas piezas por pilar?</h4>{PASO1}</div>
+<div class="fstep"><div class="fsn">2</div><h4 class="ch4">¿Qué pilar tuvo mejor tasa?</h4>{PASO2}</div>
+<div class="fstep"><div class="fsn">3</div><h4 class="ch4">En Experta en talento, ¿qué tono funcionó?</h4>{PASO3}</div>
+</div>
+<div class="c5sep"></div>
+<h4 class="ch4">Tipo de contenido · todas las piezas</h4><div class="tgrid">{TIPOS}</div>
 <div class="c5sep"></div>
 <div class="c5h"><h4 class="ch4">Piezas por etapa del funnel · 28</h4><span class="c5n">BOFU: 9 para anuncios (P5, P21 y P31 también en orgánico) · P16 solo orgánico</span></div>
 <div class="fstrip">{FUNNEL}</div>
