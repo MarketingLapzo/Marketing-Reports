@@ -199,7 +199,7 @@ POR_RED = (red_chart("Tasa de interacción", "t", fp, True, "«1 de cada…» = 
          + red_chart("Interacciones", "it", fi, False, "TikTok y Facebook subieron; Instagram bajó por tener la mitad de alcance."))
 
 # Portada: qué contenido funcionó y funnel
-def var_bars(idx, titulo, nota):
+def var_bars(idx, titulo, nota=""):
     g = collections.defaultdict(list)
     for p in nv: g[CL[p['pz']][idx]].append(p)
     rows = []
@@ -207,13 +207,13 @@ def var_bars(idx, titulo, nota):
         b_ = agg(sinfb(q)); rows.append((k, len({p['pz'] for p in q}), b_['t'] or 0))
     rows.sort(key=lambda r: -r[2]); mx = rows[0][2]
     best = max(rows, key=lambda r: (r[1] >= 3, r[2]))[0]
-    html_ = "".join(f'''<div class="hb{" hbest" if k == best else ""}"><div class="hbl">{e(k)}<small>{n} pieza{"s" if n != 1 else ""}</small></div><div class="hbt"><i style="width:{100*t/mx:.0f}%"></i></div><div class="hbv">{t:.1f} %</div></div>''' for k, n, t in rows)
-    return f'<div><h4 class="vh">{titulo}</h4>{html_}<p class="note">{nota}</p></div>'
-CONTENIDO = (var_bars(0, "Pilar", "Destacado: <b>Experta en talento</b>, 15 de 22 piezas y la mejor tasa (4.1 %).")
-           + var_bars(1, "Tipo de comunicación (modo)", "Destacado: <b>B · Reflexiva</b>, 4.3 % con 10 piezas. Directa tiene 4.5 %, pero solo son 2 piezas (webinar y P5).")
-           + var_bars(2, "Tipo de contenido", "Destacado: <b>Opinión</b>, 4.5 % con 3 piezas. Identificación (7 piezas, 4.2 %) y Educativo (6, 4.0 %) sostienen el mes; Datos y estudios quedó al final (2.0 %)."))
+    html_ = "".join(f'''<div class="cb{" cbest" if k == best else ""}"><span class="cbl">{e(k)}<small>{n}</small></span><span class="cbt"><i style="width:{100*t/mx:.0f}%"></i></span><span class="cbv">{t:.1f} %</span></div>''' for k, n, t in rows)
+    return f'<div class="ccol"><h4 class="ch4">{titulo}</h4>{html_}</div>'
+CONTENIDO = var_bars(0, "Pilar") + var_bars(1, "Modo de comunicación") + var_bars(2, "Tipo de contenido")
+GANA = "".join(f'<div class="gw"><span class="gwk">{k}</span><span class="gwv">{v}</span><span class="gws">{s_}</span></div>' for k, v, s_ in [("Pilar", "Experta en talento", "4.1 % · 15 piezas"), ("Modo", "B · Reflexiva", "4.3 % · 10 piezas"), ("Tipo", "Opinión", "4.5 % · 3 piezas"), ("Formato", "Reel", "61 % de las interacciones"), ("Horario", "Noche · 18 o más", "5.4 % · solo 7 pub.")])
 FUN = [("TOFU", 8, "Atraer: que nos conozcan", "P2, P4, P9, P10, P13, P14, P18, P30"), ("MOFU", 10, "Educar: que confíen", "P3, P7, P8, P11, P12, P15, P17, P19, P22, P29"), ("BOFU", 10, "Vender: piden demo o registro<br><b>9 destinados para ads</b> (3 de ellos también se subieron orgánicamente) · 1 solo orgánico", "Ads: P5, P6, P21, P24 a P28, P31 · Orgánico: P16")]
-FUNNEL = "".join(f'''<div class="fn" style="flex:{n}"><div class="fnn">{n}</div><div class="fnl">{k}</div><div class="fns">{d}</div><div class="fnp">{p}</div></div>''' for k, n, d, p in FUN)
+FUNNEL = "".join(f'''<div class="fsg" style="flex:{n}"><b>{n}</b> {k}<small>{d.split("<br>")[0].split(":")[0]}</small></div>''' for k, n, d, p in FUN)
+FUNP = "".join(f'<div><b>{k}</b> · {p}</div>' for k, n, d, p in FUN)
 
 
 import math
@@ -234,6 +234,7 @@ def gauge(pct, val, lab, sub):
 FORMATOS = donut([("Reel", 243, "#6E3FD8"), ("Carrusel", 67, "#A98BFF"), ("Estático", 48, "#D7CCFB"), ("Estático + copy", 41, "#1D1B2E")], "399", "interacciones")
 PAUTA = donut([("Pauta (Meta Ads)", 218935, "#1D1B2E"), ("Orgánico", 26732, "#6E3FD8")], "246 mil", "impresiones")
 HORAS = "".join(f'''<div class="pb"><div class="pbt"><i style="width:{100*t/5.4:.0f}%"></i><span>{k}</span></div><div class="pbv">{t:.1f} %<small>{n} pub.</small></div></div>''' for k, t, n in [("Mañana · 8 a 12", 3.9, 35), ("Mediodía · 12 a 15", 3.5, 6), ("Tarde · 15 a 18", 4.0, 9), ("Noche · 18 o más", 5.4, 7)])
+HORASC = "".join(f'<div class="cb{" cbest" if t == 5.4 else ""}"><span class="cbl">{k}<small>{n} pub.</small></span><span class="cbt"><i style="width:{100*t/5.4:.0f}%"></i></span><span class="cbv">{t:.1f} %</span></div>' for k, t, n in [("Mañana · 8 a 12", 3.9, 35), ("Mediodía · 12 a 15", 3.5, 6), ("Tarde · 15 a 18", 4.0, 9), ("Noche · 18 o más", 5.4, 7)])
 GAUGES = gauge(112, "28", "Piezas (KR1)", "meta 25 · 112 %") + gauge(175, "7", "Leads (KR3)", "meta 4 en el mes · 175 %") + gauge(100, "3", "Reporte semanal (KR4)", "3 de 3 semanas") + gauge(105, "+5 %", "Engagement (KR2)", "interacciones contra octubre")
 
 
@@ -527,6 +528,23 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .alrs{{font-size:13px;color:var(--ink)}}
 .mhead{{font-size:clamp(22px,2.8vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 14px;color:var(--ink)}}
 .mnums{{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:6px 0 12px}}.mnums>div{{background:rgba(255,255,255,.85);border:1px solid #BAE6FD;border-radius:14px;padding:12px 16px;box-shadow:0 10px 22px -16px rgba(3,105,161,.6)}}.mbig{{color:#0369A1;font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1}}.mlab{{font-size:14px;color:var(--mut);margin-top:4px}}
+.c5 h3{{margin-bottom:4px}}.c5n{{font-size:12.5px;color:var(--mut);margin:0}}
+.gwin{{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:14px 0 18px}}
+.gw{{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:12px;background:var(--vios);border:1px solid color-mix(in srgb,var(--vio) 18%,transparent)}}
+.gwk{{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--vio)}}.gwv{{font-size:15px;font-weight:800;line-height:1.2}}.gws{{font-size:12px;color:var(--mut)}}
+.c5g{{display:grid;gap:10px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}}
+.ch4{{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}}
+.cb{{display:grid;grid-template-columns:minmax(0,1fr) 70px 42px;align-items:center;gap:8px;padding:3px 0;font-size:13px}}
+.cbl{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}.cbl small{{color:var(--mut);margin-left:5px;font-size:11px}}
+.cbt{{height:6px;border-radius:3px;background:var(--line);overflow:hidden}}.cbt i{{display:block;height:100%;border-radius:3px;background:#C4BFD6}}
+.cbv{{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}}.cbest .cbl{{color:var(--vio);font-weight:700}}.cbest .cbt i{{background:var(--vio)}}
+.c5sep{{height:1px;background:var(--line);margin:18px 0 14px}}
+.c5h{{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:8px}}.c5h .ch4{{margin:0}}
+.fstrip{{display:flex;gap:3px;border-radius:10px;overflow:hidden}}.fsg{{padding:8px 12px;font-size:13px;background:var(--vios);white-space:nowrap}}.fsg b{{font-size:18px}}.fsg small{{display:block;font-size:11px;opacity:.8}}
+.fsg:nth-child(2){{background:color-mix(in srgb,var(--vio) 25%,var(--card))}}.fsg:nth-child(3){{background:linear-gradient(135deg,#4A2AA8,#8B5CF6);color:#fff}}
+.c5d{{margin-top:6px;font-size:12.5px;color:var(--mut)}}.c5d summary{{cursor:pointer;color:var(--vio);font-weight:600}}.c5d div{{margin-top:3px}}
+.c5g3 .donut svg{{width:110px;height:110px}}.c5g3 .pb{{margin-bottom:6px}}.c5g3 .c5n{{margin-top:8px}}
+@media(max-width:600px){{.fstrip{{flex-direction:column}}.fsg{{flex:none!important}}}}
 .mcpr{{background:#fff;border:2px solid #0369A1;border-radius:16px;padding:14px 18px;margin-bottom:12px;box-shadow:0 14px 30px -18px rgba(3,105,161,.7)}}.mcg{{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:8px}}.mc1,.mc2{{border-radius:12px;padding:12px 16px}}.mc1{{background:linear-gradient(135deg,#1E1B4B,#4338CA);color:#fff}}.mc2{{background:linear-gradient(135deg,#047857,#10B981);color:#fff}}.mct{{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}}.mcb{{font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1.05}}.mcs{{font-size:13px;opacity:.9;margin-top:2px}}.mcn{{font-size:13px;color:var(--mut);margin:10px 0 0}}
 .mdon{{background:rgba(255,255,255,.75);border:1px solid #BAE6FD;border-radius:14px;padding:12px 16px;margin-bottom:12px}}.mdon .donut{{gap:24px;margin-top:6px}}.mdon .dlg{{font-size:14px}}
 .msb{{display:flex;border-radius:10px;overflow:hidden;font-size:14px;color:#fff;min-height:40px}}
@@ -545,7 +563,7 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .mpair{{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
 .mp{{border-radius:14px;padding:14px 18px;color:#fff}}.mp.dark{{background:linear-gradient(135deg,#0F172A,#1E1B4B);box-shadow:0 12px 26px -14px rgba(15,23,42,.8)}}.mp.green{{background:linear-gradient(135deg,#047857,#059669);box-shadow:0 12px 26px -14px rgba(4,120,87,.8)}}
 .mpv{{font-size:clamp(24px,2.8vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}}.mps{{font-size:15px;margin-top:4px}}.mpd{{font-size:12px;opacity:.8;margin-top:6px}}
-.mwarn{{margin-top:14px;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FEF2F2,#FFE4E6);border:2px solid #F87171;border-left:8px solid #DC2626;border-radius:14px;padding:14px 18px;font-size:16px;font-weight:600;color:#991B1B;box-shadow:0 0 0 4px rgba(248,113,113,.15),0 14px 28px -16px rgba(220,38,38,.6)}}.mwarn .wi{{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#DC2626;color:#fff;font-size:20px;font-weight:800}}.mwarn b{{color:#DC2626;font-size:20px;font-weight:800}}
+.mwarn{{margin-top:12px;display:flex;align-items:center;gap:10px;background:#FEF2F2;border:1px solid #FCA5A5;border-left:5px solid #DC2626;border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600;color:#991B1B}}.mwarn .wi{{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:800}}.mwarn b{{color:#DC2626;font-size:15px;font-weight:800}}.fnote{{font-size:12px;color:var(--mut);margin:10px 0 0}}
 .leadsn .ch,.kpi .ch,.rchart .ch,.vch .ch,.okc2 .ch,.t .ch{{font-weight:800}}
 .leadsn .ch.up,.kpi .ch.up,.rchart .ch.up,.okc2 .ch.up,.t .ch.up{{color:#047857;background:#D1FAE5;border-radius:99px;padding:1px 7px}}
 .leadsn .ch.down,.kpi .ch.down,.rchart .ch.down,.okc2 .ch.down,.t .ch.down{{color:#B91C1C;background:#FEE2E2;border-radius:99px;padding:1px 7px}}
@@ -735,7 +753,7 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="crc"><b>$11.51</b><small>por registro</small><small class="c7">7 días: 168 reg. · $1,946</small></div></div></div>
 <p class="ms" style="margin-top:6px">Barra gris: parte del gasto. Barra de color: parte de los registros. Si el gasto es mucho más largo que los registros, el costo de la campaña es elevado.</p>
 <div class="mwarn"><span class="wi">!</span><span>Últimos 7 días (24 al 30 nov): las 3 campañas de producto gastaron <b>$10,979</b> por solo <b>4 registros</b>.</span></div></div>
-<div class="alrt"><div class="alri">!</div><div class="alrb"><div class="alrt1">Contactos de producto sin primer contacto de Ventas (SDR) · HubSpot</div><div class="alrv">5 <small>de 27</small></div><div class="alrs">AI Course Builder 3 · universidad corporativa 1 · TaaS 1. Los otros 22 sí tienen primer contacto; esperaron 31 h en promedio.<br><span style="color:var(--mut)">Los 77 registros al webinar no se cuentan aquí: no se asignan a Ventas.</span></div></div></div>
+<p class="fnote">* Preguntar a Julio por 5 de los 27 contactos de producto que en HubSpot aún no tienen primer contacto de Ventas (AI Course Builder 3 · universidad corporativa 1 · TaaS 1).</p>
 </div>
 
 <div class="chap"><span class="chn">3</span>Números del mes contra octubre</div><div class="grid g2">
@@ -748,14 +766,18 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="legend" style="margin:0 0 10px"><span><span class="sw" style="background:conic-gradient(#0A66C2 0 25%,#E1306C 0 50%,#01A86C 0 75%,#1D1B2E 0)"></span>Noviembre (color de cada red)</span><span><span class="sw" style="background:light-dark(#B9B5CC,#5A5672)"></span>Octubre</span><span>Septiembre está en la pestaña 2 · Meses.</span></div>
 <div class="rgrid">{POR_RED}</div>
 </div>
-<div class="chap"><span class="chn">5</span>Contenido</div><div class="card"><h3>Qué contenido funcionó</h3><p class="note" style="margin:0 0 12px">Tasa sin Facebook, 22 piezas de noviembre. La barra violeta es el destacado.</p><div class="rgrid">{CONTENIDO}</div></div>
-<div class="card" style="margin-top:16px"><h3>Piezas por etapa del funnel</h3>
-<div class="fnbar">{FUNNEL}</div>
-<p class="note">28 piezas en noviembre: TOFU 8 + MOFU 10 + BOFU 10. De los 10 BOFU, 9 se hicieron para anuncios (P5, P21 y P31 también se subieron en orgánico) y P16 solo fue orgánico.<br>Tasa sin Facebook de lo publicado en orgánico: TOFU 4.0 % · MOFU 3.9 % · BOFU 3.9 %. P20 (BOFU) no salió.</p></div>
-<div class="card" style="margin-top:16px"><h3>Formatos, pauta y horarios</h3><div class="rgrid">
-<div><h4 class="vh">Interacciones por formato</h4>{FORMATOS}<p class="note">El reel trae 6 de cada 10 interacciones del mes.</p></div>
-<div><h4 class="vh">Impresiones: orgánico contra pauta</h4>{PAUTA}<p class="note">La pauta de Meta Ads dio 9 de cada 10 impresiones; el orgánico, 26,732.</p></div>
-<div><h4 class="vh">Tasa por horario (sin Facebook)</h4>{HORAS}<p class="note">35 de 57 publicaciones salieron en la mañana. La noche tiene la mejor tasa, pero solo 7 publicaciones: vale probar más.</p></div>
+<div class="chap"><span class="chn">5</span>Contenido</div><div class="card c5"><h3>Qué contenido funcionó</h3><p class="c5n">Tasa de interacción sin Facebook · 22 piezas de noviembre</p>
+<div class="gwin">{GANA}</div>
+<div class="c5g">{CONTENIDO}</div>
+<div class="c5sep"></div>
+<div class="c5h"><h4 class="ch4">Piezas por etapa del funnel · 28</h4><span class="c5n">BOFU: 9 para anuncios (P5, P21 y P31 también en orgánico) · P16 solo orgánico</span></div>
+<div class="fstrip">{FUNNEL}</div>
+<details class="c5d"><summary>Ver piezas por etapa</summary>{FUNP}</details>
+<div class="c5sep"></div>
+<div class="c5g c5g3">
+<div class="ccol"><h4 class="ch4">Interacciones por formato</h4>{FORMATOS}<p class="c5n">El reel trae 6 de cada 10 interacciones.</p></div>
+<div class="ccol"><h4 class="ch4">Impresiones: orgánico y pauta</h4>{PAUTA}<p class="c5n">La pauta dio 9 de cada 10 impresiones.</p></div>
+<div class="ccol"><h4 class="ch4">Tasa por horario</h4>{HORASC}<p class="c5n">La noche va mejor, pero solo con 7 publicaciones.</p></div>
 </div></div>
 <div style="margin-top:16px">
 <div class="chap"><span class="chn">6</span>Conclusiones y siguientes pasos</div><div class="card"><h3>Cuatro conclusiones</h3><ol class="concl">
