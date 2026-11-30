@@ -263,10 +263,10 @@ SPK={k:spark([w[k] for w in WK]) for k in ("imp","it","t","seg")}
 def okrc(kr, que, val, meta_txt, pct, nota):
     w = min(pct, 100)
     return f'''<div class="okc2"><div class="okh"><span class="okkr">{kr}</span><span class="okok">✔ Cumplida</span></div><div class="okq">{que}</div><div class="okv">{val} <small>{meta_txt}</small></div><div class="okbar"><i style="width:{w}%"></i></div><div class="okn">{nota}</div></div>'''
-OKRC = (okrc("KR1", "Piezas publicadas", "28", "de 25", 112, "3 más que la meta (22 orgánicas + 6 BOFU)")
+OKRC = (okrc("KR1", "Piezas publicadas", "28", "de 25", 112, "3 más que la meta<br>(22 orgánicas + 6 BOFU)")
       + okrc("KR3", "Leads de redes", "7", "de 4", 175, "Meta: 1 por semana")
       + okrc("KR4", "Reporte semanal", "3", "de 3", 100, "Una por semana desde el 10 nov")
-      + okrc("KR2", "Engagement", "+5 %", "meta: que suba", 100, "399 interacciones contra 381 en octubre"))
+      + okrc("KR2", "Engagement", "+5 %", "meta: que suba", 100, "399 interacciones<br>contra 381 en octubre"))
 
 # TAB 2 tabla meses
 FOL = {"Facebook": {"2026-09": "+26", "2026-10": "+12", "2026-11": "+50*"}, "Instagram": {"2026-09": "n. d.", "2026-10": "+21", "2026-11": "+32*"}}
