@@ -319,6 +319,7 @@ BORRADAS = {
 # Es lead si en la hoja tiene teléfono o correo (o ambos), haya tenido seguimiento o no.
 # Leads que necesitan atención: (fecha del lead, texto). Sin datos de contacto.
 LEADS_URGENTES = [
+ ("2026-11-25", "Lead de universidad corporativa (25 nov, por mensaje a un anuncio): marcado como prioridad en la hoja. Respondía al instante y compartió su teléfono para tener ya la llamada, pero al 30 nov sigue esperando a Ventas."),
  ("2026-11-02", "El lead de Imagen Creativa (2 nov, por mensaje a un anuncio) pidió demo de AI Course Builder y una propuesta para 250 cursos. "
   "Hace unas dos semanas se le dio seguimiento y se pasó a Fer, pero a 16 días del primer contacto sigue sin demo habilitada. "
   "El 18 nov comentó en público «¡Sigo esperando mi acceso!». Se reescaló a Ricardo Garza (leads), que está en contacto con Fernando Núñez (líder de ventas)."),
@@ -373,8 +374,8 @@ LEADS = [
  ("2026-11-24", "Facebook", "Mensaje directo", "Mensaje directo (sin anuncio)", "Plataforma para los cursos que ofrece a sus clientes", "Pasado a Ventas", "Julio", True),
  ("2026-11-25", "Facebook", "Anuncio", "Anuncio de universidad corporativa (por mensaje directo)", "Universidad corporativa (CyA)", "Pasado a Ventas", "Julio", True),
  ("2026-11-25", "Facebook", "Anuncio", "Anuncio de AI Course Builder (por mensaje directo)", "AI Course Builder", "Pasado a Ventas", "Julio", True),
- ("2026-11-25", "Facebook", "Anuncio", "Anuncio de AI Course Builder («Crea cursos con Lapzo.IA»)", "AI Course Builder", "Esperando datos", "", False),
- ("2026-11-26", "Facebook", "Anuncio", "Anuncio de AI Course Builder (versión «Crea tu avatar»)", "AI Course Builder", "Esperando datos", "", False),
+ ("2026-11-25", "Facebook", "Anuncio", "Anuncio de AI Course Builder («Crea cursos con Lapzo.IA»)", "AI Course Builder", "Follow up dado", "", False),
+ ("2026-11-26", "Facebook", "Anuncio", "Anuncio de AI Course Builder (versión «Crea tu avatar»)", "AI Course Builder", "Follow up dado", "", False),
 ]
 
 # Datos de video (Metricool, extraídos el 23 nov 2026). Clave: enlace de la publicación.

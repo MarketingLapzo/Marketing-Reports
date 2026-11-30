@@ -303,7 +303,7 @@ CSS_NUEVO = (
     '.vn .fun-row{display:flex}.vn .fun-bar{border-radius:12px;padding:12px 18px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;color:#FFFFFF;min-width:220px}'
     '.vn .fun-n{font-size:26px;font-weight:800}.vn .fun-l{font-size:15px;font-weight:600}.vn .fun-c{margin:2px 0 2px 18px;font-size:14px;color:#5A5770}'
     # Tablas limpias, último mes destacado
-    '.vn .tb{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}.vn .tb th{font-size:13px;color:#5A5770;font-weight:600;text-align:left;padding:8px 10px}'
+    '.vn .tb td,.vn .tb th{text-align:left;white-space:normal}.vn .tb td:first-child{white-space:nowrap}.vn .tb{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}.vn .tb th{font-size:13px;color:#5A5770;font-weight:600;text-align:left;padding:8px 10px}'
     '.vn .tb td{padding:12px 10px;border-top:1px solid #F0EEF6;vertical-align:top}.vn .tb .num{text-align:right;white-space:nowrap}.vn .tb .hl-mes{background:#F5F1FF}'
     '.vn .indice{display:flex;flex-wrap:wrap;gap:8px;margin-top:-30px}.vn .indice a{background:#FFFFFF;border:1px solid #E6E3F0;border-radius:999px;padding:7px 14px;font-size:14px;color:#1D1B2E!important;text-decoration:none;font-weight:500}.vn .indice a:hover{border-color:#6E3FD8;background:#F5F1FF}.vn .indice b{color:#6E3FD8}.vn .sec{scroll-margin-top:190px}'
     '.vn .hero{position:relative;overflow:hidden;background:#FFFFFF;border:1px solid #E6E3F0;border-radius:24px;padding:28px clamp(18px,3vw,36px);box-shadow:0 10px 30px rgba(110,63,216,.08);display:flex;flex-direction:column;gap:22px}'
@@ -619,6 +619,27 @@ def mensual(M, previos, del_mes, corte):
     return envolver("".join(secciones), gap=56)
 
 # ---------------------------------------------------------------- reporte semanal
+
+def leads_semana(a, b, pa, pb):
+    """Contactos y leads de la semana (hoja «Registro de leads orgánicos»), sin datos de contacto."""
+    L = [l for l in d.LEADS if a <= l[0] <= b]; LP = [l for l in d.LEADS if pa <= l[0] <= pb]
+    c, lds = len(L), sum(1 for l in L if l[7]); cp, lp = len(LP), sum(1 for l in LP if l[7])
+    filas = "".join(
+        f'<tr><td>{fecha(l[0])}</td><td>{e(l[1])}</td><td>{e(l[3])}</td><td>{e(l[4])}</td>'
+        f'<td>{"<b style=\'color:#0B5E41\'>Lead</b>" if l[7] else "Contacto"}</td><td>{e(l[5])}</td></tr>' for l in sorted(L))
+    urg = [t for f, t in d.LEADS_URGENTES if a <= f <= b]
+    meta = d.OKR["kr3_meta_sem"]
+    return tarjeta(h2("Leads de la semana", f"Del registro de leads orgánicos, leído el {d.LEADS_LEIDO}. Sin nombres ni datos de contacto.")
+        + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">'
+        + kpi(str(c), "contactos (escribieron)", f"semana anterior: {cp}", cambio(c, cp))
+        + kpi(str(lds), "leads (dieron teléfono o correo)", f"semana anterior: {lp} · meta: {meta} o más",
+              f'<span style="font-size:13px;font-weight:600;color:#0B5E41">✅ Cumple la meta del KR3</span>' if lds >= meta else '<span style="font-size:13px;color:#9B1C14">No llegó a la meta del KR3</span>')
+        + kpi(f'{sum(1 for l in L if l[2] == "Anuncio")} de {c}', "llegaron por un anuncio", "el resto, por mensaje directo sin anuncio")
+        + '</div>'
+        + (f'<div style="overflow-x:auto"><table class="tb" style="min-width:620px"><thead><tr><th>Fecha</th><th>Red</th><th>Origen</th><th>Interés</th><th>Tipo</th><th>Estado</th></tr></thead><tbody>{filas}</tbody></table></div>' if L else "")
+        + "".join(f'<p style="margin:0;font-size:14px;background:#FFF7D6;border-left:4px solid #B4540A;border-radius:10px;padding:10px 12px">⚠️ {e(t)}</p>' for t in urg)
+        + nota("Contacto o lead", "Contacto: alguien que escribió o comentó pidiendo información. Lead: un contacto que ya dio teléfono o correo, haya tenido seguimiento de Ventas o no. Se cuenta por la fecha del primer contacto, o por la fecha en que dio sus datos si fue en un follow up."))
+
 def semanal(a, b, pa, pb, corte):
     ps = sin_hist([p for p in d.P if a <= p["fecha"] <= b]); pp = sin_hist([p for p in d.P if pa <= p["fecha"] <= pb])
     I, T = suma(ps); IP, TP = suma(pp); er, erp = tasa(ps), tasa(pp)
@@ -666,6 +687,7 @@ def semanal(a, b, pa, pb, corte):
         + kr6_tabla([(f"Semana {int(a[8:])}–{fecha(b)}", a, b, True, a < d.OKR["kr6_inicio"]), ("Semana anterior", pa, pb, True, pa < d.OKR["kr6_inicio"])])
         + ('<p style="margin:0;font-size:13px;color:#5A5770"><b>KR6 nuevo: se empieza a medir en diciembre de 2026.</b> Las semanas de noviembre van en gris solo como referencia, sin marcar si cumplen; sirven para comparar después.</p>' if a < d.OKR["kr6_inicio"] else
            '<p style="margin:0;font-size:13px;color:#5A5770">Base = noviembre 2026. Las publicaciones más recientes siguen sumando: un «abajo» al lunes puede cambiar con los días.</p>')))
+    out.append(leads_semana(a, b, pa, pb))
     _dh = dia_hora(ps, "Las publicaciones de esta semana por red, según el día y la hora en que salieron.")
     if _dh: out.append(_dh)
     out.append('<section style="display:flex;flex-direction:column;gap:14px">' + h2("Cada pieza, red por red", "Ordenadas por interacciones. La barra compara las redes dentro de la misma pieza. Toca una red para abrir la publicación.") + cards + '</section>')
