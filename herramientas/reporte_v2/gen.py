@@ -436,6 +436,18 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .fn{{box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}}.fn:nth-child(3){{background:linear-gradient(135deg,#4A2AA8,#8B5CF6)!important}}
 .gauge svg path:last-of-type{{filter:drop-shadow(0 4px 6px rgba(110,63,216,.45))}}
 .okrs .gauge{{background:var(--card);border-radius:12px;padding:10px 6px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35)}}
+.segs.res{{display:block}}
+.resh{{max-width:780px}}.rt{{margin:0 0 6px;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;color:#fff}}.ri{{margin:0;color:rgba(255,255,255,.8);font-size:15px}}
+.rsub{{margin:20px 0 10px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#D9C8FF}}
+.rkpis{{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
+.rk{{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px}}
+.rkv{{font-size:clamp(30px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1;color:#fff}}.rkl{{font-weight:700;margin:6px 0 4px;color:#fff}}.rks{{font-size:13px;color:rgba(255,255,255,.78)}}
+.rbot{{display:grid;gap:20px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+@media(max-width:760px){{.rbot{{grid-template-columns:1fr}}}}
+.rtab{{width:100%;border-collapse:collapse;font-size:14px;color:#fff}}.rtab th{{text-align:left;font-size:12px;color:rgba(255,255,255,.7);font-weight:600;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.2)}}
+.rtab td{{padding:8px;border-bottom:1px solid rgba(255,255,255,.12)}}.rtab .num{{text-align:right}}
+.rfoot{{font-size:12px;color:rgba(255,255,255,.7);margin:8px 0 0}}
+.rhall{{background:rgba(255,255,255,.95);color:#1D1B2E;border-radius:14px;padding:4px 18px 16px;box-shadow:0 18px 36px -18px rgba(0,0,0,.5)}}.rhall .rsub{{color:#6E3FD8}}.rhall p{{margin:0;font-size:16px;line-height:1.5}}.rhall b{{color:#6E3FD8}}
 .narr{{margin:0;font-size:17px;line-height:1.35}}.big2{{font-size:22px;color:var(--vio)}}
 .leadsn{{background:var(--soft);border-radius:14px;padding:16px 20px}}
 .lrow{{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:12px 0}}
@@ -573,14 +585,28 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <main class="wrap">
 
 <section class="tab" data-id="portada">
-<h2>Portada y resumen ejecutivo</h2><p class="sub">Noviembre contra octubre completo. Piezas, impresiones e interacciones van con todas las redes. La tasa se da también sin Facebook, porque Facebook da mucho alcance con muy poca reacción y la hunde.</p>
-<div class="chap"><span class="chn">1</span>Resumen del mes</div><div class="segs">
-<div class="segh"><p class="narr">Cerrando noviembre, el alcance creció</p><div class="segv">+112 %</div><p class="narr"><b>26,732 impresiones</b> (octubre: 12,636).</p>
-<div class="seg2"><span class="segv2">+5 %</span> en engagement: <b>399 interacciones</b> (octubre: 381).</div>
-<div class="seg2"><span class="segv2">+83</span> seguidores nuevos (<span class="ch up">▲ +2.7 %</span>).</div>
-<div class="cs" style="margin-top:6px">El alcance se duplicó por 2 reels virales de Facebook (P7 y P9).</div></div>
-<div><div class="cl" style="margin-bottom:6px">Seguidores nuevos por red</div><div class="segg"><div class="sp"><div class="spn"><span class="dot" style="background:#01A86C"></span>Facebook</div><div class="spv">+50</div><div class="spd"><span class="ch up">▲ +2.0 %</span> · total 2,497<br><span class="muted">Octubre: +12</span></div></div><div class="sp"><div class="spn"><span class="dot" style="background:#E1306C"></span>Instagram</div><div class="spv">+30</div><div class="spd"><span class="ch up">▲ +4.7 %</span> · total 668<br><span class="muted">Octubre: +21</span></div></div><div class="sp"><div class="spn"><span class="dot" style="background:#1D1B2E"></span>TikTok</div><div class="spv">+3</div><div class="spd"><span class="ch up">▲ +23 %</span> · total 16<br><span class="muted">Octubre: sin dato (se midió desde el 8 nov)</span></div></div><div class="sp"><div class="spn"><span class="dot" style="background:#0A66C2"></span>LinkedIn</div><div class="spv muted">n. d.</div><div class="spd muted">HubSpot no da seguidores</div></div>
-</div></div></div>
+<h2>Portada y resumen ejecutivo</h2>
+<div class="chap"><span class="chn">1</span>Resumen del mes</div><div class="segs res">
+<div class="resh"><h3 class="rt">Noviembre en cifras</h3><p class="ri">Comparativo contra septiembre y octubre completo. Las métricas de impresiones e interacciones incluyen todas las redes. La tasa de interacción también se analiza sin Facebook para distinguir el desempeño de las demás plataformas.</p></div>
+<div class="rsub">Visibilidad e interacción</div>
+<div class="rkpis">
+<div class="rk"><div class="rkv">+112 %</div><div class="rkl">Impresiones</div><div class="rks">26,732 en noviembre vs. 12,636 en octubre.</div></div>
+<div class="rk"><div class="rkv">+5 %</div><div class="rkl">Interacciones</div><div class="rks">399 en noviembre vs. 381 en octubre.</div></div>
+<div class="rk"><div class="rkv">3.9 %</div><div class="rkl">Tasa sin Facebook</div><div class="rks">La respuesta proporcional mejoró frente a octubre.</div></div>
+<div class="rk"><div class="rkv">+83</div><div class="rkl">Seguidores nuevos</div><div class="rks">El crecimiento estuvo impulsado principalmente por Facebook e Instagram.</div></div>
+</div>
+<div class="rbot">
+<div><div class="rsub">Seguidores nuevos por red</div>
+<table class="rtab"><thead><tr><th>Red</th><th class="num">Noviembre</th><th class="num">Octubre</th></tr></thead><tbody>
+<tr><td><span class="dot" style="background:#01A86C"></span>Facebook</td><td class="num"><b>+50</b></td><td class="num">+12</td></tr>
+<tr><td><span class="dot" style="background:#E1306C"></span>Instagram</td><td class="num"><b>+30</b></td><td class="num">+21</td></tr>
+<tr><td><span class="dot" style="background:#FFFFFF"></span>TikTok</td><td class="num"><b>+3</b></td><td class="num">Sin dato comparable</td></tr>
+<tr><td><span class="dot" style="background:#0A66C2"></span>LinkedIn</td><td class="num">N. D.</td><td class="num">N. D.</td></tr>
+</tbody></table>
+<p class="rfoot">TikTok se comenzó a medir el 8 de noviembre. HubSpot no proporciona el dato de seguidores de LinkedIn.</p></div>
+<div class="rhall"><div class="rsub">Hallazgo del mes</div><p>Dos reels de Facebook concentraron el <b>60 %</b> de las impresiones. El crecimiento de visibilidad no se tradujo en un aumento proporcional de interacciones ni en captación orgánica de leads.</p></div>
+</div>
+</div>
 <div class="chap"><span class="chn">2</span>Leads, pauta y metas</div><div class="leadsn"><p class="narr">Con el community management se registraron <b class="big2">7 leads</b> de 18 contactos en redes.</p>
 <div class="lrow"><div><div class="cv">7 <small>pasados a Ventas</small></div><div class="cs">todos los leads del registro</div></div>
 <div><div class="cv">1 SQL · 1 cliente</div><div class="cs">de los 108 contactos de redes en HubSpot (ambos por anuncio) · demos: Ventas no las registra</div></div>
@@ -591,7 +617,7 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div><div class="cv">960 <small>MXN</small></div><div class="cs">costo real por lead de producto (48) · oct: 529 MXN · registro al webinar: 11.51 MXN</div></div></div>
 <div class="alert" style="margin:0 0 12px">⚠ 82 de 104 contactos de pauta sin primer contacto de Ventas (31 h de espera promedio en los atendidos).</div>
 <div class="okrs"><div class="cl" style="width:100%">Metas del mes (OKRs)</div>{GAUGES}<span class="okc">Webinar 8 dic <b>168 registros</b></span><span class="okc">KR6 por red: arranca en diciembre</span></div></div>
-<p class="note" style="margin:6px 0 16px">Seguidores: Facebook al 28 nov; Instagram del 2 al 29 nov; TikTok del 8 al 29 nov (Metricool).</p>
+
 <div class="chap"><span class="chn">3</span>Números del mes contra octubre</div><div class="grid g2">
 {kcard("Piezas publicadas", [("Únicas (orgánicas)","22","19",delta(22,19),""),("Anuncios BOFU","6","5",delta(6,5),""),("Total","28","24",delta(28,24),"tot")], "Se publicó más: 4 piezas más que en octubre y arriba de la meta de 25.<br>Se rediseñaron y crearon piezas para TaaS.", "")}
 {kcard("Impresiones (alcance)", [("Total","26,732","12,636",delta(26732,12636),"tot")], "Se duplicó por 2 reels virales de Facebook.<br>P7 y P9 dieron el 60 % de las impresiones del mes.", '<ul><li><b>Alcance e interacción no son lo mismo.</b> Alcance es cuánta gente vio la pieza (impresiones). Interacción es cuánta de esa gente hizo algo: like, comentario o compartido. Una pieza puede llegar a muchos y que casi nadie reaccione.</li><li><b>Por qué subió:</b> dos reels se hicieron virales, P7 (10,393 vistas) y P9 (5,758). Juntos son 16,151, el 60 % del mes.</li><li>Por red: LinkedIn 4,140 (−24 %) · Instagram 1,387 (−44 %) · Facebook 18,511 (+551 %) · TikTok 2,694 (+43 %).</li></ul>')}
