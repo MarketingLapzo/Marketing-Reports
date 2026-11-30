@@ -429,7 +429,7 @@ h3{{font-size:18px;margin:0 0 12px}}
 .kt thead th{{color:var(--mut);font-weight:600;font-size:13px}}
 .kt td.kn{{font-size:20px;font-weight:800;letter-spacing:-.01em}}
 .kt tr.tot th,.kt tr.tot td.kn{{color:var(--vio)}}
-.lect{{font-size:14px;margin:10px 0 0;font-weight:500}}
+.lect{{font-size:15px;margin:10px 0 0;font-weight:400;line-height:1.5}}
 .segs{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;background:var(--vios);border-radius:14px;padding:20px 22px;margin-bottom:12px}}
 @media(max-width:700px){{.segs{{grid-template-columns:1fr}}}}
 .segv{{font-size:clamp(44px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--vio)}}
@@ -508,7 +508,7 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .lmini{{background:var(--card);border-radius:12px;padding:10px 14px;margin:14px 0 16px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35)}}
 .lmt{{font-size:12px;font-weight:700;color:var(--vio);text-transform:uppercase;letter-spacing:.03em}}
 .lmrow{{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;margin-top:4px}}.lmrow b{{font-size:20px;color:var(--vio)}}.lmrow small{{color:var(--mut);font-size:12px}}.lmrow .lfa{{font-size:16px}}.lsep{{color:var(--mut)}}
-.lmw{{font-size:12px;color:var(--rd);margin-top:6px}}
+.lmw{{font-size:13px;color:var(--rd);margin-top:8px;border-left:3px solid var(--rd);padding-left:10px;line-height:1.6}}
 .okgrid{{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}}
 @media(max-width:700px){{.okgrid{{grid-template-columns:1fr}}}}
 .okc2{{background:var(--card);border-radius:12px;padding:10px 12px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35)}}
@@ -519,6 +519,11 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .okn{{font-size:12px;color:var(--mut)}}
 .okwide{{grid-column:1/-1}}.okwide .kt td.kn{{font-size:18px}}
 .kdef{{margin:10px 0 0;font-size:13px;color:var(--mut);background:var(--soft);border-radius:8px;padding:8px 10px}}
+.alrt{{display:flex;gap:14px;align-items:center;margin:0 0 12px;background:linear-gradient(135deg,var(--rds),color-mix(in srgb,var(--rds) 60%,var(--card)));border:1px solid color-mix(in srgb,var(--rd) 25%,transparent);border-radius:14px;padding:12px 16px}}
+.alri{{flex:none;width:38px;height:38px;border-radius:50%;background:var(--rd);color:#fff;font:800 20px Inter,Arial,sans-serif;display:flex;align-items:center;justify-content:center}}
+.alrt1{{font-size:12px;font-weight:700;color:var(--rd);text-transform:uppercase;letter-spacing:.03em}}
+.alrv{{font-size:26px;font-weight:800;color:var(--rd);line-height:1.1;letter-spacing:-.02em}}.alrv small{{font-size:14px;font-weight:600}}
+.alrs{{font-size:13px;color:var(--ink)}}
 .narr{{margin:0;font-size:17px;line-height:1.35}}.big2{{font-size:22px;color:var(--vio)}}
 .leadsn{{background:var(--soft);border-radius:14px;padding:16px 20px}}
 .lrow{{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:12px 0}}
@@ -529,7 +534,7 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .cv{{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}}.cv small{{font-size:14px;font-weight:600;color:var(--mut)}}
 .cs{{font-size:13px;color:var(--mut)}}.ok{{color:var(--gr);font-size:20px}}
 .lgrid{{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
-.vh{{margin:0 0 8px;font-size:15px}}
+.vh{{margin:0 0 8px;font-size:16px;font-weight:700}}
 .hb{{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 52px;gap:8px;align-items:center;padding:5px 0}}
 .hbl{{font-size:14px;font-weight:600;line-height:1.2}}.hbl small{{display:block;font-weight:400;color:var(--mut);font-size:12px}}
 .hbt{{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}}.hbt i{{display:block;height:100%;background:light-dark(#B9B5CC,#5A5672)}}
@@ -567,7 +572,7 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .vsub{{text-align:center;font-size:11px;color:var(--mut)}}
 .vch{{text-align:center;font-size:12px;margin-top:2px}}.vch .ch{{font-size:12px}}
 @media(max-width:600px){{.rrow{{grid-template-columns:74px minmax(0,1fr) 66px;gap:6px}}.rb small{{display:block;font-size:11px;margin-top:-2px}}.rb.old small{{display:none}}.rb{{flex-wrap:wrap;column-gap:6px}}}}
-.rchart h4{{margin:0 0 8px;font-size:15px}}
+.rchart h4{{margin:0 0 8px;font-size:16px}}
 .rrow{{display:grid;grid-template-columns:88px minmax(0,1fr) 78px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}}
 .rlab{{font-size:14px;font-weight:600;white-space:nowrap}}
 .rbars{{display:grid;gap:3px}}
@@ -682,7 +687,7 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="okrs"><div class="cl" style="width:100%">Metas del mes (OKRs) · 3 de 3 cumplidas</div><div class="okgrid">{OKRC}</div></div>
 <div class="lmini"><div class="lmt">Leads de redes</div>
 <div class="lmrow"><span><b>18</b> contactos</span><span class="lfa">→</span><span><b>7</b> leads a Ventas <small>(6 a Julio · 1 a Fer, reescalado a Ricardo Garza)</small></span><span class="lsep">·</span><span><b>1</b> SQL <small>(AI Course Builder)</small></span></div>
-<div class="lmw">⚠ 3 por contactar:<br>José Luis Morales (Todo mundo a las 12, 17 nov)<br>Maite Rodríguez (Shamex Consultor, 24 nov)<br>Rubén S. Nava (Siscal, 25 nov)</div></div>
+<div class="lmw"><b>3 por contactar</b><br>José Luis Morales (Todo mundo a las 12, 17 nov)<br>Maite Rodríguez (Shamex Consultor, 24 nov)<br>Rubén S. Nava (Siscal, 25 nov)</div></div>
 <div class="meta"><div class="mh">Pauta en Meta Ads · noviembre</div>
 <div class="mtop"><div class="mk"><div class="ml">Inversión total</div><div class="mv">48,024 <small>MXN</small></div><div class="ms">Octubre: 27,491 MXN</div></div>
 <div class="mk"><div class="ml">Costo promedio por resultado</div><div class="mv">222 <small>MXN</small></div><div class="ms">Octubre: 529 MXN · 216 resultados = 168 registros + 48 leads</div></div></div>
@@ -690,7 +695,7 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="msplit"><div class="mc strong"><div class="mct">Campañas de producto</div><div class="mv">960 <small>MXN por lead</small></div><div class="ms">48 leads · 46,090 MXN · octubre: 529 MXN por lead</div><div class="mdet">Universidad corporativa 697 (21) · AI Course Builder 993 (17) · TaaS 1,457 (10)</div></div>
 <div class="mc light"><div class="mct">Campaña webinar</div><div class="mv">11.51 <small>MXN por registro</small></div><div class="ms">168 registros · 1,934 MXN</div><div class="mdet">Registro = se inscribió al webinar del 8 dic. No es un lead de venta: no pidió demo ni cotización.</div></div></div>
 <div class="mbar"><i style="flex:46090"></i><i style="flex:1934"></i></div><div class="ms" style="margin-top:4px">De cada 100 MXN invertidos, 96 fueron a producto y 4 al webinar.</div></div>
-<div class="alert" style="margin:0 0 12px">⚠ 82 de 104 contactos de pauta sin primer contacto de Ventas (31 h de espera promedio en los atendidos).</div>
+<div class="alrt"><div class="alri">!</div><div class="alrb"><div class="alrt1">Contactos de pauta sin atender</div><div class="alrv">82 <small>de 104</small></div><div class="alrs">no tienen primer contacto de Ventas en HubSpot · en los atendidos, la espera promedio fue de 31 h</div></div></div>
 </div>
 
 <div class="chap"><span class="chn">3</span>Números del mes contra octubre</div><div class="grid g2">
