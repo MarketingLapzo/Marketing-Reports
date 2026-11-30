@@ -259,6 +259,15 @@ def spark(vals,col="#C4B5FD"):
     return f'<svg class="spk" viewBox="0 0 {W} {H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{col}" stop-opacity=".45"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient></defs><path d="{area}" fill="url(#sg)"/><path d="{dd}" fill="none" stroke="{col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="{lx:.1f}" cy="{ly:.1f}" r="3.2" fill="#fff"/></svg>'
 SPK={k:spark([w[k] for w in WK]) for k in ("imp","it","t","seg")}
 
+
+def okrc(kr, que, val, meta_txt, pct, nota):
+    w = min(pct, 100)
+    return f'''<div class="okc2"><div class="okh"><span class="okkr">{kr}</span><span class="okok">✔ Cumplida</span></div><div class="okq">{que}</div><div class="okv">{val} <small>{meta_txt}</small></div><div class="okbar"><i style="width:{w}%"></i></div><div class="okn">{nota}</div></div>'''
+OKRC = (okrc("KR1", "Piezas publicadas", "28", "de 25", 112, "3 más que la meta (22 orgánicas + 6 BOFU)")
+      + okrc("KR3", "Leads de redes", "7", "de 4", 175, "Meta: 1 por semana")
+      + okrc("KR4", "Reporte semanal", "3", "de 3", 100, "Una por semana desde el 10 nov")
+      + okrc("KR2", "Engagement", "+5 %", "meta: que suba", 100, "399 interacciones contra 381 en octubre"))
+
 # TAB 2 tabla meses
 FOL = {"Facebook": {"2026-09": "+26", "2026-10": "+12", "2026-11": "+50*"}, "Instagram": {"2026-09": "n. d.", "2026-10": "+21", "2026-11": "+32*"}}
 def mrow(r):
@@ -499,6 +508,13 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .lmt{{font-size:12px;font-weight:700;color:var(--vio);text-transform:uppercase;letter-spacing:.03em}}
 .lmrow{{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;margin-top:4px}}.lmrow b{{font-size:20px;color:var(--vio)}}.lmrow small{{color:var(--mut);font-size:12px}}.lmrow .lfa{{font-size:16px}}.lsep{{color:var(--mut)}}
 .lmw{{font-size:12px;color:var(--rd);margin-top:6px}}
+.okgrid{{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));width:100%}}
+.okc2{{background:var(--card);border-radius:12px;padding:12px 14px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35)}}
+.okh{{display:flex;justify-content:space-between;align-items:center}}.okkr{{font-size:11px;font-weight:800;color:#fff;background:var(--vio);border-radius:99px;padding:2px 8px}}
+.okok{{font-size:12px;font-weight:700;color:var(--gr);background:var(--grs);border-radius:99px;padding:2px 8px}}
+.okq{{font-weight:700;font-size:14px;margin-top:8px}}.okv{{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}}.okv small{{font-size:13px;font-weight:600;color:var(--mut)}}
+.okbar{{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0 6px}}.okbar i{{display:block;height:100%;background:linear-gradient(90deg,#4A2AA8,#8B5CF6)}}
+.okn{{font-size:12px;color:var(--mut)}}
 .narr{{margin:0;font-size:17px;line-height:1.35}}.big2{{font-size:22px;color:var(--vio)}}
 .leadsn{{background:var(--soft);border-radius:14px;padding:16px 20px}}
 .lrow{{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:12px 0}}
@@ -659,10 +675,10 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 </div>
 </div>
 <div class="chap"><span class="chn">2</span>Metas, leads y pauta</div><div class="leadsn">
-<div class="okrs"><div class="cl" style="width:100%">Metas del mes (OKRs)</div>{GAUGES}<span class="okc">Webinar 8 dic <b>168 registros</b></span><span class="okc">KR6 por red: arranca en diciembre</span></div>
+<div class="okrs"><div class="cl" style="width:100%">Metas del mes (OKRs) · 4 de 4 cumplidas</div><div class="okgrid">{OKRC}</div></div>
 <div class="lmini"><div class="lmt">Leads de redes</div>
 <div class="lmrow"><span><b>18</b> contactos</span><span class="lfa">→</span><span><b>7</b> leads a Ventas <small>(6 a Julio · 1 a Fer, reescalado a Ricardo Garza)</small></span><span class="lsep">·</span><span><b>1</b> SQL <small>(AI Course Builder)</small></span></div>
-<div class="lmw">⚠ 3 por contactar: José Luis Morales (Todo mundo a las 12, 17 nov) · Maite Rodríguez (Shamex Consultor, 24 nov) · Rubén S. Nava (Siscal, 25 nov)</div></div>
+<div class="lmw">⚠ 3 por contactar:<br>José Luis Morales (Todo mundo a las 12, 17 nov)<br>Maite Rodríguez (Shamex Consultor, 24 nov)<br>Rubén S. Nava (Siscal, 25 nov)</div></div>
 <div class="meta"><div class="mh">Pauta en Meta Ads · noviembre</div>
 <div class="mtop"><div class="mk"><div class="ml">Inversión total</div><div class="mv">48,024 <small>MXN</small></div><div class="ms">Octubre: 27,491 MXN</div></div>
 <div class="mk"><div class="ml">Costo promedio por resultado</div><div class="mv">222 <small>MXN</small></div><div class="ms">Octubre: 529 MXN · 216 resultados = 168 registros + 48 leads</div></div></div>
