@@ -480,6 +480,21 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .lfa{{font-size:26px;color:var(--vio);font-weight:800}}
 .lnote{{margin:10px 0 0;font-size:14px;color:var(--rd);font-weight:600}}
 .lsql{{margin:8px 0 14px;font-size:14px}}.lsql span{{color:var(--mut);font-size:12px}}
+.meta{{margin:14px 0;border-radius:18px;padding:18px 20px;background:linear-gradient(135deg,rgba(186,230,253,.55),rgba(165,180,252,.35));border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 18px 40px -24px rgba(14,116,144,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
+:root[data-theme=dark] .meta{{background:linear-gradient(135deg,rgba(14,116,144,.35),rgba(67,56,202,.25));border-color:rgba(255,255,255,.12)}}
+@media(prefers-color-scheme:dark){{:root:not([data-theme=light]) .meta{{background:linear-gradient(135deg,rgba(14,116,144,.35),rgba(67,56,202,.25));border-color:rgba(255,255,255,.12)}}}}
+.mh{{font-weight:800;font-size:15px;color:light-dark(#0C4A6E,#BAE6FD);margin-bottom:10px}}
+.mtop,.msplit{{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}}
+.mk{{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);border-radius:14px;padding:12px 14px}}
+:root[data-theme=dark] .mk{{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}}
+.ml{{font-size:12px;font-weight:700;color:light-dark(#0E7490,#7DD3FC);text-transform:uppercase;letter-spacing:.03em}}
+.mv{{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}}.mv small{{font-size:13px;font-weight:600;color:var(--mut)}}
+.ms{{font-size:13px;color:var(--mut)}}.mdet{{font-size:12px;margin-top:6px;opacity:.85}}
+.mc{{border-radius:14px;padding:12px 14px}}.mct{{font-weight:700;font-size:14px}}
+.mc.strong{{background:linear-gradient(135deg,#0369A1,#1D4ED8);color:#fff;box-shadow:0 12px 26px -14px rgba(29,78,216,.8)}}.mc.strong .mv,.mc.strong small,.mc.strong .ms{{color:#fff}}.mc.strong .ms{{opacity:.85}}
+.mc.light{{background:rgba(255,255,255,.7);border:1px solid rgba(186,230,253,.9)}}.mc.light .mv{{color:#0369A1}}
+:root[data-theme=dark] .mc.light{{background:rgba(255,255,255,.08);border-color:rgba(125,211,252,.3)}}
+.mbar{{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:12px;gap:2px}}.mbar i:first-child{{background:#1D4ED8}}.mbar i:last-child{{background:#7DD3FC}}
 .narr{{margin:0;font-size:17px;line-height:1.35}}.big2{{font-size:22px;color:var(--vio)}}
 .leadsn{{background:var(--soft);border-radius:14px;padding:16px 20px}}
 .lrow{{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:12px 0}}
@@ -643,10 +658,13 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <p class="lnote">⚠ 2 esperando respuesta de Ventas: universidad corporativa desde el 25 nov y AI Course Builder desde el 2 nov.</p>
 <p class="lsql"><b>1 SQL</b> en todas las campañas de Meta Ads <span>· AI Course Builder 1 · Universidad corporativa 0 · TaaS 0 · Webinar 0 (HubSpot)</span></p>
 
-<div class="cl" style="margin-top:4px">Pauta en Meta Ads</div><div class="lrow">
-<div><div class="cv">48,024 <small>MXN</small></div><div class="cs">invertidos · octubre: 27,491 MXN</div></div>
-<div><div class="cv">222 <small>MXN</small></div><div class="cs">costo promedio por resultado (216): mezcla registros y leads</div></div>
-<div><div class="cv">960 <small>MXN</small></div><div class="cs">costo real por lead de producto (48) · oct: 529 MXN · registro al webinar: 11.51 MXN</div></div></div>
+<div class="meta"><div class="mh">Pauta en Meta Ads · noviembre</div>
+<div class="mtop"><div class="mk"><div class="ml">Inversión total</div><div class="mv">48,024 <small>MXN</small></div><div class="ms">Octubre: 27,491 MXN</div></div>
+<div class="mk"><div class="ml">Costo promedio por resultado</div><div class="mv">222 <small>MXN</small></div><div class="ms">Octubre: 529 MXN · 216 resultados (registros + leads)</div></div></div>
+<div class="ml" style="margin-top:14px">Costo real, separado por tipo de campaña</div>
+<div class="msplit"><div class="mc strong"><div class="mct">Campañas de producto</div><div class="mv">960 <small>MXN por lead</small></div><div class="ms">48 leads · 46,090 MXN · octubre: 529 MXN por lead</div><div class="mdet">Universidad corporativa 697 (21) · AI Course Builder 993 (17) · TaaS 1,457 (10)</div></div>
+<div class="mc light"><div class="mct">Campaña webinar</div><div class="mv">11.51 <small>MXN por registro</small></div><div class="ms">168 registros · 1,934 MXN</div><div class="mdet">Webinar «Registro de jornada 2027», 8 dic</div></div></div>
+<div class="mbar"><i style="flex:46090"></i><i style="flex:1934"></i></div><div class="ms" style="margin-top:4px">De cada 100 MXN invertidos, 96 fueron a producto y 4 al webinar.</div></div>
 <div class="alert" style="margin:0 0 12px">⚠ 82 de 104 contactos de pauta sin primer contacto de Ventas (31 h de espera promedio en los atendidos).</div>
 <div class="okrs"><div class="cl" style="width:100%">Metas del mes (OKRs)</div>{GAUGES}<span class="okc">Webinar 8 dic <b>168 registros</b></span><span class="okc">KR6 por red: arranca en diciembre</span></div></div>
 
