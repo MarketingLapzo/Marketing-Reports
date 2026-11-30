@@ -269,6 +269,7 @@ OKRC = (okrc("KR1", "Piezas publicadas", "28", "de 25", 112, "22 orgánicas + 6 
       + okrc("KR2", "Engagement", "+5 %", "interacciones", 100, '381 → 399 · <span class="ch up">▲ subió 18</span>')
       + okrc("KR3", "Leads de redes", "7", "de 4", 175, "Meta: 1 por semana"))
 
+REGDON = donut([("Webinar 8 dic", 168, "#059669"), ("Universidad corporativa", 21, "#1E1B4B"), ("AI Course Builder", 17, "#4338CA"), ("TaaS", 10, "#818CF8")], "216", "registros")
 # TAB 2 tabla meses
 FOL = {"Facebook": {"2026-09": "+26", "2026-10": "+12", "2026-11": "+50*"}, "Instagram": {"2026-09": "n. d.", "2026-10": "+21", "2026-11": "+32*"}}
 def mrow(r):
@@ -526,6 +527,8 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .alrs{{font-size:13px;color:var(--ink)}}
 .mhead{{font-size:clamp(22px,2.8vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 14px;color:var(--ink)}}
 .mnums{{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:6px 0 12px}}.mnums>div{{background:rgba(255,255,255,.85);border:1px solid #BAE6FD;border-radius:14px;padding:12px 16px;box-shadow:0 10px 22px -16px rgba(3,105,161,.6)}}.mbig{{color:#0369A1;font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1}}.mlab{{font-size:14px;color:var(--mut);margin-top:4px}}
+.mcpr{{background:#fff;border:2px solid #0369A1;border-radius:16px;padding:14px 18px;margin-bottom:12px;box-shadow:0 14px 30px -18px rgba(3,105,161,.7)}}.mcg{{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:8px}}.mc1,.mc2{{border-radius:12px;padding:12px 16px}}.mc1{{background:linear-gradient(135deg,#1E1B4B,#4338CA);color:#fff}}.mc2{{background:linear-gradient(135deg,#047857,#10B981);color:#fff}}.mct{{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}}.mcb{{font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1.05}}.mcs{{font-size:13px;opacity:.9;margin-top:2px}}.mcn{{font-size:13px;color:var(--mut);margin:10px 0 0}}
+.mdon{{background:rgba(255,255,255,.75);border:1px solid #BAE6FD;border-radius:14px;padding:12px 16px;margin-bottom:12px}}.mdon .donut{{gap:24px;margin-top:6px}}.mdon .dlg{{font-size:14px}}
 .msb{{display:flex;border-radius:10px;overflow:hidden;font-size:14px;color:#fff;min-height:40px}}
 .msb>div{{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;min-width:0}}.msb span{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}.msb b{{font-size:16px}}
 .msbd{{background:#1E1B4B;min-width:260px!important}}.msb b{{white-space:nowrap}}.msbg{{background:#059669}}
@@ -712,7 +715,9 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="lmrow"><span><b>18</b> contactos</span><span class="lfa">→</span><span><b>7</b> leads a Ventas <small>(6 a Julio · 1 a Fer, reescalado a Ricardo Garza)</small></span><span class="lsep">·</span><span><b>1</b> SQL <small>(AI Course Builder)</small></span></div>
 <div class="lmw"><b>3 por contactar</b><br>José Luis Morales (Todo mundo a las 12, 17 nov)<br>Maite Rodríguez (Shamex Consultor, 24 nov)<br>Rubén S. Nava (Siscal, 25 nov)</div></div>
 <div class="meta"><div class="mh">Pauta en Meta Ads · noviembre</div>
-<div class="mnums"><div><div class="mbig">$48,024</div><div class="mlab">invertidos en noviembre</div></div><div><div class="mbig">216</div><div class="mlab">registros</div></div><div><div class="mbig">$222</div><div class="mlab">promedio general (octubre $529)</div></div></div>
+<div class="mnums"><div><div class="mbig">$48,024</div><div class="mlab">invertidos en noviembre</div></div><div><div class="mbig">216</div><div class="mlab">registros</div></div><div><div class="mbig">$222</div><div class="mlab">promedio de todo junto (octubre $529)</div></div></div>
+<div class="mcpr"><div class="ml">Costo por registro · cada tipo con lo suyo</div><div class="mcg"><div class="mc1"><div class="mct">Producto</div><div class="mcb">$960</div><div class="mcs">por registro<br>$46,090 ÷ 48 registros · universidad corporativa, AI Course Builder y TaaS</div></div><div class="mc2"><div class="mct">Webinar 8 dic</div><div class="mcb">$11.51</div><div class="mcs">por registro<br>$1,934 ÷ 168 registros</div></div></div><p class="mcn">No se comparan entre sí: un registro de producto es alguien que pide información para comprar; uno de webinar, alguien que se inscribe a un evento gratis. El $222 mezcla los dos.</p></div>
+<div class="mdon"><div class="ml">Registros por campaña</div>{REGDON}</div>
 <div class="msb"><div class="msbd" style="flex:48"><span><b>48</b> registros · producto</span><b>22 %</b></div><div class="msbg" style="flex:168"><span><b>168</b> registros · webinar</span><b>78 %</b></div></div>
 <div class="msbc"><span>Últimos 30 días: 48 registros ($960 c/u) · últimos 7 días: 4 registros ($2,745 c/u)</span><span>Desde el 23 nov (8 días): 168 registros ($11.51 c/u)</span></div>
 <div class="ml" style="margin:16px 0 8px">Desglose por campaña · noviembre</div>
