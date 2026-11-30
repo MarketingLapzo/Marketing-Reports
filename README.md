@@ -9,6 +9,7 @@ Reportes de marketing de Lapzo publicados como páginas estáticas (GitHub Pages
 | Redes sociales · reporte semanal | [`rrss/semanal/2026-11-23/`](rrss/semanal/2026-11-23/) | 23 – 29 nov 2026 (comparado con 16 – 22 nov) |
 | Redes sociales · reporte semanal | [`rrss/semanal/2026-11-16/`](rrss/semanal/2026-11-16/) | 16 – 22 nov 2026 (comparado con 9 – 15 nov) |
 | Redes sociales · reporte semanal | [`rrss/semanal/2026-11-10/`](rrss/semanal/2026-11-10/) | 10 – 16 nov 2026 (comparado con 3 – 9 nov) |
+| Redes sociales · noviembre 2026 · reporte v2.0 (borrador) | [`rrss/2026-11/reporte-v2.html`](rrss/2026-11/reporte-v2.html) | 1 – 29 nov 2026: 8 pestañas, conectores y portada ejecutiva. Se genera con `herramientas/reporte_v2/gen.py` |
 | Redes sociales orgánicas · noviembre 2026 (parcial) | [`rrss/2026-11/`](rrss/2026-11/) | 1 – 30 nov 2026 (se reemplaza con el mes completo en diciembre) |
 | Redes sociales orgánicas · octubre 2026 | [`rrss/2026-10/`](rrss/2026-10/) | 1 – 31 oct 2026 |
 | Redes sociales orgánicas · septiembre 2026 | [`rrss/2026-09/`](rrss/2026-09/) | 1 – 30 sep 2026 (actividad desde el 19 sep) |
@@ -36,7 +37,7 @@ Interacciones = likes + comentarios + compartidos; tasa de interacción = intera
 | Red | Fuente | Nota |
 |---|---|---|
 | LinkedIn | HubSpot (Social) | HubSpot no da clics ni seguidores: aparecen como "no disponible". |
-| Instagram, Facebook, TikTok | Metricool (marca go_lapzo) | Lo que Metricool no tiene y HubSpot sí (por ejemplo, comentarios y compartidos de reels de Facebook) se completa con HubSpot y se marca «de HubSpot». Metricool no tiene historial de seguidores de TikTok. |
+| Instagram, Facebook, TikTok | Metricool (marca go_lapzo) | Lo que Metricool no tiene y HubSpot sí (por ejemplo, comentarios y compartidos de reels de Facebook) se completa con HubSpot y se marca «de HubSpot». Metricool tiene seguidores de TikTok desde el 8 nov 2026. |
 | Meta Ads (pagado) | Facebook Ads | |
 
 Los reportes de redes se generan con `herramientas/generar_rrss.py` (seguidores, aprendizajes y diseño)

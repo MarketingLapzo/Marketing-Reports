@@ -12,6 +12,20 @@ Las historias de Instagram y Facebook todavía no se incluyen (próximamente).
 - **Qué cambiamos en la parrilla del mes siguiente:**
 -->
 
+## Noviembre 2026 · cierre con el reporte v2.0 (30 nov 2026)
+
+Datos de Metricool, HubSpot, Meta Ads y la hoja de planeación, cruzados el 30 nov. Son hallazgos con dato; quedan por confirmar en la tarea de análisis de la usuaria.
+
+- **El alcance se duplicó por Facebook, no por todas las redes.** 26,732 impresiones (+112 % contra octubre), pero P7 y P9 (reels virales de Facebook) dieron el 60 %. Sin Facebook, las impresiones bajaron 16 %. *Método: el total mide volumen; la tasa se mide también sin Facebook.*
+- **Más piezas, menos alcance por pieza.** Instagram pasó de 154 a 82 impresiones por publicación y LinkedIn de 454 a 276; TikTok fue la única que creció por video (337, +8 %). Repetir: revisar frecuencia antes de sumar volumen.
+- **«Te leemos en comentarios» no trae comentarios.** 7 piezas con ese cierre, 0 comentarios. Los comentarios fuera de Facebook llegaron cuando la pieza ofrecía algo (plantilla de P22, registro de P31). Probar: palabra clave con recurso o pregunta de una palabra.
+- **Abrir con una cifra rinde menos.** Gancho con dato o cifra: 2.5 % sin Facebook; con pregunta, 4.9 %. En reels de Instagram, el gancho de escenario fue el que menos se saltó (P18: 54 % se fue en 3 s, contra 80 a 91 % en los demás). *Gancho y cierre clasificados por Claude con el copy publicado.*
+- **Lo que funciona por contenido:** Experta en talento (4.1 %, 15 de 22 piezas), modo B · Reflexiva (4.3 %, 10 piezas) y tipo Identificación y Educativo. Datos y estudios quedó al final (2.0 %).
+- **Seguidores:** +83 en el mes (+2.7 %): Facebook +50, Instagram +30, TikTok +3 (Metricool ya da seguidores de TikTok desde el 8 nov).
+- **Leads y pauta:** 7 leads de 18 contactos, todos por Facebook y 6 de 7 por anuncio. Meta Ads: 48,024 MXN; el costo real por lead de producto fue 960 MXN (octubre 529); el registro al webinar costó 11.51 MXN. 82 de 104 contactos de pauta no tienen primer contacto de Ventas en HubSpot. *Método: no mezclar registros al webinar con leads de producto en el costo por lead.*
+- **Horarios:** 35 de 57 publicaciones salieron en la mañana; la noche tuvo la mejor tasa (5.4 %) con solo 7 publicaciones. Probar más publicaciones por la noche antes de concluir.
+- **Medición pendiente:** todo contacto de redes entra a HubSpot como «Oportunidad calificada»; Ventas no registra demos; agregar «Tipo de gancho» y «Tipo de cierre» a Planeación.
+
 ## Semana del 23 al 29 nov 2026 · tarea de análisis
 
 2,849 impresiones (+18 % contra la semana del 16 al 22) · 105 interacciones (+6 %) · 3.7 % de interacción (antes 4.1 %) · 10 piezas, 8 nuevas. Aprendizajes sacados por la usuaria en la tarea de análisis guiada (30 nov 2026) y revisados con los datos.
