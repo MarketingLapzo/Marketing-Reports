@@ -437,7 +437,7 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .gauge svg path:last-of-type{{filter:drop-shadow(0 4px 6px rgba(110,63,216,.45))}}
 .okrs .gauge{{background:var(--card);border-radius:12px;padding:10px 6px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35)}}
 .segs.res{{display:block}}
-.resh{{max-width:780px}}.rt{{margin:0 0 6px;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;color:#fff}}.ri{{margin:0;color:rgba(255,255,255,.8);font-size:15px}}
+.resh{{max-width:780px}}.rt{{margin:0 0 6px;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;color:#fff}}.ri{{margin:0;color:rgba(255,255,255,.88);font-size:16px}}
 .rsub{{margin:20px 0 10px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#D9C8FF}}
 .rkpis{{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
 .rk{{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px}}
@@ -586,8 +586,8 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 
 <section class="tab" data-id="portada">
 <h2>Portada y resumen ejecutivo</h2>
-<div class="chap"><span class="chn">1</span>Resumen del mes</div><div class="segs res">
-<div class="resh"><h3 class="rt">Noviembre en cifras</h3><p class="ri">Comparativo contra septiembre y octubre completo. Las métricas de impresiones e interacciones incluyen todas las redes. La tasa de interacción también se analiza sin Facebook para distinguir el desempeño de las demás plataformas.</p></div>
+<div class="chap"><span class="chn">1</span>Noviembre en cifras</div><div class="segs res">
+<div class="resh"><p class="ri">Comparativo contra septiembre y octubre completo. Las métricas de impresiones e interacciones incluyen todas las redes. La tasa de interacción también se analiza sin Facebook para distinguir el desempeño de las demás plataformas.</p></div>
 <div class="rsub">Visibilidad e interacción</div>
 <div class="rkpis">
 <div class="rk"><div class="rkv">+112 %</div><div class="rkl">Impresiones</div><div class="rks">26,732 en noviembre vs. 12,636 en octubre.</div></div>
