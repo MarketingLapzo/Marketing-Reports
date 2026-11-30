@@ -235,6 +235,31 @@ PAUTA = donut([("Pauta (Meta Ads)", 218935, "#1D1B2E"), ("Orgánico", 26732, "#6
 HORAS = "".join(f'''<div class="pb"><div class="pbt"><i style="width:{100*t/5.4:.0f}%"></i><span>{k}</span></div><div class="pbv">{t:.1f} %<small>{n} pub.</small></div></div>''' for k, t, n in [("Mañana · 8 a 12", 3.9, 35), ("Mediodía · 12 a 15", 3.5, 6), ("Tarde · 15 a 18", 4.0, 9), ("Noche · 18 o más", 5.4, 7)])
 GAUGES = gauge(112, "28", "Piezas (KR1)", "meta 25 · 112 %") + gauge(175, "7", "Leads (KR3)", "meta 4 en el mes · 175 %") + gauge(100, "3", "Reporte semanal (KR4)", "3 de 3 semanas") + gauge(105, "+5 %", "Engagement (KR2)", "interacciones contra octubre")
 
+
+def _wk():
+    out=[]
+    for wk in ["2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-02","2026-11-09","2026-11-16","2026-11-23"]:
+        a0=dt.date.fromisoformat(wk); b0=a0+dt.timedelta(6); A0,B0=a0.isoformat(),b0.isoformat()
+        q=[p for p in base if A0<=p['fecha']<=B0]; aa=agg(q); sf=agg(sinfb(q))
+        ks=sorted(d.FB_TOTAL); antes=[k for k in ks if k<A0]; dentro=[k for k in ks if A0<=k<=B0]
+        fb=(d.FB_TOTAL[dentro[-1]]-d.FB_TOTAL[antes[-1]]) if dentro and antes else 0
+        ig=sum(x[0]-x[1] for k,x in d.IG_DIA.items() if A0<=k<=B0)
+        out.append(dict(imp=aa['imp'],it=aa['it'],t=sf['t'] or 0,seg=fb+ig))
+    return out
+WK=_wk()
+def spark(vals,col="#C4B5FD"):
+    W,H,pad=220,54,4; mn,mx=min(vals),max(vals); rng=(mx-mn) or 1
+    pts=[(pad+i*(W-2*pad)/(len(vals)-1), H-pad-(v-mn)/rng*(H-2*pad)) for i,v in enumerate(vals)]
+    dd=f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
+    for i in range(len(pts)-1):
+        p0=pts[i-1] if i else pts[i]; p1,p2=pts[i],pts[i+1]; p3=pts[i+2] if i+2<len(pts) else p2
+        c1=(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6); c2=(p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6)
+        dd+=f" C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}"
+    area=dd+f" L{W-pad},{H} L{pad},{H} Z"
+    lx,ly=pts[-1]
+    return f'<svg class="spk" viewBox="0 0 {W} {H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{col}" stop-opacity=".45"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient></defs><path d="{area}" fill="url(#sg)"/><path d="{dd}" fill="none" stroke="{col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="{lx:.1f}" cy="{ly:.1f}" r="3.2" fill="#fff"/></svg>'
+SPK={k:spark([w[k] for w in WK]) for k in ("imp","it","t","seg")}
+
 # TAB 2 tabla meses
 FOL = {"Facebook": {"2026-09": "+26", "2026-10": "+12", "2026-11": "+50*"}, "Instagram": {"2026-09": "n. d.", "2026-10": "+21", "2026-11": "+32*"}}
 def mrow(r):
@@ -441,7 +466,9 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .rsub{{margin:20px 0 10px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#D9C8FF}}
 .rkpis{{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
 .rk{{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px}}
-.rkv{{font-size:clamp(30px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1;color:#fff}}.rkl{{font-weight:700;margin:6px 0 4px;color:#fff}}.rks{{font-size:13px;color:rgba(255,255,255,.78)}}
+.rkrow{{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}}.rkc{{font-size:14px;font-weight:700;color:#7CF2C0;white-space:nowrap}}
+.spk{{display:block;width:100%;height:54px;margin:8px 0 6px}}
+.rkv{{font-size:clamp(30px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1;color:#fff}}.rkl{{font-weight:600;font-size:14px;color:rgba(255,255,255,.85)}}.rks{{font-size:13px;color:rgba(255,255,255,.78)}}
 .rbot{{display:grid;gap:20px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
 @media(max-width:760px){{.rbot{{grid-template-columns:1fr}}}}
 .rtab{{width:100%;border-collapse:collapse;font-size:14px;color:#fff}}.rtab th{{text-align:left;font-size:12px;color:rgba(255,255,255,.7);font-weight:600;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.2)}}
@@ -588,12 +615,12 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <h2>Portada y resumen ejecutivo</h2>
 <div class="chap"><span class="chn">1</span>Noviembre en cifras</div><div class="segs res">
 <div class="resh"><p class="ri">Comparativo contra septiembre y octubre completo. Las métricas de impresiones e interacciones incluyen todas las redes. La tasa de interacción también se analiza sin Facebook para distinguir el desempeño de las demás plataformas.</p></div>
-<div class="rsub">Visibilidad e interacción</div>
+<div class="rsub">Visibilidad e interacción <span style="text-transform:none;letter-spacing:0;font-weight:500;color:rgba(255,255,255,.6)">· la línea muestra las últimas 8 semanas</span></div>
 <div class="rkpis">
-<div class="rk"><div class="rkv">+112 %</div><div class="rkl">Impresiones</div><div class="rks">26,732 en noviembre vs. 12,636 en octubre.</div></div>
-<div class="rk"><div class="rkv">+5 %</div><div class="rkl">Interacciones</div><div class="rks">399 en noviembre vs. 381 en octubre.</div></div>
-<div class="rk"><div class="rkv">3.9 %</div><div class="rkl">Tasa sin Facebook</div><div class="rks">La respuesta proporcional mejoró frente a octubre.</div></div>
-<div class="rk"><div class="rkv">+83</div><div class="rkl">Seguidores nuevos</div><div class="rks">El crecimiento estuvo impulsado principalmente por Facebook e Instagram.</div></div>
+<div class="rk"><div class="rkl">Impresiones</div><div class="rkrow"><span class="rkv">26,732</span><span class="rkc">↑ +112 %</span></div>{SPK["imp"]}<div class="rks">26,732 en noviembre vs. 12,636 en octubre.</div></div>
+<div class="rk"><div class="rkl">Interacciones</div><div class="rkrow"><span class="rkv">399</span><span class="rkc">↑ +5 %</span></div>{SPK["it"]}<div class="rks">399 en noviembre vs. 381 en octubre.</div></div>
+<div class="rk"><div class="rkl">Tasa sin Facebook</div><div class="rkrow"><span class="rkv">3.9 %</span><span class="rkc">↑ +0.3 pts</span></div>{SPK["t"]}<div class="rks">La respuesta proporcional mejoró frente a octubre.</div></div>
+<div class="rk"><div class="rkl">Seguidores nuevos</div><div class="rkrow"><span class="rkv">+83</span><span class="rkc">↑ +2.7 %</span></div>{SPK["seg"]}<div class="rks">El crecimiento estuvo impulsado principalmente por Facebook e Instagram.</div></div>
 </div>
 <div class="rbot">
 <div><div class="rsub">Seguidores nuevos por red</div>
