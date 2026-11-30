@@ -1,4 +1,4 @@
-# Datos extraídos el 26 nov 2026 (publicaciones de noviembre hasta el 26 nov, actualizadas ese día; seguidores hasta el 25 nov; antes de noviembre, cifras del 24 nov). LinkedIn: HubSpot Social. Instagram, Facebook, TikTok: Metricool (marca go_lapzo).
+# Datos extraídos el 30 nov 2026 (publicaciones de noviembre hasta el 29 nov, actualizadas ese día; seguidores hasta el 28 nov; antes de noviembre, cifras del 24 nov). LinkedIn: HubSpot Social. Instagram, Facebook, TikTok: Metricool (marca go_lapzo).
 # Las cifras de cada publicación son acumuladas al día de extracción.
 # None = la fuente no da ese dato ("no disponible").
 
@@ -48,6 +48,7 @@ TEMAS = {
  "N19": ("Expediente en un solo lugar (Gestión de personal)", "Innovadora", "Comercial"),
  "N20": ("El intercambio (reel navideño)", "Experta en talento", "Reflexiva"),
  "N21": ("Webinar · Registro de jornada 2027", "Confiable", "Educativa"),
+ "N22": ("La capacitación sí funciona (7 formas de aprovecharla)", "Experta en talento", "Educativa"),
  "HIST": ("Historia (sin texto en la fuente)", "Sin clasificar", "—"),
  "HISTFB": ("Historia de Facebook (sin texto en la fuente)", "Sin clasificar", "—"),
 }
@@ -59,12 +60,15 @@ def add(fecha, red, formato, tema, imp, likes, com, sh, url): P.append(dict(fech
 # Instagram · publicaciones del feed (impresiones = Views; compartidos: Metricool solo los da en algunas)
 IG = "https://www.instagram.com/p/"
 for f, code, fmt, t, imp, l, c, s in [
- ("2026-11-25","DgLeEHRtxyO","Imagen","N21",110,9,0,None),
- ("2026-11-25","DgJM_vkFZW8","Imagen","N13",30,2,0,None),
- ("2026-11-19","Df5wBNiiHwI","Carrusel","N12",47,4,0,None),
- ("2026-11-09","Dfh1UskoDfT","Carrusel","N5",103,5,0,None),
+ ("2026-11-28","DgSsAO6kqiU","Carrusel","N22",33,3,0,None),
+ ("2026-11-26","DgNpRz-DA85","Carrusel","N16",34,3,0,None),
+ ("2026-11-26","DgNk1_zGRtZ","Imagen","N19",26,1,0,None),
+ ("2026-11-25","DgLeEHRtxyO","Imagen","N21",157,12,0,None),
+ ("2026-11-25","DgJM_vkFZW8","Imagen","N13",31,2,0,None),
+ ("2026-11-19","Df5wBNiiHwI","Carrusel","N12",57,4,0,None),
+ ("2026-11-09","Dfh1UskoDfT","Carrusel","N5",104,5,0,None),
  ("2026-11-05","DfYL81JFEeK","Carrusel","N5",77,5,0,None),
- ("2026-11-05","DfX82R8IBWR","Carrusel","N4",81,4,0,None),
+ ("2026-11-05","DfX82R8IBWR","Carrusel","N4",82,4,0,None),
  ("2026-11-04","DfTVYbdmwpY","Carrusel","N3",68,5,0,None),
  ("2026-10-31","DfKsnm5inps","Carrusel","O19",108,4,0,None),
  ("2026-10-28","DfC9VtWAhJR","Carrusel","O14",103,3,0,None),
@@ -82,11 +86,11 @@ for f, code, fmt, t, imp, l, c, s in [
 
 # Instagram · reels (impresiones = Views)
 for f, code, t, imp, l, c, s in [
- ("2026-11-25","DgK0t5xMOiJ","N20",66,5,0,0),
- ("2026-11-24","DgGoG5plZRN","N15",118,9,0,0),
- ("2026-11-22","DgD7fVREbJQ","N14",90,4,0,6),
+ ("2026-11-25","DgK0t5xMOiJ","N20",71,5,0,0),
+ ("2026-11-24","DgGoG5plZRN","N15",125,9,0,0),
+ ("2026-11-22","DgD7fVREbJQ","N14",95,4,0,6),
  ("2026-11-17","Df2Ulj1FLvr","N11",65,3,0,0),
- ("2026-11-12","DfqIlNID-xu","N10",161,8,0,1),
+ ("2026-11-12","DfqIlNID-xu","N10",165,8,0,1),
  ("2026-11-12","Dfpq6FADxuv","N8",76,6,0,0),
  ("2026-11-10","DfkWDK8DV7Z","N7",123,9,0,0),
  ("2026-11-07","Dfcj3vzjTeV","N6",75,6,0,0),
@@ -101,6 +105,11 @@ for f, code, t, imp, l, c, s in [
 
 # Instagram · historias (impresiones; comentarios = respuestas; no tienen likes ni compartidos)
 for f, sid, imp, rep in [
+ ("2026-11-25","4038455560330966976",15,0),
+ ("2026-11-25","4038272302067442010",17,1),
+ ("2026-11-24","4037689807800268424",16,0),
+ ("2026-11-23","4037078908687008405",29,0),
+ ("2026-11-17","4032624796924576196",25,0),  # Metricool no da el enlace; el id sale de HubSpot
  ("2026-11-13","4029749194189752957",20,0),
  ("2026-11-12","4029081315516986121",14,0),
  ("2026-11-12","4028952089673473698",16,1),
@@ -113,14 +122,16 @@ for f, sid, imp, rep in [
 # Facebook · publicaciones (impresiones totales; todas orgánicas: pagadas = 0)
 FB = "https://facebook.com/1659210192576329/posts/"
 for f, pid, fmt, t, imp, l, c, s in [
- ("2026-11-25","1684105186753496","Imagen","N21",27,1,0,0),
- ("2026-11-25","1683953696768645","Imagen","N19",9,2,0,0),
- ("2026-11-24","1682804390216909","Imagen","N13",17,0,0,0),
- ("2026-11-19","1676746467489368","Álbum","N12",29,0,0,0),
- ("2026-11-09","1666734045157277","Álbum","N5",78,0,0,0),
- ("2026-11-05","1662444362252912","Álbum","N5",75,1,0,1),
- ("2026-11-05","1662366418927373","Álbum","N4",68,1,0,1),
- ("2026-11-04","1660338059130209","Álbum","N3",128,3,0,1),
+ ("2026-11-28","1687121696451845","Álbum","N22",29,0,0,1),
+ ("2026-11-26","1685027119994636","Álbum","N16",51,1,0,0),
+ ("2026-11-25","1684105186753496","Imagen","N21",64,1,0,1),
+ ("2026-11-25","1683953696768645","Imagen","N19",41,2,0,0),
+ ("2026-11-24","1682804390216909","Imagen","N13",30,0,0,0),
+ ("2026-11-19","1676746467489368","Álbum","N12",40,0,0,0),
+ ("2026-11-09","1666734045157277","Álbum","N5",82,0,0,0),
+ ("2026-11-05","1662444362252912","Álbum","N5",87,1,0,1),
+ ("2026-11-05","1662366418927373","Álbum","N4",81,1,0,1),
+ ("2026-11-04","1660338059130209","Álbum","N3",146,3,0,1),
  ("2026-10-31","1656986249465390","Álbum","O19",109,1,0,0),
  ("2026-10-28","1653953933101955","Álbum","O14",97,1,0,0),
  ("2026-10-28","1653852399778775","Imagen","O17",91,1,0,1),
@@ -141,14 +152,14 @@ for f, pid, fmt, t, imp, l, c, s in [
 # Facebook · reels (impresiones = reproducciones; Metricool no da comentarios ni compartidos de reels)
 # comentarios y compartidos: Metricool no los da para reels de Facebook; se completan con HubSpot.
 for f, rid, t, imp, l, c, sh in [
- ("2026-11-25","1121040894326523","N20",218,2,0,0),
- ("2026-11-23","2424995978032402","N15",218,1,0,0),
- ("2026-11-22","2521736088316301","N14",265,2,0,0),
- ("2026-11-17","28606914692319621","N11",198,1,0,0),
- ("2026-11-15","1853456759298291","N10",297,3,0,0),
- ("2026-11-12","1770762847367790","N8",569,1,0,0),
- ("2026-11-10","2424825538289478","N7",10387,31,0,0),
- ("2026-11-07","990593957434490","N6",5753,21,0,1),
+ ("2026-11-25","1121040894326523","N20",228,2,0,0),
+ ("2026-11-23","2424995978032402","N15",225,1,0,0),
+ ("2026-11-22","2521736088316301","N14",269,2,0,0),
+ ("2026-11-17","28606914692319621","N11",200,1,0,0),
+ ("2026-11-15","1853456759298291","N10",303,3,1,0),
+ ("2026-11-12","1770762847367790","N8",571,1,0,0),
+ ("2026-11-10","2424825538289478","N7",10393,31,0,0),
+ ("2026-11-07","990593957434490","N6",5758,21,0,1),
  ("2026-10-27","1742927086807213","O16",309,1,0,0),
  ("2026-10-27","1649745909896037","O15",81,0,0,0),
  ("2026-10-24","1799093927847494","O4",236,2,0,0),
@@ -161,11 +172,12 @@ for f, rid, t, imp, l, c, sh in [
 
 # TikTok · videos (impresiones = Views)
 for f, vid, t, imp, l, c, s in [
- ("2026-11-24","7711521814203288840","N15",164,4,0,0),
- ("2026-11-22","7711025537925319988","N14",365,11,1,0),
- ("2026-11-19","7709920922492357908","N11",466,33,0,0),
- ("2026-11-12","7707400839622708501","N10",544,14,0,1),
- ("2026-11-12","7707349358710295816","N8",470,11,0,0),
+ ("2026-11-25","7712231562615557377","N20",103,2,0,0),
+ ("2026-11-24","7711521814203288840","N15",165,4,0,0),
+ ("2026-11-22","7711025537925319988","N14",506,18,2,0),
+ ("2026-11-19","7709920922492357908","N11",529,38,0,0),
+ ("2026-11-12","7707400839622708501","N10",545,14,0,1),
+ ("2026-11-12","7707349358710295816","N8",472,11,0,0),
  ("2026-11-10","7706582004640402708","N7",183,2,0,0),
  ("2026-11-09","7706225961062157588","N6",191,8,0,0),
  ("2026-10-28","7701743114481929493","O15",599,13,0,0),
@@ -181,10 +193,6 @@ for f, vid, t, imp, l, c, s in [
 def add_hs(*a):
     add(*a); P[-1]["fuente"] = "HubSpot"
 for f, red, fmt, t, imp, l, c, sh, url in [
- ("2026-11-26","Instagram","Carrusel","N16",28,2,0,None,"https://www.instagram.com/p/DgNpRz-DA85/"),  # Metricool todavía no lo tiene
- ("2026-11-26","Facebook","Álbum","N16",11,0,0,0,"https://www.facebook.com/613311597166199/posts/1685027119994636"),  # Metricool se quedó en 5
- ("2026-11-26","Instagram","Imagen","N19",20,0,0,None,"https://www.instagram.com/p/DgNk1_zGRtZ/"),  # Metricool se quedó en 7
- ("2026-11-25","TikTok","Video","N20",4,0,0,0,"https://www.tiktok.com/@go_lapzo/video/7712231562615557377"),  # salió el 25 a las 3:57 pm; Metricool todavía no lo tiene
  ("2026-10-28","Facebook","Publicación","O17",21,1,0,0,"https://www.facebook.com/613311597166199/posts/1653199913177357"),
  ("2026-10-26","Facebook","Publicación","O10",4,0,0,0,"https://www.facebook.com/613311597166199/posts/1651319543365394"),
  ("2026-10-15","Facebook","Publicación","O8",5,0,0,0,"https://www.facebook.com/613311597166199/posts/1641453464352002"),
@@ -202,6 +210,8 @@ for f, sid, imp, rep in [
 ]: add_hs(f,"Instagram","Historia","HIST",imp,None,rep,None,"https://www.instagram.com/stories/go_lapzo/"+sid)
 # Historias de Facebook (Metricool no las tiene)
 for f, sid in [
+ ("2026-11-28","UzpfSVNDOjE5ODE5NDU0NDk0NDg4MDI="), ("2026-11-26","UzpfSVNDOjE0NTI5ODIwMDY5MjIzOTA="), ("2026-11-23","UzpfSVNDOjE1NDc5Njg1MzcxNDE3ODg="),
+ ("2026-11-22","UzpfSVNDOjEwMzIwMjMwMDMyNTU0MzY="), ("2026-11-17","UzpfSVNDOjQ0ODAwNDgzMDU1ODg5Nzk="),
  ("2026-11-15","UzpfSVNDOjIyMTY1NTE4NTg4OTQxNDU="), ("2026-11-12","UzpfSVNDOjEwODA4OTc2OTQ5NzgyOTM="), ("2026-11-12","UzpfSVNDOjEzOTY2MzAwMTIyODE2MzY="),
  ("2026-11-12","UzpfSVNDOjEwMTM3MjY5MDUxMDQ1NTA="), ("2026-11-11","UzpfSVNDOjIyMjAwMDk2MjIyNDk3NjE="), ("2026-11-10","UzpfSVNDOjE0NjE2NzYzOTI1ODA2ODk="),
  ("2026-11-07","UzpfSVNDOjE0MjQ0MjAzODk4NjEyNjY="), ("2026-11-05","UzpfSVNDOjE4NjM0OTU0OTc5ODU4MDM="), ("2026-11-05","UzpfSVNDOjE0NjYxMzU4OTg4MTM0NjQ="),
@@ -210,22 +220,23 @@ for f, sid in [
 # LinkedIn · HubSpot (HubSpot no distingue formato ni da clics)
 LI = "https://www.linkedin.com/feed/update/urn:li:"
 for f, urn, fmt, t, imp, l, c, s in [
- ("2026-11-26","share:7531773218106351616","Post","N18",94,4,0,0),
- ("2026-11-26","share:7529636783366553600","Post","N17",102,5,0,0),
- ("2026-11-25","ugcPost:7531433511535153152","Post","N21",617,17,1,7),
- ("2026-11-25","share:7531091196069412865","Post","N19",30,1,0,0),
- ("2026-11-24","ugcPost:7529643762944221184","Post","N16",168,4,0,0),
- ("2026-11-20","share:7529572846990233600","Post","N13",262,10,0,1),
- ("2026-11-17","ugcPost:7526773977382338560","Post","N12",358,8,0,0),
- ("2026-11-13","ugcPost:7526721887725453312","Post","N10",217,5,0,0),
- ("2026-11-12","ugcPost:7526708442032410624","Post","N8",306,9,0,0),
- ("2026-11-12","ugcPost:7526689422331822080","Documento","N9",262,7,0,1),
- ("2026-11-09","ugcPost:7525606405127446528","Post","N5",317,6,0,1),
+ ("2026-11-27","ugcPost:7531483061176315904","Post","N14",138,6,1,1),
+ ("2026-11-26","share:7531773218106351616","Post","N18",161,7,0,0),
+ ("2026-11-26","share:7529636783366553600","Post","N17",159,5,0,0),
+ ("2026-11-25","ugcPost:7531433511535153152","Post","N21",747,19,1,9),
+ ("2026-11-25","share:7531091196069412865","Post","N19",48,2,0,0),
+ ("2026-11-24","ugcPost:7529643762944221184","Post","N16",183,4,0,0),
+ ("2026-11-20","share:7529572846990233600","Post","N13",281,11,0,1),
+ ("2026-11-17","ugcPost:7526773977382338560","Post","N12",370,9,0,0),
+ ("2026-11-13","ugcPost:7526721887725453312","Post","N10",226,5,0,0),
+ ("2026-11-12","ugcPost:7526708442032410624","Post","N8",309,9,0,0),
+ ("2026-11-12","ugcPost:7526689422331822080","Documento","N9",267,7,0,1),
+ ("2026-11-09","ugcPost:7525606405127446528","Post","N5",320,6,0,1),
  ("2026-11-09","ugcPost:7525587134225780736","Post","N5",38,1,0,0),
  ("2026-11-05","ugcPost:7524216742357663745","Post","N5",112,2,0,2),
- ("2026-11-05","ugcPost:7524214147534868480","Post","N4",322,7,0,0),
- ("2026-11-03","share:7523416823611158528","Post","N2",340,6,0,1),
- ("2026-11-02","share:7523065861415350273","Post","N1",261,8,0,0),
+ ("2026-11-05","ugcPost:7524214147534868480","Post","N4",324,7,0,0),
+ ("2026-11-03","share:7523416823611158528","Post","N2",345,6,0,1),
+ ("2026-11-02","share:7523065861415350273","Post","N1",262,8,0,0),
  ("2026-10-28","share:7521238796965707776","Post","O17",448,11,0,2),
  ("2026-10-28","share:7521220528045711360","Post","O18",380,12,0,3),
  ("2026-10-27","ugcPost:7520880599151194112","Post","O15",287,5,0,1),
@@ -261,7 +272,8 @@ FB_TOTAL = {
  "2026-11-07": 2469, "2026-11-08": 2470, "2026-11-09": 2473, "2026-11-10": 2483, "2026-11-11": 2488, "2026-11-12": 2490,
  "2026-11-13": 2493, "2026-11-14": 2492, "2026-11-15": 2492, "2026-11-16": 2492, "2026-11-17": 2492,
  "2026-11-18": 2492, "2026-11-19": 2493, "2026-11-20": 2493, "2026-11-21": 2494, "2026-11-22": 2493,
- "2026-11-23": 2493, "2026-11-24": 2495, "2026-11-25": 2495,
+ "2026-11-23": 2492, "2026-11-24": 2495, "2026-11-25": 2495, "2026-11-26": 2496, "2026-11-27": 2496,
+ "2026-11-28": 2497,
 }
 # Instagram: (ganados, perdidos) por día.
 IG_DIA = {
@@ -280,7 +292,7 @@ IG_DIA = {
  "2026-11-07": (1,0), "2026-11-08": (0,0), "2026-11-09": (0,0), "2026-11-10": (0,0), "2026-11-11": (4,0), "2026-11-12": (3,0),
  "2026-11-13": (0,0), "2026-11-14": (1,0), "2026-11-15": (1,1), "2026-11-16": (3,0), "2026-11-17": (0,0),
  "2026-11-18": (1,0), "2026-11-19": (1,2), "2026-11-20": (0,0), "2026-11-21": (0,0), "2026-11-22": (0,0), "2026-11-23": (0,0),
- "2026-11-24": (3,0), "2026-11-25": (2,0),
+ "2026-11-24": (3,0), "2026-11-25": (2,0), "2026-11-26": (2,0), "2026-11-27": (2,0), "2026-11-28": (0,0),
 }
 
 # Publicaciones que se borraron y se volvieron a subir (revisado con el equipo el 17 nov 2026).
@@ -302,7 +314,7 @@ BORRADAS = {
 }
 
 # Leads de redes atendidos por Marketing. Fuente: hoja «Registro de leads orgánicos (redes)», pestaña Q4 2026
-# (leída el 23 nov 2026). Sin nombres, correos ni teléfonos: esos datos se quedan en la hoja.
+# (leída el 30 nov 2026). Sin nombres, correos ni teléfonos: esos datos se quedan en la hoja.
 # (fecha, red, origen, pieza o anuncio de origen, interés, estado, pasado a, ¿es lead?)
 # Es lead si en la hoja tiene teléfono o correo (o ambos), haya tenido seguimiento o no.
 # Leads que necesitan atención: (fecha del lead, texto). Sin datos de contacto.
@@ -312,7 +324,8 @@ LEADS_URGENTES = [
   "El 18 nov comentó en público «¡Sigo esperando mi acceso!». Se reescaló a Ricardo Garza (leads), que está en contacto con Fernando Núñez (líder de ventas)."),
 ]
 LEADS_FUENTE = "Registro de leads orgánicos (redes) · pestaña Q4 2026"
-LEADS_LEIDO = "25 de noviembre de 2026"
+LEADS_LEIDO = "30 de noviembre de 2026"
+LEADS_PEND_LINK = 9  # contactos con «[PENDIENTE: link]» del anuncio de origen en la hoja (30 nov 2026)
 # Formato real de cada publicación (26 nov 2026). HubSpot dice «Post» para todo LinkedIn, así que el formato
 # sale de la columna Formato de Seguimiento (noviembre) y de la pestaña «Formatos octubre (LinkedIn)» de la hoja
 # de planeación (septiembre y octubre), llenadas por la usuaria. En LinkedIn el carrusel se sube como PDF pero se
@@ -321,7 +334,7 @@ FORMATO_REAL = {}
 for temas, red, fmt in [
     (["S1", "S2", "O13", "O17", "O18", "N1", "N2", "N13", "N17", "N18", "N19"], "LinkedIn", "Estático + copy"),
     (["O3", "O4", "O5", "O7", "O8", "O10", "O14", "N4", "N5", "N9", "N12", "N16"], "LinkedIn", "Carrusel"),
-    (["O9", "O15", "N8", "N10"], "LinkedIn", "Reel"),
+    (["O9", "O15", "N8", "N10", "N14"], "LinkedIn", "Reel"),
     (["O17"], "Instagram", "Estático + copy"), (["O17"], "Facebook", "Estático + copy"),
 ]:
     for t in temas: FORMATO_REAL[(t, red)] = fmt
@@ -339,26 +352,29 @@ PIEZA = {
     "N15": ("P18", "El mundo Lapzi · El barco"), "N16": ("P19", "Una capacitación no empieza cuando se produce el primer curso"),
     "N17": ("P8", "La capacitación no termina cuando acaba el curso"), "N18": ("P5", "Más de 100,000 colaboradores"),
     "N19": ("P21", "Expediente en un solo lugar"), "N20": ("P30", "El intercambio"), "N21": ("P31", "Webinar · Registro de jornada 2027"),
+    "N22": ("P29", "La capacitación sí funciona"),
 }
 
 LEADS = [
  ("2026-10-13", "Facebook", "Mensaje directo", "Mensaje directo (sin anuncio)", "Información general", "Pasado a Ventas", "Julio", True),
- ("2026-11-02", "Facebook", "Anuncio", "Mensaje directo a un anuncio (Facebook)", "AI Course Builder", "Reescalado a Ventas", "Ricardo Garza → Fernando Núñez", True),
- ("2026-11-17", "Facebook", "Anuncio", "Anuncio Elearning", "Universidad corporativa (CyA)", "Pasado a Ventas", "Julio", True),
+ ("2026-11-02", "Facebook", "Anuncio", "Mensaje directo a un anuncio (Facebook)", "AI Course Builder", "Reescalado a Ventas", "Fer → Ricardo Garza", True),
  ("2026-11-17", "Facebook", "Anuncio", "Anuncio de universidad corporativa", "Universidad corporativa (CyA)", "Pasado a Ventas", "Julio", True),
- ("2026-11-17", "Facebook", "Anuncio", "Anuncio de AI Course Builder (por mensaje directo)", "AI Course Builder", "Esperando datos", "", False),
- ("2026-11-17", "Facebook", "Anuncio", "Anuncio de universidad corporativa", "Universidad corporativa (CyA)", "Esperando datos", "", False),
- ("2026-11-17", "Facebook", "Anuncio", "Anuncio de universidad corporativa", "Por aclarar (hosting)", "Esperando respuesta", "", False),
- ("2026-11-17", "Facebook", "Anuncio", "Anuncio de AI Course Builder", "AI Course Builder", "Esperando datos", "", False),
- ("2026-11-17", "Facebook", "Anuncio", "Anuncio de AI Course Builder", "AI Course Builder", "Esperando datos", "", False),
+ ("2026-11-17", "Facebook", "Anuncio", "Anuncio de universidad corporativa", "Universidad corporativa (CyA)", "Pasado a Ventas", "Julio", True),
+ ("2026-11-17", "Facebook", "Anuncio", "Anuncio de AI Course Builder (por mensaje directo)", "AI Course Builder", "Follow up dado", "", False),
+ ("2026-11-17", "Facebook", "Anuncio", "Anuncio de universidad corporativa", "Universidad corporativa (CyA)", "Follow up dado", "", False),
+ ("2026-11-17", "Facebook", "Anuncio", "Anuncio de universidad corporativa", "Por aclarar (hosting)", "Follow up dado", "", False),
+ ("2026-11-17", "Facebook", "Anuncio", "Anuncio de AI Course Builder", "AI Course Builder", "Follow up dado", "", False),
+ ("2026-11-17", "Facebook", "Anuncio", "Anuncio de AI Course Builder", "AI Course Builder", "Follow up dado", "", False),
  ("2026-11-17", "Facebook", "Anuncio", "Anuncio de AI Course Builder (otro diseño)", "AI Course Builder", "Pasado a Ventas", "Julio", True),
- ("2026-11-17", "Facebook", "Anuncio", "Anuncio de AI Course Builder (por mensaje directo)", "AI Course Builder", "Esperando datos", "", False),
- ("2026-11-18", "Facebook", "Anuncio", "Anuncio de AI Course Builder (versión «Crea tu avatar»)", "AI Course Builder", "Esperando datos", "", False),
- ("2026-11-19", "Facebook", "Anuncio", "Anuncio de universidad corporativa", "Universidad corporativa (CyA)", "Esperando datos", "", False),
- ("2026-11-23", "Facebook", "Anuncio", "Anuncio de AI Course Builder (por mensaje directo)", "AI Course Builder", "Esperando datos", "", False),
+ ("2026-11-17", "Facebook", "Anuncio", "Anuncio de AI Course Builder (por mensaje directo)", "AI Course Builder", "Follow up dado", "", False),
+ ("2026-11-18", "Facebook", "Anuncio", "Anuncio de AI Course Builder (versión «Crea tu avatar»)", "AI Course Builder", "Follow up dado", "", False),
+ ("2026-11-19", "Facebook", "Anuncio", "Anuncio de universidad corporativa", "Universidad corporativa (CyA)", "Follow up dado", "", False),
+ ("2026-11-23", "Facebook", "Anuncio", "Anuncio de AI Course Builder (por mensaje directo)", "AI Course Builder", "Follow up dado", "", False),
  ("2026-11-24", "Facebook", "Mensaje directo", "Mensaje directo (sin anuncio)", "Plataforma para los cursos que ofrece a sus clientes", "Pasado a Ventas", "Julio", True),
  ("2026-11-25", "Facebook", "Anuncio", "Anuncio de universidad corporativa (por mensaje directo)", "Universidad corporativa (CyA)", "Pasado a Ventas", "Julio", True),
  ("2026-11-25", "Facebook", "Anuncio", "Anuncio de AI Course Builder (por mensaje directo)", "AI Course Builder", "Pasado a Ventas", "Julio", True),
+ ("2026-11-25", "Facebook", "Anuncio", "Anuncio de AI Course Builder («Crea cursos con Lapzo.IA»)", "AI Course Builder", "Esperando datos", "", False),
+ ("2026-11-26", "Facebook", "Anuncio", "Anuncio de AI Course Builder (versión «Crea tu avatar»)", "AI Course Builder", "Esperando datos", "", False),
 ]
 
 # Datos de video (Metricool, extraídos el 23 nov 2026). Clave: enlace de la publicación.
@@ -396,15 +412,32 @@ OKR = dict(
     inicio="2026-10-01", fin="2026-12-31",
     kr1_base=5, kr1_meta_mes=25, kr1_meta_trim=75,
     # Anuncios BOFU (pagados) que también cuentan como piezas en KR1, por mes. Octubre: nota del equipo.
-    bofu={"2026-10": 5, "2026-11": 5},
-    bofu_txt={"2026-10": "anuncios BOFU de AI Course Builder", "2026-11": "anuncios BOFU de TaaS (P24 a P28, solo pagados)"},
+    bofu={"2026-10": 5, "2026-11": 6},
+    # Total de piezas BOFU Ads del mes (hoja de planeación, columna Funnel) y cuáles también salieron en orgánico.
+    bofu_total={"2026-11": (9, ["P5", "P21", "P31"])},
+    bofu_txt={"2026-10": "anuncios BOFU de AI Course Builder", "2026-11": "anuncios BOFU de TaaS y Plataforma completa (P24 a P28 y P6, solo pagados)"},
     # Conteo manual de piezas orgánicas únicas (hoja de planeación), cuando manda sobre lo que hay en P.
-    # Noviembre, al 26: 21 piezas de noviembre (P1 del 31 oct se queda en octubre, decidido por la usuaria el 26 nov).
-    kr1_org={"2026-11": 21},
-    kr1_nota={"2026-11": "conteo de la hoja de planeación al 26 nov (con P5 en LinkedIn, 26 nov); P31 Webinar y P5 cuentan una vez aunque también sean anuncio"},
+    # Noviembre, al 30: 22 piezas de noviembre (P1 del 31 oct se queda en octubre, decidido por la usuaria el 26 nov).
+    # P20 (programada el 27 nov) no salió; P23 va el 2 dic.
+    kr1_org={"2026-11": 22},
+    kr1_nota={"2026-11": "conteo de la hoja de planeación al 30 nov (con P29 del 28 nov; P20 no salió); P31 Webinar, P5 y P21 cuentan una vez aunque también sean anuncio"},
     kr2_base=5, kr2_meta=15,
     kr3_meta_sem=1,
     kr4_inicio="2026-11-10",
+    # KR6 · Desempeño por red (meta personal de la usuaria, acordada el 30 nov 2026; arranca en diciembre).
+    # Cada red se mide según su papel. Base = noviembre 2026. Metas analíticas: entre el nivel de noviembre y el mejor mes.
+    # (red, clave, métrica, papel, base, meta mensual, meta semanal, "min" = al menos / "suma" = se acumula en el periodo)
+    kr6=[
+        ("LinkedIn", "li_imp", "Impresiones promedio por post", "Conversación", 276, 330, 330, "min"),
+        ("LinkedIn", "li_sh", "Compartidos", "Conversación", 14, 16, 4, "suma"),
+        ("LinkedIn", "li_com", "Comentarios", "Conversación", 2, 4, 1, "suma"),
+        ("Instagram", "ig_tasa", "Tasa de interacción (%)", "Comunidad", 6.9, 6.5, 6.5, "min"),
+        ("Instagram", "ig_imp", "Impresiones promedio por publicación", "Comunidad", 82, 100, 100, "min"),
+        ("Facebook", "fb_reel", "Vistas de un reel típico (mediana)", "Alcance", 303, 350, 350, "min"),
+        ("Facebook", "fb_seg", "Seguidores nuevos (netos)", "Alcance", 50, 15, 4, "suma"),  # 50 en nov por 2 reels virales; octubre: 12
+        ("TikTok", "tk_vis", "Vistas promedio por video", "Descubrimiento", 337, 400, 400, "min"),
+    ],
+    kr6_inicio="2026-12-01",
     kr5_pct=100, kr5_nota="Confirmado por la usuaria el 23 nov 2026: todas las piezas de video ya se editan con el proceso automatizado.",
 )
 
@@ -415,3 +448,45 @@ for rid, prom in [("1121040894326523",3), ("2424995978032402",2), ("252173608831
     VIDEO.setdefault("https://www.facebook.com/reel/"+rid+"/", {}).update(prom=prom)
 for vid, dur in [("7711521814203288840",42), ("7711025537925319988",33)]:
     VIDEO.setdefault("https://www.tiktok.com/@go_lapzo/video/"+vid, {}).update(dur=dur)
+
+# Video: reels de la semana del 23 al 29 nov y anteriores actualizados (Metricool, 30 nov 2026).
+for code, prom, q3, g in [("DgK0t5xMOiJ",4.977,14.5,0), ("DgGoG5plZRN",9.167,46.2,0), ("DgD7fVREbJQ",8.151,23.6,1), ("Df2Ulj1FLvr",3.475,9.4,0),
+                          ("DfqIlNID-xu",5.742,18.2,1), ("Dfpq6FADxuv",8.112,37.0,0), ("DfkWDK8DV7Z",10.613,19.5,0), ("Dfcj3vzjTeV",5.407,30.0,0)]:
+    VIDEO.setdefault("https://www.instagram.com/reel/"+code+"/", {}).update(prom=prom, quedan3=q3, guard=g)
+for rid, prom in [("1121040894326523",3), ("2424995978032402",2), ("2521736088316301",3), ("28606914692319621",3), ("1853456759298291",3), ("1770762847367790",5)]:
+    VIDEO.setdefault("https://www.facebook.com/reel/"+rid+"/", {}).update(prom=prom)
+VIDEO.setdefault("https://www.tiktok.com/@go_lapzo/video/7712231562615557377", {}).update(dur=28)
+
+# Hora real de publicación (HubSpot, publishAt en UTC; leída el 30 nov 2026). Clave: id final del enlace.
+# Monterrey/CDMX = UTC-6. Solo noviembre; se suma cada semana al correr el reporte.
+HORA_UTC = {
+ # Instagram
+ "DgSsAO6kqiU": "2026-11-28T16:30", "DgNpRz-DA85": "2026-11-26T17:30", "DgNk1_zGRtZ": "2026-11-26T16:51", "DgLeEHRtxyO": "2026-11-25T21:17",
+ "DgK0t5xMOiJ": "2026-11-25T15:13", "DgJM_vkFZW8": "2026-11-25T00:06", "DgGoG5plZRN": "2026-11-24T00:05", "DgD7fVREbJQ": "2026-11-22T22:57",
+ "Df5wBNiiHwI": "2026-11-19T00:04", "Df2Ulj1FLvr": "2026-11-17T16:07", "DfqIlNID-xu": "2026-11-12T22:31", "Dfpq6FADxuv": "2026-11-12T18:12",
+ "DfkWDK8DV7Z": "2026-11-10T16:33", "Dfh1UskoDfT": "2026-11-09T17:08", "Dfcj3vzjTeV": "2026-11-07T16:00", "DfYL81JFEeK": "2026-11-05T23:14",
+ "DfX82R8IBWR": "2026-11-05T21:02", "DfTVYbdmwpY": "2026-11-04T02:00",
+ # Facebook
+ "1687121696451845": "2026-11-28T16:30", "1685027119994636": "2026-11-26T17:30", "1684105186753496": "2026-11-25T21:17", "1683953696768645": "2026-11-25T17:40",
+ "1121040894326523": "2026-11-25T15:13", "1682804390216909": "2026-11-24T17:27", "2424995978032402": "2026-11-23T16:31", "2521736088316301": "2026-11-22T16:56",
+ "1676746467489368": "2026-11-19T00:02", "28606914692319621": "2026-11-17T16:05", "1853456759298291": "2026-11-15T16:32", "1770762847367790": "2026-11-12T18:12",
+ "2424825538289478": "2026-11-10T16:32", "1666734045157277": "2026-11-09T17:09", "990593957434490": "2026-11-07T16:01", "1662444362252912": "2026-11-05T23:14",
+ "1662366418927373": "2026-11-05T21:02", "1660338059130209": "2026-11-04T02:00",
+ # TikTok
+ "7712231562615557377": "2026-11-25T21:57", "7711521814203288840": "2026-11-24T00:03", "7711025537925319988": "2026-11-22T15:57", "7709920922492357908": "2026-11-19T16:30",
+ "7707400839622708501": "2026-11-12T21:31", "7707349358710295816": "2026-11-12T18:11", "7706582004640402708": "2026-11-10T16:34", "7706225961062157588": "2026-11-09T17:32",
+ # LinkedIn
+ "ugcPost:7531483061176315904": "2026-11-27T16:45", "share:7531773218106351616": "2026-11-26T19:15", "share:7529636783366553600": "2026-11-26T16:45",
+ "ugcPost:7531433511535153152": "2026-11-25T19:07", "share:7531091196069412865": "2026-11-25T17:00", "ugcPost:7529643762944221184": "2026-11-24T16:30",
+ "share:7529572846990233600": "2026-11-20T15:54", "ugcPost:7526773977382338560": "2026-11-17T15:15", "ugcPost:7526721887725453312": "2026-11-13T15:30",
+ "ugcPost:7526708442032410624": "2026-11-12T18:30", "ugcPost:7526689422331822080": "2026-11-12T16:56", "ugcPost:7525606405127446528": "2026-11-09T17:13",
+ "ugcPost:7525587134225780736": "2026-11-09T15:56", "ugcPost:7524216742357663745": "2026-11-05T21:11", "ugcPost:7524214147534868480": "2026-11-05T21:00",
+ "share:7523416823611158528": "2026-11-03T16:12", "share:7523065861415350273": "2026-11-02T16:57",
+}
+import datetime as _dt
+def _id_url(u):
+    u = (u or "").split("?")[0].rstrip("/")
+    return u.split("urn:li:")[-1] if "urn:li:" in u else u.split("/")[-1]
+for _p in P:
+    _h = HORA_UTC.get(_id_url(_p["url"]))
+    _p["hora"] = (_dt.datetime.fromisoformat(_h) - _dt.timedelta(hours=6)) if _h else None

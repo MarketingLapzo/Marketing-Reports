@@ -1,6 +1,6 @@
 # Genera los reportes mensuales de redes orgánicas (rrss/AAAA-MM/index.html y publicaciones.csv)
 # a partir de herramientas/datos_rrss.py. Uso: python3 herramientas/generar_rrss.py
-import csv, html, os, statistics, sys
+import csv, html, os, re, statistics, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import datos_rrss as d
 import vista_nueva
@@ -14,8 +14,8 @@ REDES = ["LinkedIn", "Instagram", "Facebook", "TikTok"]
 COLOR = {"LinkedIn": "var(--c-li)", "Instagram": "var(--c-ig)", "Facebook": "var(--c-fb)", "TikTok": "var(--c-tt)"}
 FORMA = {"LinkedIn": "cuadro", "Instagram": "circulo", "Facebook": "rombo", "TikTok": "triangulo"}
 MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
-EXTRAIDO = "26 de noviembre de 2026"
-CORTE = "2026-11-26"  # último día con datos
+EXTRAIDO = "30 de noviembre de 2026"
+CORTE = "2026-11-30"  # último día con datos
 
 ATIPICOS = set()  # ya no se separa ninguna publicación
 
@@ -23,8 +23,8 @@ MESES = [
     {"clave": "2026-09", "titulo": "Septiembre 2026", "periodo": "1 – 30 sep 2026",
      "nota_periodo": "La primera publicación que registran Metricool y HubSpot es del 19 de septiembre, así que el mes tiene 12 días de actividad."},
     {"clave": "2026-10", "titulo": "Octubre 2026", "periodo": "1 – 31 oct 2026", "nota_periodo": ""},
-    {"clave": "2026-11", "titulo": "Noviembre 2026 (parcial)", "periodo": "1 – 26 nov 2026",
-     "nota_periodo": "Mes en curso: este reporte se reemplaza con el de noviembre completo a partir del 1 de diciembre."},
+    {"clave": "2026-11", "titulo": "Noviembre 2026", "periodo": "1 – 30 nov 2026", "estado": "Cierre preliminar · datos al 30 nov",
+     "nota_periodo": "Cierre preliminar: las publicaciones de los últimos días siguen sumando. El cierre definitivo de noviembre se publica el lunes 7 de diciembre."},
 ]
 
 # Aprendizajes de la atención de mensajes y leads de redes (no salen de las métricas).
@@ -40,6 +40,7 @@ APRENDIZAJES_ATENCION = [
 # Aprendizajes de planeación (cómo se arma la parrilla; no salen de las métricas).
 APRENDIZAJES_PLANEACION = [
  ("18 nov 2026", "<b>Antes de programar un post en LinkedIn, compararlo con el último que salió.</b> P8 (cursos terminados que no se aplican) chocaba con P15, publicado el 17 nov (cursos que no se terminan): las dos dudan de los cursos completados como medida, usan el formato de «tres» y el mismo cierre. Como en LinkedIn cada post llega a unas 200–300 personas, es probable que sean las mismas. P8 se movió al martes 24 nov."),
+ ("30 nov 2026", "<b>Revisar al día siguiente que lo programado sí salió.</b> P20 estaba programada el 27 nov en Instagram, Facebook y TikTok y no se publicó; no aparece en HubSpot ni en Metricool. Ya había pasado con el límite de Metricool el 25 y 26 nov."),
  ("18 nov 2026", "<b>Las piezas BOFU Ads no se publican como post orgánico</b>, aunque su Plataforma diga LinkedIn (P5 y P6)."),
  ("18 nov 2026", "<b>Prueba de cierre:</b> P8 cerrará con una pregunta que se contesta con una palabra (aplicación, desempeño o resultados) y sin «Te leemos en comentarios». Sirve para comprobar la hipótesis 3 («Mucho alcance, pero nadie conversa»)."),
 ]
@@ -54,7 +55,7 @@ NOTAS_DATO = {  # dato extra junto a la nota del equipo (con borde punteado)
 SEGUIDORES = {  # neto del mes; None = no disponible
     "2026-09": {"Facebook": (26, "2,409 → 2,435"), "Instagram": (26, "29 ganados, 3 perdidos")},
     "2026-10": {"Facebook": (12, "2,435 → 2,447"), "Instagram": (21, "28 ganados, 7 perdidos")},
-    "2026-11": {"Facebook": (48, "2,447 → 2,495 al 25 nov"), "Instagram": (28, "34 ganados, 6 perdidos, al 25 nov · 662 seguidores")},
+    "2026-11": {"Facebook": (50, "2,447 → 2,497 al 28 nov"), "Instagram": (32, "38 ganados, 6 perdidos, al 28 nov · 666 seguidores")},
 }
 
 APRENDIZAJES = {
@@ -389,6 +390,75 @@ def datos_dias(ps, clave):
     mejor = max(out, key=lambda k: (out[k]["fb"] or 0) + (out[k]["ig"] or 0)) if out else ""
     return json.dumps(out, ensure_ascii=False).replace("</", "<\\/"), mejor
 
+
+
+def mes_contra_mes(meses):
+    """Comparación visual de los meses: piezas, impresiones, interacciones y tasa, con el % de cambio contra el mes anterior."""
+    O = d.OKR
+    def posts(m, sin_fb=False):
+        return [p for p in vista_nueva.sin_hist(d.P) if p["fecha"][:7] == m and int(p["fecha"][8:]) <= int(CORTE[8:])
+                and p["url"] not in d.BORRADAS and not (sin_fb and p["red"] == "Facebook")]
+    def piezas(m):
+        full = [p for p in vista_nueva.sin_hist(d.P) if p["fecha"][:7] == m and p["url"] not in d.BORRADAS]
+        return O.get("kr1_org", {}).get(m, len({p["tema"] for p in full})) + O.get("bofu", {}).get(m, 0)
+    claves = [m["clave"] for m in meses]; et = [vista_nueva.MES[int(c[5:]) - 1][:3].capitalize() for c in claves]
+    met = [
+        ("Piezas", [piezas(c) for c in claves], lambda x: f"{x:,.0f}", False, "Orgánicas únicas + BOFU Ads, mes completo."),
+        ("Impresiones", [vista_nueva.suma(posts(c))[0] for c in claves], lambda x: f"{x:,.0f}", False, ""),
+        ("Interacciones", [vista_nueva.suma(posts(c))[1] for c in claves], lambda x: f"{x:,.0f}", False, "Likes + comentarios + compartidos."),
+        ("Tasa de interacción", [vista_nueva.tasa(posts(c)) for c in claves], lambda x: f"{x:.1f}\u00a0%", True,
+         "Sin Facebook: " + " · ".join(f"{t} {vista_nueva.tasa(posts(c, True)):.1f}\u00a0%" for t, c in zip(et, claves))),
+    ]
+    bloques = ""
+    for nom, vs, fmt, puntos, nota in met:
+        mx = max([x or 0 for x in vs] + [1])
+        barras = "".join(
+            f'<div class="evo-col"><span class="evo-v">{fmt(x)}</span><div class="evo-b" style="height:{max((x or 0) / mx * 90, 2):.0f}px;background:#6E3FD8;opacity:{1 if k == len(vs) - 1 else .4}"></div>'
+            f'<span class="evo-m">{t}</span></div>' for k, (t, x) in enumerate(zip(et, vs)))
+        a, b = vs[-1], vs[-2]
+        if puntos:
+            dv = round(a, 1) - round(b, 1); sube, baja = dv > 0.05 * b, dv < -0.05 * b
+            txt = f"{dv:+.1f} pts"
+        else:
+            dv = 100 * (a - b) / b if b else 0; sube, baja = dv > 5, dv < -5
+            txt = f"{dv:+.0f}\u00a0%"
+        col = "#0B5E41" if sube else ("#9B1C14" if baja else "#4A4760")
+        if puntos and baja and vista_nueva.tasa(posts(claves[-1], True)) >= vista_nueva.tasa(posts(claves[-2], True)):
+            col = "#4A4760"  # baja solo por el alcance de Facebook: gris, no rojo
+        fl = "▲" if sube else ("▼" if baja else "=")
+        bloques += (f'<div class="evo-red"><div class="evo-h"><p class="evo-t">{nom}</p><div style="text-align:right"><p class="evo-p" style="color:{col}">{fl} {txt}</p>'
+                    f'<p class="small">vs {vista_nueva.MES[int(claves[-2][5:]) - 1]}</p></div></div><div class="evo-bars">{barras}</div>'
+                    + (f'<p class="small">{nota}</p>' if nota else "") + '</div>')
+    return (f'<div class="card" style="margin-bottom:14px"><h3>Mes contra mes</h3><div class="evo-grid">{bloques}</div>'
+            f'<p class="small">Impresiones, interacciones y tasa: del 1 al {int(CORTE[8:])} de cada mes, para comparar parejo. La tasa de noviembre baja por los reels de Facebook; sin Facebook, sube.</p></div>')
+
+def evolucion_por_red(meses, valor, titulo, nota="", unidad="impresiones", omitir_vacias=False):
+    """Una mini-gráfica por red, cada una con su propia escala, y el % de crecimiento contra el mes anterior."""
+    COLB = {"LinkedIn": "#0A66C2", "Instagram": "#E1306C", "Facebook": "#01A86C", "TikTok": "#1D1B2E"}
+    bloques = ""
+    for r in REDES:
+        vs = [valor(m, r) for m in meses]
+        if all(v is None for v in vs):
+            if omitir_vacias: continue
+            bloques += (f'<div class="evo-red"><p class="evo-t" style="color:{COLB[r]}">{r}</p><p class="small">No disponible: {r} no da este dato.</p></div>')
+            continue
+        mx = max([v or 0 for v in vs] + [1])
+        barras = "".join(
+            f'<div class="evo-col"><span class="evo-v">{"n/d" if v is None else f"{v:,.0f}"}</span>'
+            f'<div class="evo-b" style="height:{0 if v is None else max(v / mx * 90, 2):.0f}px;background:{COLB[r]};opacity:{1 if k == len(vs) - 1 else .45}"></div>'
+            f'<span class="evo-m">{e(m["titulo"][:3])}</span></div>' for k, (m, v) in enumerate(zip(meses, vs)))
+        a, b = vs[-1], (vs[-2] if len(vs) > 1 else None)
+        if a is not None and b:
+            pct = 100 * (a - b) / b
+            col = "#0B5E41" if pct > 5 else ("#9B1C14" if pct < -5 else "#4A4760")
+            fl = "▲" if pct > 5 else ("▼" if pct < -5 else "=")
+            ch = f'<p class="evo-p" style="color:{col}">{fl} {pct:+.0f}\u00a0%</p><p class="small">vs {e(meses[-2]["titulo"].split(" ")[0].lower())}</p>'
+        else:
+            ch = '<p class="small">sin mes anterior</p>'
+        bloques += (f'<div class="evo-red"><div class="evo-h"><p class="evo-t" style="color:{COLB[r]}">{r}</p><div style="text-align:right">{ch}</div></div>'
+                    f'<div class="evo-bars">{barras}</div></div>')
+    return (f'<div class="card" style="margin-bottom:14px"><h3>{e(titulo)}</h3><div class="evo-grid">{bloques}</div>' + (f'<p class="small">{nota}</p>' if nota else "") + '</div>')
+
 def barras_mes(meses, valor, etiqueta):
     W, H, ml, mb, mt = 440, 200, 8, 28, 22
     vals = [[valor(m, r) for r in REDES] for m in meses]
@@ -632,6 +702,7 @@ def pagina(idx):
 <html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redes Lapzo · {e(M["titulo"])}</title>
 <style>
+p,li,td,th,dd,dt,summary,figcaption,.small,.lead{{text-wrap:pretty}}h1,h2,h3{{text-wrap:balance}}
 :root{{--bg:#f5f7fa;--fg:#16202e;--muted:#5d6878;--panel:#fff;--line:#dfe4ec;--grid:#eceff4;--accent:#6b3fd4;--dest-bg:#fff7d6;--mono:#4cc3a2;--td:#b23b3b;--tv:#5b3cc4;--ti:#1d7a46;--tr:#b4540a;
 --c-li:#4ba3e3;--c-ig:#c2417a;--c-fb:#2f6fb5;--c-tt:#64309e;color-scheme:light}}
 @media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{--bg:#0f141b;--fg:#e8edf4;--muted:#9aa5b5;--panel:#171e28;--line:#2a3442;--grid:#222b37;--accent:#a98bff;--dest-bg:#2e2a14;--mono:#5fd1b1;--td:#f08c8c;--tv:#b9a2ff;--ti:#6fd39a;--tr:#f5a35c;
@@ -639,14 +710,14 @@ def pagina(idx):
 :root[data-theme="dark"]{{--bg:#0f141b;--fg:#e8edf4;--muted:#9aa5b5;--panel:#171e28;--line:#2a3442;--grid:#222b37;--accent:#a98bff;--dest-bg:#2e2a14;--mono:#5fd1b1;--td:#f08c8c;--tv:#b9a2ff;--ti:#6fd39a;--tr:#f5a35c;
 --c-li:#3f99d4;--c-ig:#d0507f;--c-fb:#2f5cb0;--c-tt:#9d5bd8;color-scheme:dark}}
 *{{box-sizing:border-box}} body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}}
-main{{max-width:1040px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}} a{{color:var(--accent)}}
+main{{max-width:1240px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}} a{{color:var(--accent)}}
 .eyebrow{{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}}
 h1{{font-size:34px;font-weight:600;margin:6px 0 4px}} h2{{font-size:22px;margin:44px 0 4px}} h3{{margin:0 0 8px;font-size:17px}}
 .lead{{color:var(--muted);margin:0 0 12px}} nav{{margin:10px 0 24px;font-size:14px}} nav a[aria-current]{{font-weight:700;color:var(--fg);text-decoration:none}}
 .kpis{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}} .kpi.half{{grid-column:span 2}} @media (max-width:760px){{.kpis{{grid-template-columns:1fr 1fr}}}}
 .card{{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}}
 .kpi .v{{font-size:28px;font-weight:600}} .kpi .v .u{{font-size:14px;font-weight:500;color:var(--muted)}} .kpi.wide2{{grid-column:span 2}} .brk{{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:14px}} .dl{{font-size:12.5px;margin-top:8px;font-weight:600}} .dl.up{{color:var(--ti)}} .dl.down{{color:var(--td)}} .dl.neu{{color:var(--muted);font-weight:500}} .dg{{white-space:nowrap;font-size:13px}} .dg i{{font-style:normal;margin:0 2px 0 8px;opacity:.8}} .dg i:first-child{{margin-left:0}} @media (max-width:640px){{.kpi.wide2{{grid-column:auto}}}} .kpi .v2{{font-size:17px;line-height:1.5;margin-bottom:2px}} .kpi .l{{color:var(--muted);font-size:13px}}
-.nets{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}} .net{{border-top:4px solid}}
+.nets{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}}.nets>*{{min-width:0}} .net{{border-top:4px solid}}
 dl{{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:0}} dt{{color:var(--muted);font-size:12px}} dd{{margin:0;font-weight:600}}
 .small{{font-size:13px;color:var(--muted)}}
 .charts{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:12px}} .chart{{width:100%;height:auto;display:block;overflow:visible}}
@@ -681,11 +752,11 @@ th:first-child,td:first-child,tbody th,th.l,td.l{{text-align:left}} thead th{{co
 .pick{{cursor:pointer}} g.pick.sel rect:not(.hit){{stroke:var(--fg);stroke-width:2}} .day.sel{{outline:2px solid var(--accent);outline-offset:1px}}
 .dia{{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}} .dia-h{{margin-bottom:6px}} .dia-l{{list-style:none;padding:0;margin:0;display:grid;gap:8px}}
 .dia-l li{{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}} .dia-l a{{font-weight:500;color:var(--fg)}}
-.fgrid{{display:grid;grid-template-columns:1fr;gap:12px}} .scroll.flat{{border:0;border-radius:0;margin:0;background:transparent}}
+.fgrid{{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}} .scroll.flat{{border:0;border-radius:0;margin:0;background:transparent}}
 .ftab th,.ftab td{{padding:7px 6px}} .ftab tbody th{{min-width:0}} .ftab .tags{{margin-top:3px;margin-left:-4px}} .ftab .bar{{min-width:150px;white-space:nowrap;text-align:left}} .ftab td.l{{text-align:left}} .track.sm{{width:110px}} .ftab tbody th{{width:200px}} .ftab tr.vacio td{{white-space:normal}} .ftab{{table-layout:auto}} .ftab tr.vacio th,.ftab tr.vacio td{{color:var(--muted)}}
 .t-down{{color:var(--td);border-color:var(--td)}} .src{{display:inline-block;margin-left:4px;font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:0 7px;white-space:nowrap}}
 @media (max-width:640px){{.card{{overflow-x:auto}} .chart.wide{{min-width:600px}}}}
-.top{{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}} .top-in{{max-width:1040px;margin:0 auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:14px;align-items:center;flex-wrap:wrap}}
+.top{{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}} .top-in{{max-width:1240px;margin:0 auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:14px;align-items:center;flex-wrap:wrap}}
 .brand{{font-weight:700;color:var(--fg);text-decoration:none;margin-right:auto}} .menu{{display:flex;flex-wrap:wrap;gap:4px}} .menu a{{font-size:13.5px;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:999px}} .menu a:hover{{background:var(--grid);color:var(--fg)}} .menu a[aria-current]{{background:var(--fg);color:var(--bg)}}
 .pdf{{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;cursor:pointer}} .pdf:hover{{border-color:var(--accent)}}
 .reps{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}} a.card.rep{{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:6px}} a.card.rep:hover{{border-color:var(--accent)}} a.card.rep h3{{margin:4px 0 0}} .rep .tag{{margin-left:0;align-self:flex-start}}
@@ -695,10 +766,6 @@ section.mes{{margin-bottom:28px}} .nota-sutil{{margin-top:10px;max-width:80ch}} 
 .vrow{{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:6px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}} .vrow.vhead{{padding:0 0 2px;border:0}} .vn a{{color:var(--fg);font-weight:500;text-decoration:none}} .vn a:hover{{text-decoration:underline}} .vtrack{{height:16px;margin-bottom:4px}} .vt{{display:block;height:16px;background:var(--grid);border-radius:4px;overflow:hidden}} .vt.sin{{background:transparent;outline:1.5px dashed var(--muted);outline-offset:-1.5px}} .vf{{display:block;height:100%}} .vscale{{position:relative;height:16px;font-size:11px;color:var(--muted)}} .vscale span{{position:absolute;transform:translateX(-50%);white-space:nowrap}} .vscale span:first-child{{transform:none}} .vscale span:last-child{{transform:translateX(-100%)}} .vleg{{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin-bottom:12px}} .vleg span{{display:inline-flex;align-items:center;gap:6px}} .vt.mini{{display:inline-block;width:46px;height:10px;vertical-align:middle}} .vt.mini .vf{{display:block}} @media (max-width:640px){{.vrow{{grid-template-columns:1fr}}}}
 #tip{{position:fixed;pointer-events:none;background:var(--fg);color:var(--bg);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;max-width:300px;white-space:pre-line;opacity:0;transition:opacity .1s;z-index:9}}
 </style></head><body>{barra_nav('../../', clave)}<main>
-<div class="eyebrow">Lapzo · Redes sociales orgánicas</div>
-<h1>{e(M["titulo"])}</h1>
-<p class="lead">{e(M["periodo"])} · LinkedIn, Instagram, Facebook y TikTok · datos extraídos el {EXTRAIDO}</p>
-{f'<p class="small">{e(M["nota_periodo"])}</p>' if M["nota_periodo"] else ""}
 
 {vista_nueva.mensual(M, previos, del_mes, CORTE)}
 {atip_kpi}
@@ -800,13 +867,29 @@ pick('{dia_inicial}');document.addEventListener('pointerleave',function(){{t.sty
 </body></html>'''
 
 # ---------------------------------------------------------------- Reporte semanal
+
+# Evita que la última palabra de un texto quede sola en su línea (en cualquier navegador): al cargar la página,
+# une con un espacio que no se parte las dos últimas palabras de cada párrafo, viñeta, celda, título y nota.
+SIN_VIUDAS = (r'<script>(function(){function f(){var s="p,li,td,th,dd,dt,summary,h1,h2,h3,figcaption,.small,.lead,.l,.vn span";'
+              r'document.querySelectorAll(s).forEach(function(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,u=null;'
+              r'while(n=w.nextNode()){if(n.nodeValue.trim())u=n}'
+              r'if(!u||u.parentNode.closest("svg,script,style"))return;'
+              r'var t=u.nodeValue,m=t.match(/^([\s\S]*\S)\s+(\S+\s*)$/);'
+              r'if(m&&t.trim().split(/\s+/).length>2&&m[2].trim().length<16)u.nodeValue=m[1]+" "+m[2]})}'
+              r'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()})();</script>')
+def sin_viudas(html):
+    html = re.sub(r"(\d) %", "\\1\u00a0%", html)  # el número nunca se separa de su %
+    i = html.rfind("</body>")
+    return html[:i] + SIN_VIUDAS + html[i:] if i >= 0 else html + SIN_VIUDAS
+
 SEMANAS = [("2026-11-10", "2026-11-16", "2026-11-03", "2026-11-09"), ("2026-11-16", "2026-11-22", "2026-11-09", "2026-11-15"),
-           ("2026-11-23", "2026-11-29", "2026-11-16", "2026-11-19")]  # semana en curso: corte al 26, comparada con los mismos días (16 al 19)
+           ("2026-11-23", "2026-11-29", "2026-11-16", "2026-11-22")]
 # Avisos de cada semana sobre datos que las fuentes todavía no actualizan (clave: lunes de la semana).
 AVISOS_SEMANA = {
  "2026-11-23": [
-  "<b>Semana en curso, corte al jueves 26 nov:</b> se compara con los mismos días de la semana anterior (lunes 16 a jueves 19). El lunes 30 se reemplaza con la semana completa. P20 (27 nov), P22 en LinkedIn (27 nov) y P29 (28 nov) entran en el siguiente corte.",
-  "<b>De HubSpot:</b> P19 en Instagram (Metricool todavía no lo tiene), P19 en Facebook y P21 en Instagram (Metricool se quedó en 5 y 7 impresiones; HubSpot da 11 y 20) y P30 en TikTok (salió el 25 a las 3:57 pm; Metricool todavía no lo tiene).",
+  "<b>Semana completa (lunes 23 a domingo 29 nov), datos al 30 nov.</b> Reemplaza la versión con corte al jueves 26. P29 en LinkedIn sale el lunes 30 y entra en la semana siguiente.",
+  "<b>P20 «La evaluación que se queda en un cajón» no salió:</b> estaba programada el viernes 27 en Instagram, Facebook y TikTok, pero no aparece publicada ni en HubSpot ni en Metricool. No cuenta en esta semana ni en las piezas del mes.",
+  "<b>Ya todo sale de Metricool:</b> P19 en Instagram y Facebook, P21 en Instagram y P30 en TikTok, que el 26 se tomaron de HubSpot, ya están en Metricool.",
   "<b>No se cuenta como pieza:</b> el video de Santiago con AI Course Builder en LinkedIn (24 nov, 122 impresiones y 1 reacción en HubSpot). Es un repost y no está en la hoja de planeación.",
  ],
  "2026-11-16": [
@@ -976,7 +1059,7 @@ def pagina_semana(a, b, pa, pb):
 def barra_nav(raiz, activo):
     """Menú fijo arriba, igual en todas las páginas. raiz = ruta relativa a la carpeta principal."""
     links = [("inicio", "Inicio", "index.html")]
-    links += [(m["clave"], m["titulo"][:3] + (" (parcial)" if "parcial" in m["titulo"] else ""), f'rrss/{m["clave"]}/index.html') for m in MESES]
+    links += [(m["clave"], m["titulo"][:3] + (" (prelim.)" if m.get("estado") else ""), f'rrss/{m["clave"]}/index.html') for m in MESES]
     links += [(f"sem-{a}", f"Semana {int(a[8:])}–{int(b[8:])} {MES[int(b[5:7])-1][:3]}", f"rrss/semanal/{a}/index.html") for a, b, _, _ in SEMANAS]
     links += [("leads", "Leads", "leads/index.html")]
     links += [("aprendizajes", "Aprendizajes", "aprendizajes/index.html")]
@@ -1020,10 +1103,12 @@ def pagina_inicio():
     seg_lines = "".join(f'<div>{r} <b>+{v[0]}</b> <span class="small">· {na_seg.lower()}: {seg_de(mant, r):+d}</span></div>' for r, v in S["seg"].items())
     O1 = d.OKR; cl = ult["clave"]
     org_p = O1.get("kr1_org", {}).get(cl, S["piezas"]); bofu_p = O1.get("bofu", {}).get(cl, 0); tot_p = org_p + bofu_p
+    _bt = O1.get("bofu_total", {}).get(cl)
+    bofu_tot_html = (f'<div class="small" style="color:#8A86A0;font-size:12px">En total fueron {_bt[0]} anuncios BOFU: {len(_bt[1])} también se publicaron en orgánico ({", ".join(_bt[1])}) y ya están incluidos en las {org_p}, por lo que no se cuentan doble.</div>' if _bt else "")
     bofu_t = (" de " + O1.get("bofu_txt", {}).get(cl, "").replace("anuncios BOFU de ", "").split(" (")[0]) if bofu_p and O1.get("bofu_txt", {}).get(cl) else ""
     kpis = (
         '<div class="kpis">'
-        f'<div class="card kpi"><div class="v">{tot_p} <span class="u">piezas</span></div><div class="l">{org_p} publicadas (únicas) + {bofu_p} anuncios BOFU{bofu_t}</div>'
+        f'<div class="card kpi"><div class="v">{tot_p} <span class="u">piezas</span></div><div class="l">{org_p} publicaciones orgánicas únicas + {bofu_p} BOFU Ads{"" if _bt else bofu_t}</div>{bofu_tot_html}'
         f'<div class="brk"><span>{S["n"]} publicaciones contando cada red (datos de redes al {int(CORTE[8:])})</span><span>Meta del mes: {O1["kr1_meta_mes"]} {"✅" if tot_p >= O1["kr1_meta_mes"] else ""}</span></div>{ref(f"{na}: {SA['piezas']} piezas únicas")}</div>'
         f'<div class="card kpi"><div class="v">{f_int(S["imp"])}</div><div class="l">veces que se vieron nuestras publicaciones</div>{ref(f"{na}: {f_int(SA['imp'])}{crec(S['imp'], SA['imp'])}")}</div>'
         f'<div class="card kpi wide2"><div class="v">{f_int(S["int"])}</div><div class="l">reacciones</div>'
@@ -1071,10 +1156,15 @@ def pagina_inicio():
         f'<h2>Así vamos en {ult["titulo"].split(" ")[0].lower()} <span class="small">(al día {int(CORTE[8:])})</span></h2>\n{kpis}\n'
         '<h2>Reportes</h2>\n'
         f'<div class="reps">{"".join(tarjetas)}</div>\n'
-        '<h2>Evolución</h2>\n<div class="charts">'
-        f'<div class="card"><h3>Impresiones por mes</h3>{leyenda()}{barras_mes(parejos, imp_mes, "Impresiones por mes y red")}</div>'
-        f'<div class="card"><h3>Seguidores nuevos por mes</h3>{leyenda()}{barras_mes(parejos, seg_mes, "Seguidores nuevos por mes y red")}<p class="small">n/d: LinkedIn y TikTok no tienen el dato.</p></div>'
-        '</div>\n</main>\n'
+        '<h2>Evolución</h2>\n'
+        '<style>.evo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.evo-red{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}'
+        '.evo-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.evo-t{margin:0;font-weight:700;font-size:15px}.evo-p{margin:0;font-weight:700;font-size:20px;white-space:nowrap}'
+        '.evo-bars{display:flex;gap:10px;align-items:flex-end;height:130px}.evo-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}'
+        '.evo-v{font-size:12px;font-weight:600}.evo-b{width:100%;max-width:40px;border-radius:5px 5px 0 0}.evo-m{font-size:12px;color:var(--muted)}.evo-red .small{margin:0}</style>'
+        + mes_contra_mes(parejos)
+        + evolucion_por_red(parejos, imp_mes, "Impresiones por mes, cada red con su propia escala", "Cada mes se cuenta del 1 al " + str(int(CORTE[8:])) + " para comparar parejo. El % compara el último mes contra el anterior: verde si sube más de 5 %, rojo si baja más de 5 %, gris si se mantiene. Facebook sube por dos reels virales del 7 y 10 nov.")
+        + evolucion_por_red(parejos, seg_mes, "Seguidores nuevos por mes", "Solo Instagram y Facebook: LinkedIn y TikTok no dan el dato de seguidores en nuestras fuentes. Facebook sube por los reels virales de noviembre.", omitir_vacias=True)
+        + '\n</main>\n'
         '<div id="tip" role="tooltip"></div>\n<script>\n(function(){var t=document.getElementById("tip");\n'
         'document.addEventListener("pointermove",function(ev){var el=ev.target.closest("[data-tip]");if(!el){t.style.opacity=0;return}'
         't.textContent=el.getAttribute("data-tip");t.style.opacity=1;var x=ev.clientX+14,y=ev.clientY+14;'
@@ -1211,6 +1301,25 @@ def pagina_okrs():
     # KR5 · edición de video automatizada
     kr5_html = (f'<div class="okr-big"><b>{O["kr5_pct"]} %</b> de las piezas de video con el proceso automatizado</div>{barra(O["kr5_pct"], 100, "var(--ti)")}'
                 f'<p class="small">{e(O["kr5_nota"])}</p>')
+    # KR6 · desempeño por red (meta personal, desde diciembre)
+    import datetime as _dt
+    hoy6 = CORTE; ini6 = O["kr6_inicio"]
+    sa, sb = SEMANAS[-1][0], SEMANAS[-1][1]
+    import calendar as _cal
+    cols6 = [(f"{vista_nueva.MES[int(m[5:]) - 1][:3].capitalize()} (ref.)", m + "-01", f"{m}-{_cal.monthrange(int(m[:4]), int(m[5:]))[1]:02d}", False, True) for m in ("2026-09", "2026-10", "2026-11") if m < ini6[:7]]
+    if hoy6 >= ini6:
+        cols6.append((f"{vista_nueva.MES[int(hoy6[5:7]) - 1].capitalize()} (al {int(hoy6[8:])})", hoy6[:7] + "-01", hoy6, False))
+        cols6.append((f"Semana {int(sa[8:])}–{vista_nueva.fecha(sb)}", sa, sb, True, sa < ini6))
+    cumple6 = None
+    if hoy6 >= ini6:
+        vals = [(vista_nueva.kr6_valor(c, hoy6[:7] + "-01", hoy6), mm) for _, c, _, _, _, mm, _, _ in O["kr6"]]
+        cumple6 = sum(1 for x, mm in vals if x is not None and x >= mm)
+    st6 = estado("mid", "Nuevo · se mide desde diciembre") if cumple6 is None else estado("ok" if cumple6 >= 6 else "mid", f"{cumple6} de {len(O['kr6'])} metas")
+    kr6_html = ('<div class="okr-big"><b>Cada red con su propio número</b> · OKR nuevo, se empieza a medir en diciembre de 2026</div>'
+                + ('<p class="small">Septiembre a noviembre van en gris solo como referencia, sin marcar si cumplen: sirven para comparar los próximos tres meses.</p>' if hoy6 < ini6 else "")
+                + vista_nueva.kr6_tabla(cols6)
+                + '<p class="small">Decidido el 30 nov 2026 en la tarea de análisis: no se mide todo con la misma tasa («peras con manzanas»). LinkedIn = conversación (alcance que empuja el equipo, compartidos y comentarios); Instagram = comunidad (tasa); Facebook = alcance (vistas de un reel típico, sin que un viral engañe, y seguidores); TikTok = descubrimiento (vistas). '
+                + 'Metas analíticas: entre el nivel de noviembre y el mejor mes (octubre), con diciembre más tranquilo por vacaciones. Facebook ganó 50 seguidores en noviembre por dos reels virales; sin ellos el ritmo normal es de 12 a 15 al mes (octubre: 12), por eso la meta es 15. Compartidos, comentarios y seguidores tienen meta semanal (¼ del mes); promedios y tasas usan la misma meta cada semana. Se actualiza cada lunes.</p>')
     tarjeta = lambda kr, tit, st, metrica, base, meta, cuerpo: (
         f'<section class="card okr"><div class="okr-h"><span class="okr-kr">{kr}</span><h3>{e(tit)}</h3>{st}</div>'
         f'<dl class="okr-dl"><div><dt>Métrica</dt><dd>{e(metrica)}</dd></div><div><dt>Línea base</dt><dd>{e(base)}</dd></div><div><dt>Meta</dt><dd>{e(meta)}</dd></div></dl>{cuerpo}</section>')
@@ -1220,6 +1329,7 @@ def pagina_okrs():
         tarjeta("KR3", "Generar leads desde redes sociales", st3, "Leads registrados por semana", "0 (septiembre)", "1 o más por semana", kr3_html),
         tarjeta("KR4", "Establecer el reporte semanal de desempeño", st4, "% de semanas con reporte entregado", "Sin reporte semanal", "100 % desde que arrancó", kr4_html),
         tarjeta("KR5", "Implementar la edición de video automatizada", estado("ok", "Cumplido"), "Proceso implementado y en uso", "0 % (edición manual)", "100 % de las piezas", kr5_html),
+        tarjeta("KR6", "Desempeño por red, según el papel de cada una", st6, "8 métricas: 3 de LinkedIn, 2 de Instagram, 2 de Facebook y 1 de TikTok", "Noviembre 2026", "Metas mensuales y semanales por red (+15 % a +20 %, o sostener)", kr6_html),
     ])
     css = ('<style>.okr{margin-bottom:14px} .okr-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:10px} .okr-h h3{margin:0;flex:1 1 260px} '
            '.okr-kr{font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:6px;padding:2px 8px} '
@@ -1296,9 +1406,9 @@ def pagina_leads():
     lect = [
         f'<b>{n_dia[1]} de los {tot} contactos llegaron el {fecha(n_dia[0])}</b>, casi todos por anuncios de AI Course Builder y de universidad corporativa.',
         f'<b>Lo que más piden:</b> AI Course Builder ({n_acb}) y universidad corporativa (CyA, {n_cya}).',
-        f'<b>{len(pend)} contactos todavía no son leads:</b> {cnt_est.get("Esperando datos", 0)} esperando sus datos, {cnt_est.get("Esperando respuesta", 0)} esperando respuesta y {cnt_est.get("Pendiente de seguimiento", 0)} pendiente de seguimiento. Conseguir sus datos esta semana los convierte en leads para Ventas.',
+        f'<b>{len(pend)} contactos todavía no son leads:</b> {cnt_est.get("Esperando datos", 0)} esperando sus datos, {cnt_est.get("Esperando respuesta", 0) + cnt_est.get("Follow up dado", 0)} con follow up dado, esperando respuesta, y {cnt_est.get("Pendiente de seguimiento", 0)} pendiente de seguimiento. Conseguir sus datos esta semana los convierte en leads para Ventas.',
         f'<b>Todos llegaron por Facebook.</b> Ningún contacto se registró desde Instagram, LinkedIn ni TikTok en este periodo.',
-        'En la hoja, 3 contactos tienen marcado «[PENDIENTE: link]» del anuncio de origen. Completarlo ayuda a saber qué anuncio trae más contactos y leads.',
+        f'En la hoja, {d.LEADS_PEND_LINK} contactos tienen marcado «[PENDIENTE: link]» del anuncio de origen. Completarlo ayuda a saber qué anuncio trae más contactos y leads.',
     ]
     return (
         '<!doctype html>\n<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -1345,24 +1455,24 @@ if __name__ == "__main__":
     for i, M in enumerate(MESES):
         os.makedirs(os.path.join(RAIZ, "rrss", M["clave"]), exist_ok=True)
         with open(os.path.join(RAIZ, "rrss", M["clave"], "index.html"), "w", encoding="utf-8") as f:
-            f.write(pagina(i))
+            f.write(sin_viudas(pagina(i)))
         csv_mes(M["clave"])
         print("ok", M["clave"])
     with open(os.path.join(RAIZ, "index.html"), "w", encoding="utf-8") as f:
-        f.write(pagina_inicio())
+        f.write(sin_viudas(pagina_inicio()))
     os.makedirs(os.path.join(RAIZ, "aprendizajes"), exist_ok=True)
     with open(os.path.join(RAIZ, "aprendizajes", "index.html"), "w", encoding="utf-8") as f:
-        f.write(pagina_aprendizajes())
+        f.write(sin_viudas(pagina_aprendizajes()))
     os.makedirs(os.path.join(RAIZ, "leads"), exist_ok=True)
     with open(os.path.join(RAIZ, "leads", "index.html"), "w", encoding="utf-8") as f:
-        f.write(pagina_leads())
+        f.write(sin_viudas(pagina_leads()))
     os.makedirs(os.path.join(RAIZ, "okrs"), exist_ok=True)
     with open(os.path.join(RAIZ, "okrs", "index.html"), "w", encoding="utf-8") as f:
-        f.write(pagina_okrs())
+        f.write(sin_viudas(pagina_okrs()))
     print("ok portada, aprendizajes, leads y OKRs")
     for a, b, pa, pb in SEMANAS:
         carpeta = os.path.join(RAIZ, "rrss", "semanal", a)
         os.makedirs(carpeta, exist_ok=True)
         with open(os.path.join(carpeta, "index.html"), "w", encoding="utf-8") as f:
-            f.write(pagina_semana(a, b, pa, pb))
+            f.write(sin_viudas(pagina_semana(a, b, pa, pb)))
         print("ok semana", a)

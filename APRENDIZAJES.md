@@ -12,7 +12,18 @@ Las historias de Instagram y Facebook todavía no se incluyen (próximamente).
 - **Qué cambiamos en la parrilla del mes siguiente:**
 -->
 
-## Semana del 23 al 26 nov 2026
+## Semana del 23 al 29 nov 2026 · tarea de análisis
+
+2,849 impresiones (+18 % contra la semana del 16 al 22) · 105 interacciones (+6 %) · 3.7 % de interacción (antes 4.1 %) · 10 piezas, 8 nuevas. Aprendizajes sacados por la usuaria en la tarea de análisis guiada (30 nov 2026) y revisados con los datos.
+
+- **Cada red se mide según su papel, no «peras con manzanas».** El mismo reel tuvo 7.0 a 7.2 % en Instagram y 0.4 a 0.9 % en Facebook, con el doble de impresiones en Facebook. Instagram lo ve sobre todo quien ya sigue a Lapzo y reacciona; Facebook lo reparte entre gente que no la sigue y pasa de largo (en noviembre, los reels de Facebook dieron 66 % de las impresiones con 0.4 %). Decidido: medir cada red por su papel. *Método: antes de decir «funcionó», preguntar en qué: alcance o reacción.*
+- **En LinkedIn, el alcance lo empuja la red de personas de Lapzo.** El webinar (P31) tuvo 747 impresiones, cuatro veces más que cualquier otro post de la semana, y 9 compartidos contra 0 o 1: los compartió el equipo, se etiquetó al COO y el tema (registro de jornada obligatorio desde enero de 2027, ligado al reloj checador) es de coyuntura. El post BOFU de P5 (+100,000 colaboradores) también destacó, con 4.3 %. *Método: comparar contra los demás posts de la misma red y la misma semana, y separar los factores (quién compartió, tema, momento).*
+- **TikTok: pesa el día de la semana.** En noviembre, los 3 videos que pasaron de 500 vistas salieron a finales de semana o en fin de semana (P16 jue 15:31, P13 jue 10:30, P22 dom 9:57): jueves promedió 515 vistas y domingo 506; lunes a miércoles, entre 103 y 191. Esta semana P18 salió lun 18:00 (165) y P30 mié 15:57 (103). La hora pesa menos que el día (uno de los tres salió por la tarde). El formato (animado o con personas) no lo explica: hubo uno de cada uno en las dos semanas. Desde este reporte, el semanal y el mensual traen «Por día y hora de publicación». *Método: cambiar una sola variable a la vez y anotar hora, día, duración y tipo de video.*
+- **Un cero no siempre es fracaso: primero se calcula lo esperado.** P21 («comenta DEMO») y el webinar en Instagram y Facebook («comenta WEBINAR») no tuvieron comentarios, pero en noviembre hubo 5 comentarios en 26,732 impresiones (casi 2 por cada 10,000). Con 115 y 221 impresiones, lo esperado era prácticamente cero: con ese alcance no se puede juzgar la palabra clave. *Método: alcance × ritmo normal antes de concluir; probar el CTA en la pieza de más alcance.*
+- **P20 no salió:** estaba programada el 27 nov en Instagram, Facebook y TikTok y no aparece en HubSpot ni en Metricool. Revisar al día siguiente que lo programado sí salió.
+- **Leads:** 6 contactos nuevos y 3 leads en la semana, todos por Facebook (5 por anuncios y 1 por mensaje directo). Pendiente: la pregunta 5 de la tarea (qué papel juega el contenido orgánico en los leads).
+
+## Semana del 23 al 26 nov 2026 (corte parcial)
 
 - **Estáticos con copy en Instagram y Facebook:** la usuaria ve poco éxito en los que dependen del copy (P23 se dejó solo en LinkedIn). Revisar cuáles pueden convertirse en reel. Los estáticos que comunican desde la pieza visual, y no desde el copy, sí se quedan como estáticos.
 - **Ideas para generar interés y reconocimiento de marca:** el post del evento del webinar «Registro de jornada 2027» fue el de mejor resultado de la semana en LinkedIn (595 impresiones, 16 reacciones y 6 compartidos, HubSpot al 26 nov). Formatos a considerar: webinars, sesiones por Zoom y cursos de uno o dos días, entre otros.
