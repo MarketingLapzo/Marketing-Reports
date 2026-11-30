@@ -266,7 +266,7 @@ def okrc(kr, que, val, meta_txt, pct, nota):
 OKRC = (okrc("KR1", "Piezas publicadas", "28", "de 25", 112, "3 más que la meta<br>(22 orgánicas + 6 BOFU)")
       + okrc("KR3", "Leads de redes", "7", "de 4", 175, "Meta: 1 por semana")
       + okrc("KR4", "Reporte semanal", "3", "de 3", 100, "Una por semana desde el 10 nov")
-      + okrc("KR2", "Engagement", "+5 %", "meta: que suba", 100, "399 interacciones<br>contra 381 en octubre"))
+      + okrc("KR2", "Engagement", "+5 %", '<span class="ch up">▲ subió 18 interacciones</span>', 100, "399 interacciones<br>contra 381 en octubre"))
 
 # TAB 2 tabla meses
 FOL = {"Facebook": {"2026-09": "+26", "2026-10": "+12", "2026-11": "+50*"}, "Instagram": {"2026-09": "n. d.", "2026-10": "+21", "2026-11": "+32*"}}
@@ -477,12 +477,12 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .rkrow{{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}}.rkc{{font-size:14px;font-weight:700;color:#7CF2C0;white-space:nowrap}}
 .spk{{display:block;width:100%;height:54px;margin:8px 0 6px}}
 .rkv{{font-size:clamp(30px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1;color:#fff}}.rkl{{font-weight:600;font-size:14px;color:rgba(255,255,255,.85)}}.rks{{font-size:13px;color:rgba(255,255,255,.78)}}
-.rbot{{display:grid;gap:20px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.rbot{{display:grid;gap:20px;margin-top:8px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
 @media(max-width:760px){{.rbot{{grid-template-columns:1fr}}}}
 .rtab{{width:100%;border-collapse:collapse;font-size:14px;color:#fff}}.rtab th{{text-align:left;font-size:12px;color:rgba(255,255,255,.7);font-weight:600;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.2)}}
 .rtab td{{padding:8px;border-bottom:1px solid rgba(255,255,255,.12)}}.rtab .num{{text-align:right}}
 .rfoot{{font-size:12px;color:rgba(255,255,255,.7);margin:8px 0 0}}
-.rhall{{background:rgba(255,255,255,.95);color:#1D1B2E;border-radius:14px;padding:4px 18px 16px;box-shadow:0 18px 36px -18px rgba(0,0,0,.5)}}.rhall .rsub{{color:#6E3FD8}}.rhall p{{margin:0;font-size:16px;line-height:1.5}}.rhall .hl1 b{{font-size:30px;letter-spacing:-.02em;margin-right:4px}}.rhall b{{color:#6E3FD8}}
+.rhall{{margin-top:20px;position:relative;z-index:1;background:rgba(255,255,255,.95);color:#1D1B2E;border-radius:14px;padding:4px 18px 16px;box-shadow:0 18px 36px -18px rgba(0,0,0,.5)}}.rhall .rsub{{color:#6E3FD8}}.rhall p{{margin:0;font-size:16px;line-height:1.5}}.rhall .hl1 b{{font-size:30px;letter-spacing:-.02em;margin-right:4px}}.rhall b{{color:#6E3FD8}}
 .lflow{{display:flex;align-items:center;gap:14px;flex-wrap:wrap}}
 .lf{{background:var(--card);border-radius:12px;padding:12px 16px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35);flex:1;min-width:180px}}
 .lfv{{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--vio)}}.lfl{{font-weight:700;font-size:13px;color:var(--mut);margin-bottom:4px}}.lfs{{font-size:12px;color:var(--mut);margin-top:2px}}
@@ -504,7 +504,7 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .mc.light{{background:rgba(255,255,255,.7);border:1px solid rgba(186,230,253,.9)}}.mc.light .mv{{color:#0369A1}}
 :root[data-theme=dark] .mc.light{{background:rgba(255,255,255,.08);border-color:rgba(125,211,252,.3)}}
 .mbar{{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:12px;gap:2px}}.mbar i:first-child{{background:#1D4ED8}}.mbar i:last-child{{background:#7DD3FC}}
-.lmini{{background:var(--card);border-radius:12px;padding:10px 14px;margin-top:14px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35)}}
+.lmini{{background:var(--card);border-radius:12px;padding:10px 14px;margin:14px 0 16px;box-shadow:0 8px 20px -14px rgba(29,27,46,.35)}}
 .lmt{{font-size:12px;font-weight:700;color:var(--vio);text-transform:uppercase;letter-spacing:.03em}}
 .lmrow{{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;margin-top:4px}}.lmrow b{{font-size:20px;color:var(--vio)}}.lmrow small{{color:var(--mut);font-size:12px}}.lmrow .lfa{{font-size:16px}}.lsep{{color:var(--mut)}}
 .lmw{{font-size:12px;color:var(--rd);margin-top:6px}}
@@ -671,7 +671,7 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <tr><td><span class="dot" style="background:#0A66C2"></span>LinkedIn</td><td class="num">N. D.</td><td class="num">N. D.</td></tr>
 </tbody></table>
 <p class="rfoot">TikTok se comenzó a medir el 8 de noviembre. HubSpot no proporciona el dato de seguidores de LinkedIn.</p></div>
-<div class="rhall"><div class="rsub">Hallazgo del mes</div><p class="hl1"><b>60 %</b> de las impresiones vino de 2 reels de Facebook,<br>sin más interacción ni leads orgánicos.</p></div>
+<div class="rhall"><div class="rsub">Hallazgo del mes</div><p class="hl1"><b>60 %</b><br>de las impresiones vino de 2 reels de Facebook,<br>sin más interacción ni leads orgánicos.</p></div>
 </div>
 </div>
 <div class="chap"><span class="chn">2</span>Metas, leads y pauta</div><div class="leadsn">
