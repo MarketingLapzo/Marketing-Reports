@@ -255,6 +255,24 @@ FORMATOS = donut([("Reel", 243, "#6E3FD8"), ("Carrusel", 67, "#A98BFF"), ("Está
 PAUTA = donut([("Pauta (Meta Ads)", 218935, "#1D1B2E"), ("Orgánico", 26732, "#6E3FD8")], "246 mil", "impresiones")
 HORAS = "".join(f'''<div class="pb"><div class="pbt"><i style="width:{100*t/5.4:.0f}%"></i><span>{k}</span></div><div class="pbv">{t:.1f} %<small>{n} pub.</small></div></div>''' for k, t, n in [("Mañana · 8 a 12", 3.9, 35), ("Mediodía · 12 a 15", 3.5, 6), ("Tarde · 15 a 18", 4.0, 9), ("Noche · 18 o más", 5.4, 7)])
 HORASC = "".join(f'<div class="cb{" cbest" if t == 5.4 else ""}"><span class="cbl">{k}<small>{n} pub.</small></span><span class="cbt"><i style="width:{100*t/5.4:.0f}%"></i></span><span class="cbv">{t:.1f} %</span></div>' for k, t, n in [("Mañana · 8 a 12", 3.9, 35), ("Mediodía · 12 a 15", 3.5, 6), ("Tarde · 15 a 18", 4.0, 9), ("Noche · 18 o más", 5.4, 7)])
+def pie(parts, total, total_lab, extra=None):
+    tot = sum(v for _, v, _ in parts); a0 = -math.pi/2; segs = ""; labs = ""; R_ = 70; C = 80
+    for lab, v, col in parts:
+        f = v/tot; a1 = a0 + 2*math.pi*f
+        if f >= .999: segs += f'<circle cx="{C}" cy="{C}" r="{R_}" fill="{col}"/>'
+        else:
+            big = 1 if f > .5 else 0
+            segs += f'<path d="M{C},{C} L{C+R_*math.cos(a0):.2f},{C+R_*math.sin(a0):.2f} A{R_},{R_} 0 {big} 1 {C+R_*math.cos(a1):.2f},{C+R_*math.sin(a1):.2f} Z" fill="{col}" stroke="var(--card)" stroke-width="2"/>'
+        if f >= .09:
+            am = (a0+a1)/2; rr = R_*.62 if f < .5 else R_*.42
+            dark = col.lower() in ("#d7ccfb", "#e9e3fd", "#c4b5fd", "#ddd6fe", "#a98bff")
+            labs += f'<text x="{C+rr*math.cos(am):.1f}" y="{C+rr*math.sin(am)+4:.1f}" text-anchor="middle" class="pl{" pld" if dark else ""}">{round(100*f)} %</text>'
+        a0 = a1
+    leg = "".join(f'<div class="pgl"><span class="sw" style="background:{col}"></span><span>{lab}</span><b>{(extra or {}).get(lab, f"{round(100*v/tot)} %")}</b></div>' for lab, v, col in parts)
+    return f'<div class="pie"><div class="ptot"><b>{total}</b> {total_lab}</div><svg viewBox="0 0 160 160" width="150" height="150" role="img" aria-label="{e(total_lab)}">{segs}{labs}</svg><div class="pleg">{leg}</div></div>'
+PIEFMT = pie([("Reel", 243, "#6E3FD8"), ("Carrusel", 67, "#A98BFF"), ("Estático", 48, "#D7CCFB"), ("Estático + copy", 41, "#1D1B2E")], "399", "interacciones")
+PIEPAU = pie([("Pauta (Meta Ads)", 218935, "#1D1B2E"), ("Orgánico", 26732, "#6E3FD8")], "246 mil", "impresiones", {"Pauta (Meta Ads)": "218,935 · 89 %", "Orgánico": "26,732 · 11 %"})
+PIEHOR = pie([("Mañana · 8 a 12", 35, "#C4B5FD"), ("Mediodía · 12 a 15", 6, "#DDD6FE"), ("Tarde · 15 a 18", 9, "#A78BFA"), ("Noche · 18 o más", 7, "#6D28D9")], "57", "publicaciones", {"Mañana · 8 a 12": "35 pub. · 3.9 %", "Mediodía · 12 a 15": "6 pub. · 3.5 %", "Tarde · 15 a 18": "9 pub. · 4.0 %", "Noche · 18 o más": "7 pub. · 5.4 %"})
 GAUGES = gauge(112, "28", "Piezas (KR1)", "meta 25 · 112 %") + gauge(175, "7", "Leads (KR3)", "meta 4 en el mes · 175 %") + gauge(100, "3", "Reporte semanal (KR4)", "3 de 3 semanas") + gauge(105, "+5 %", "Engagement (KR2)", "interacciones contra octubre")
 
 
@@ -568,6 +586,11 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .plg{{display:grid;grid-template-columns:12px minmax(0,1fr) auto 44px;align-items:center;gap:8px;font-size:13px;padding:3px 0}}.plg b{{font-variant-numeric:tabular-nums}}.pd{{width:10px;height:10px;border-radius:3px}}.pp{{text-align:right;color:var(--mut);font-size:12px}}
 .flow .fstep .cbt{{background:var(--line)}}.flow .fstep .c5n{{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}}
 .tpills{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}@media(max-width:700px){{.tpills{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}.tpill{{display:flex;justify-content:center;white-space:nowrap;align-items:baseline;gap:6px;padding:7px 12px;border-radius:999px;font-size:13px;background:color-mix(in srgb,var(--vio) calc(var(--a)*100%),var(--card));border:1px solid color-mix(in srgb,var(--vio) 20%,transparent)}}.tpill b{{font-variant-numeric:tabular-nums}}.tpill small{{font-size:11px;color:var(--mut)}}.tpill.tbest{{background:var(--vio);color:#fff;border-color:var(--vio)}}.tpill.tbest small{{color:rgba(255,255,255,.75)}}
+.pies{{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:900px){{.pies{{grid-template-columns:minmax(0,1fr)}}}}
+.pcard{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column}}.pcard .ch4{{min-height:34px}}.pcard .c5n{{margin-top:auto;padding-top:10px}}
+.pie{{display:flex;flex-direction:column;align-items:center;gap:8px}}.ptot{{align-self:flex-start;font-size:13px;color:var(--mut)}}.ptot b{{font-size:22px;color:var(--ink,inherit);font-weight:800;margin-right:2px}}
+.pie svg{{filter:drop-shadow(0 8px 14px rgba(76,29,149,.18))}}.pl{{font-size:11.5px;font-weight:800;fill:#fff}}.pld{{fill:#1D1B2E}}
+.pleg{{align-self:stretch;display:grid;gap:4px}}.pgl{{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}}.pgl b{{font-variant-numeric:tabular-nums;white-space:nowrap}}
 .c5 h3{{margin-bottom:4px}}.c5n{{font-size:12.5px;color:var(--mut);margin:0}}
 .gwin{{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:14px 0 18px}}
 .gw{{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:12px;background:var(--vios);border:1px solid color-mix(in srgb,var(--vio) 18%,transparent)}}
@@ -819,11 +842,11 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="fstrip">{FUNNEL}</div>
 <details class="c5d"><summary>Ver piezas por etapa</summary>{FUNP}</details>
 <div class="c5sep"></div>
-<div class="c5g c5g3">
-<div class="ccol"><h4 class="ch4">Interacciones por formato</h4>{FORMATOS}<p class="c5n">El reel trae 6 de cada 10 interacciones.</p></div>
-<div class="ccol"><h4 class="ch4">Impresiones: orgánico y pauta</h4>{PAUTA}<p class="c5n">La pauta dio 9 de cada 10 impresiones.</p></div>
-<div class="ccol"><h4 class="ch4">Tasa por horario</h4>{HORASC}<p class="c5n">La noche va mejor, pero solo con 7 publicaciones.</p></div>
-</div></div>
+<div class="pies">
+<div class="pcard"><h4 class="ch4">Interacciones por formato</h4>{PIEFMT}<p class="c5n">El reel trae 6 de cada 10 interacciones.</p></div>
+<div class="pcard"><h4 class="ch4">Impresiones: orgánico y pauta</h4>{PIEPAU}<p class="c5n">La pauta dio 9 de cada 10 impresiones.</p></div>
+<div class="pcard"><h4 class="ch4">Publicaciones y tasa por horario</h4>{PIEHOR}<p class="c5n">6 de cada 10 salen en la mañana. La noche (color fuerte) tiene la mejor tasa, 5.4 %, con solo 7 publicaciones: vale probar más.</p></div>
+</div></div></div>
 <div style="margin-top:16px">
 <div class="chap"><span class="chn">6</span>Conclusiones y siguientes pasos</div><div class="card"><h3>Cuatro conclusiones</h3><ol class="concl">
 <li><b>Mensaje.</b> Experta en talento en modo reflexivo sostiene la calidad: 15 de 22 piezas y 4.1 % sin Facebook. Abrir con una cifra (P4, P11) rindió menos: 2.5 % contra 4.9 % de abrir con una pregunta.</li>
