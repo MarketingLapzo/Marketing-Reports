@@ -765,7 +765,7 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 </header>
 </div>
 <nav class="tabs" aria-label="Pestañas del reporte"><div class="wrap in">
-<a href="#portada">1 · Portada</a><a href="#redes">2 · Cada red</a><a href="#horarios">3 · Horarios</a><a href="#piezas">4 · Piezas</a><span class="tpend">Pendiente:</span><a class="tp" href="#meses">Meses</a><a class="tp" href="#variables">Qué funcionó</a><a class="tp" href="#parrilla">Siguiente parrilla</a><a class="tp" href="#leads">Contenido al lead</a><a class="tp" href="#conectores">Conectores</a>
+<a href="#portada">1 · Portada</a><a href="#horarios">2 · Horarios</a><a href="#piezas">3 · Piezas</a><span class="tpend">Pendiente:</span><a class="tp" href="#redes">Cada red (KR6)</a><a class="tp" href="#meses">Meses</a><a class="tp" href="#variables">Qué funcionó</a><a class="tp" href="#parrilla">Siguiente parrilla</a><a class="tp" href="#leads">Contenido al lead</a><a class="tp" href="#conectores">Conectores</a>
 </div></nav>
 <main class="wrap">
 
