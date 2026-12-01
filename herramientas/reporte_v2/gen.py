@@ -972,5 +972,7 @@ addEventListener('hashchange',()=>{{show();scrollTo({{top:0}})}});show();
 }}
 </script>'''
 page += open(os.path.join(AQUI, 'editor.html')).read()
+import terminos
+page = terminos.html(page)
 open(os.path.join(AQUI, '..', '..', 'rrss', '2026-11', 'reporte-v2.html'), 'w').write(page)
 print("written", len(page))
