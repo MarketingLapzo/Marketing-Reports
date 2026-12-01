@@ -212,18 +212,18 @@ def var_bars(idx, titulo, nota=""):
 def _rows(q, idx):
     g = collections.defaultdict(list)
     for p in q: g[CL[p['pz']][idx]].append(p)
-    r = [(k, len({p['pz'] for p in v}), agg(sinfb(v))['t'] or 0) for k, v in g.items()]
+    r = [(k, len({p['pz'] for p in v}), agg(sinfb(v))['t'] or 0, agg(v)['t'] or 0) for k, v in g.items()]
     return sorted(r, key=lambda x: -x[2])
-def _bars(rows):
+def _bars(rows, confb=True):
     mx = rows[0][2]; best = max(rows, key=lambda r: (r[1] >= 3, r[2]))[0]
-    return "".join(f'''<div class="cb{" cbest" if k == best else ""}"><span class="cbl">{e(k)}<small>{n} pieza{"s" if n != 1 else ""}</small></span><span class="cbt"><i style="width:{100*t/mx:.0f}%"></i></span><span class="cbv">{t:.1f} %</span></div>''' for k, n, t in rows)
-_pil = _rows(nv, 0); _tot = sum(n for _, n, _ in _pil); _top = "Experta en talento"
+    return "".join(f'''<div class="cb{" cbest" if k == best else ""}"><span class="cbl">{e(k)}<small>{n} pieza{"s" if n != 1 else ""}</small></span><span class="cbt"><i style="width:{100*t/mx:.0f}%"></i></span><span class="cbv">{t:.1f} %{f'<small class="cfb">con FB {tf:.1f} %</small>' if confb else ""}</span></div>''' for k, n, t, tf in rows)
+_pil = _rows(nv, 0); _tot = sum(r[1] for r in _pil); _top = "Experta en talento"
 _PCOL = {"Experta en talento": "var(--vio)", "Confiable": "#A98BFF", "Innovadora": "#D7CCFB"}
-PASO1 = '<div class="pstk">' + "".join(f'<div style="flex:{n};background:{_PCOL.get(k, "#ccc")}" class="{"dk" if k == _top else ""}"><b>{n}</b><span>{e(k)}</span></div>' for k, n, _ in sorted(_pil, key=lambda r: -r[1])) + f'</div><p class="c5n">{_tot} piezas: {", ".join(f"{k} {round(100*n/_tot)} %" for k, n, _ in sorted(_pil, key=lambda r: -r[1]))}.</p>'
-PASO2 = _bars(_pil) + '<p class="c5n">Experta en talento gana: la más usada y la mejor tasa.</p>'
-PASO3 = _bars(_rows([p for p in nv if CL[p['pz']][0] == _top], 1)) + '<p class="c5n">Reflexiva gana con 7 piezas. Directa (4.5 %) es una sola: el webinar P31.</p>'
+PASO1 = '<div class="pstk">' + "".join(f'<div style="flex:{n};background:{_PCOL.get(k, "#ccc")}" class="{"dk" if k == _top else ""}"><b>{n}</b><span>{e(k)}</span></div>' for k, n, *_ in sorted(_pil, key=lambda r: -r[1])) + f'</div><p class="c5n">{_tot} piezas: {", ".join(f"{k} {round(100*n/_tot)} %" for k, n, *_ in sorted(_pil, key=lambda r: -r[1]))}.</p>'
+PASO2 = _bars(_pil) + '<p class="c5n">Experta en talento gana: la más usada y la mejor tasa, con y sin Facebook.</p>'
+PASO3 = _bars(_rows([p for p in nv if CL[p['pz']][0] == _top], 1)) + '<p class="c5n">Reflexiva gana con 7 piezas. Directa (4.5 %) es una sola: el webinar P31.<br>Con Facebook, Educativa (3.3 %) pasa a Reflexiva (3.0 %): sus reels de Facebook se vieron mucho y se reaccionaron poco.</p>'
 _tip = _rows(nv, 2)
-TIPOS = _bars(_tip)
+TIPOS = _bars(_tip, False)
 FUN = [("TOFU", 8, "Atraer: que nos conozcan", "P2, P4, P9, P10, P13, P14, P18, P30"), ("MOFU", 10, "Educar: que confíen", "P3, P7, P8, P11, P12, P15, P17, P19, P22, P29"), ("BOFU", 10, "Vender: piden demo o registro<br><b>9 destinados para ads</b> (3 de ellos también se subieron orgánicamente) · 1 solo orgánico", "Ads: P5, P6, P21, P24 a P28, P31 · Orgánico: P16")]
 FUNNEL = "".join(f'''<div class="fsg" style="flex:{n}"><b>{n}</b> {k}<small>{d.split("<br>")[0].split(":")[0]}</small></div>''' for k, n, d, p in FUN)
 FUNP = "".join(f'<div><b>{k}</b> · {p}</div>' for k, n, d, p in FUN)
@@ -550,6 +550,7 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .tgrid{{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
 @media(max-width:600px){{.fstep:not(:last-child)::after{{content:"↓";right:50%;top:auto;bottom:-15px;transform:translateX(50%)}}}}
 .tpend{{align-self:center;margin-left:14px;padding-left:14px;border-left:1px solid var(--line);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);white-space:nowrap}}a.tp{{opacity:.55;font-size:.9em}}a.tp:hover,a.tp[aria-current],a.tp.on{{opacity:1}}
+.cfb{{display:block;font-size:10.5px;font-weight:500;color:var(--mut);white-space:nowrap}}.fstep .cb{{grid-template-columns:minmax(0,1fr) 48px 66px}}
 .c5 h3{{margin-bottom:4px}}.c5n{{font-size:12.5px;color:var(--mut);margin:0}}
 .gwin{{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:14px 0 18px}}
 .gw{{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:12px;background:var(--vios);border:1px solid color-mix(in srgb,var(--vio) 18%,transparent)}}
@@ -788,10 +789,10 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="legend" style="margin:0 0 10px"><span><span class="sw" style="background:conic-gradient(#0A66C2 0 25%,#E1306C 0 50%,#01A86C 0 75%,#1D1B2E 0)"></span>Noviembre (color de cada red)</span><span><span class="sw" style="background:light-dark(#B9B5CC,#5A5672)"></span>Octubre</span><span>Septiembre está en la pestaña 2 · Meses.</span></div>
 <div class="rgrid">{POR_RED}</div>
 </div>
-<div class="chap"><span class="chn">5</span>Contenido</div><div class="card c5"><h3>Qué contenido funcionó</h3><p class="c5n">Tasa de interacción sin Facebook · 22 piezas orgánicas de noviembre</p>
+<div class="chap"><span class="chn">5</span>Contenido</div><div class="card c5"><h3>Qué contenido funcionó</h3><p class="c5n">22 piezas orgánicas de noviembre. Número grande: tasa de interacción sin Facebook; en gris, con Facebook. Sin Facebook porque sus reels se reparten a gente que no nos sigue y bajan la tasa de cualquier tema que los tenga.</p>
 <div class="flow">
-<div class="fstep"><div class="fsn">1</div><h4 class="ch4">¿Cuántas piezas por pilar?</h4>{PASO1}</div>
-<div class="fstep"><div class="fsn">2</div><h4 class="ch4">¿Qué pilar tuvo mejor tasa?</h4>{PASO2}</div>
+<div class="fstep"><div class="fsn">1</div><h4 class="ch4">¿Cuántas piezas por pilar / tema?</h4>{PASO1}</div>
+<div class="fstep"><div class="fsn">2</div><h4 class="ch4">¿Qué pilar / tema tuvo mejor tasa?</h4>{PASO2}</div>
 <div class="fstep"><div class="fsn">3</div><h4 class="ch4">En Experta en talento, ¿qué tono funcionó?</h4>{PASO3}</div>
 </div>
 <div class="c5sep"></div>
