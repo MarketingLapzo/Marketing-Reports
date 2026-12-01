@@ -219,11 +219,18 @@ def _bars(rows, confb=True):
     return "".join(f'''<div class="cb{" cbest" if k == best else ""}"><span class="cbl">{e(k)}<small>{n} pieza{"s" if n != 1 else ""}</small></span><span class="cbt"><i style="width:{100*t/mx:.0f}%"></i></span><span class="cbv">{t:.1f} %{f'<small class="cfb">con FB {tf:.1f} %</small>' if confb else ""}</span></div>''' for k, n, t, tf in rows)
 _pil = _rows(nv, 0); _tot = sum(r[1] for r in _pil); _top = "Experta en talento"
 _PCOL = {"Experta en talento": "var(--vio)", "Confiable": "#A98BFF", "Innovadora": "#D7CCFB"}
-PASO1 = '<div class="pstk">' + "".join(f'<div style="flex:{n};background:{_PCOL.get(k, "#ccc")}" class="{"dk" if k == _top else ""}"><b>{n}</b><span>{e(k)}</span></div>' for k, n, *_ in sorted(_pil, key=lambda r: -r[1])) + f'</div><p class="c5n">{_tot} piezas: {", ".join(f"{k} {round(100*n/_tot)} %" for k, n, *_ in sorted(_pil, key=lambda r: -r[1]))}.</p>'
-PASO2 = _bars(_pil) + '<p class="c5n">Experta en talento gana: la más usada y la mejor tasa, con y sin Facebook.</p>'
-PASO3 = _bars(_rows([p for p in nv if CL[p['pz']][0] == _top], 1)) + '<p class="c5n">Reflexiva gana con 7 piezas. Directa (4.5 %) es una sola: el webinar P31.<br>Con Facebook, Educativa (3.3 %) pasa a Reflexiva (3.0 %): sus reels de Facebook se vieron mucho y se reaccionaron poco.</p>'
-_tip = _rows(nv, 2)
-TIPOS = _bars(_tip, False)
+def _best(rows): return max(rows, key=lambda r: (r[1] >= 3, r[2]))
+def _hero(big, name, sub): return f'<div class="shero"><div class="shv">{big}</div><div><div class="shn">{name}</div><div class="shs">{sub}</div></div></div>'
+_ps = sorted(_pil, key=lambda r: -r[1])
+PASO1 = (_hero(f"{_ps[0][1]}<small>/{_tot}</small>", e(_ps[0][0]), f"{round(100*_ps[0][1]/_tot)} % de las piezas")
+  + '<div class="pstk2">' + "".join(f'<i style="flex:{n};background:{_PCOL.get(k, "#ccc")}"></i>' for k, n, *_ in _ps) + '</div>'
+  + "".join(f'<div class="plg"><span class="pd" style="background:{_PCOL.get(k, "#ccc")}"></span>{e(k)}<b>{n}</b><span class="pp">{round(100*n/_tot)} %</span></div>' for k, n, *_ in _ps))
+_b2 = _best(_pil)
+PASO2 = _hero(f"{_b2[2]:.1f}<small> %</small>", e(_b2[0]), f"con Facebook: {_b2[3]:.1f} %") + _bars(_pil) + '<p class="c5n">Experta en talento gana: la más usada y la mejor tasa, con y sin Facebook.</p>'
+_r3 = _rows([p for p in nv if CL[p['pz']][0] == _top], 1); _b3 = _best(_r3)
+PASO3 = _hero(f"{_b3[2]:.1f}<small> %</small>", e(_b3[0]), f"{_b3[1]} piezas · con Facebook: {_b3[3]:.1f} %") + _bars(_r3) + '<p class="c5n">Reflexiva gana con 7 piezas. Directa (4.5 %) es una sola: el webinar P31.<br>Con Facebook, Educativa (3.3 %) pasa a Reflexiva (3.0 %): sus reels de Facebook se vieron mucho y se reaccionaron poco.</p>'
+_tip = _rows(nv, 2); _tb = _best(_tip)[0]; _tmx = max(r[2] for r in _tip); _tmn = min(r[2] for r in _tip)
+TIPOS = "".join(f'<span class="tpill{" tbest" if k == _tb else ""}" style="--a:{0.08+0.32*(t-_tmn)/(_tmx-_tmn or 1):.2f}">{e(k)}<b>{t:.1f} %</b><small>{n}</small></span>' for k, n, t, tf in _tip)
 FUN = [("TOFU", 8, "Atraer: que nos conozcan", "P2, P4, P9, P10, P13, P14, P18, P30"), ("MOFU", 10, "Educar: que confíen", "P3, P7, P8, P11, P12, P15, P17, P19, P22, P29"), ("BOFU", 10, "Vender: piden demo o registro<br><b>9 destinados para ads</b> (3 de ellos también se subieron orgánicamente) · 1 solo orgánico", "Ads: P5, P6, P21, P24 a P28, P31 · Orgánico: P16")]
 FUNNEL = "".join(f'''<div class="fsg" style="flex:{n}"><b>{n}</b> {k}<small>{d.split("<br>")[0].split(":")[0]}</small></div>''' for k, n, d, p in FUN)
 FUNP = "".join(f'<div><b>{k}</b> · {p}</div>' for k, n, d, p in FUN)
@@ -551,6 +558,16 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 @media(max-width:600px){{.fstep:not(:last-child)::after{{content:"↓";right:50%;top:auto;bottom:-15px;transform:translateX(50%)}}}}
 .tpend{{align-self:center;margin-left:14px;padding-left:14px;border-left:1px solid var(--line);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);white-space:nowrap}}a.tp{{opacity:.55;font-size:.9em}}a.tp:hover,a.tp[aria-current],a.tp.on{{opacity:1}}
 .cfb{{display:block;font-size:10.5px;font-weight:500;color:var(--mut);white-space:nowrap}}.fstep .cb{{grid-template-columns:minmax(0,1fr) 48px 66px}}
+.flow .fstep .ch4{{min-height:44px;align-items:flex-start}}.flow .fsn{{top:14px}}
+.flow .fstep{{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--vio);box-shadow:0 12px 28px -22px rgba(76,29,149,.55);padding:14px 16px 14px}}
+.flow .fstep:nth-child(1){{border-top-color:#A98BFF}}.flow .fstep:nth-child(2){{border-top-color:#8B5CF6}}.flow .fstep:nth-child(3){{border-top-color:#5B21B6}}
+.shero{{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--vios),color-mix(in srgb,var(--vio) 14%,var(--card)));border-radius:12px;padding:10px 12px;margin-bottom:12px}}
+.shv{{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--vio);white-space:nowrap}}.shv small{{font-size:16px;font-weight:700;opacity:.7}}
+.shn{{font-size:15px;font-weight:800;line-height:1.2}}.shs{{font-size:12px;color:var(--mut)}}
+.pstk2{{display:flex;gap:3px;height:12px;border-radius:6px;overflow:hidden;margin:2px 0 10px}}.pstk2 i{{display:block}}
+.plg{{display:grid;grid-template-columns:12px minmax(0,1fr) auto 44px;align-items:center;gap:8px;font-size:13px;padding:3px 0}}.plg b{{font-variant-numeric:tabular-nums}}.pd{{width:10px;height:10px;border-radius:3px}}.pp{{text-align:right;color:var(--mut);font-size:12px}}
+.flow .fstep .cbt{{background:var(--line)}}.flow .fstep .c5n{{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}}
+.tpills{{display:flex;flex-wrap:wrap;gap:8px}}.tpill{{display:inline-flex;align-items:baseline;gap:6px;padding:7px 12px;border-radius:999px;font-size:13px;background:color-mix(in srgb,var(--vio) calc(var(--a)*100%),var(--card));border:1px solid color-mix(in srgb,var(--vio) 20%,transparent)}}.tpill b{{font-variant-numeric:tabular-nums}}.tpill small{{font-size:11px;color:var(--mut)}}.tpill.tbest{{background:var(--vio);color:#fff;border-color:var(--vio)}}.tpill.tbest small{{color:rgba(255,255,255,.75)}}
 .c5 h3{{margin-bottom:4px}}.c5n{{font-size:12.5px;color:var(--mut);margin:0}}
 .gwin{{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:14px 0 18px}}
 .gw{{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:12px;background:var(--vios);border:1px solid color-mix(in srgb,var(--vio) 18%,transparent)}}
@@ -789,14 +806,14 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="legend" style="margin:0 0 10px"><span><span class="sw" style="background:conic-gradient(#0A66C2 0 25%,#E1306C 0 50%,#01A86C 0 75%,#1D1B2E 0)"></span>Noviembre (color de cada red)</span><span><span class="sw" style="background:light-dark(#B9B5CC,#5A5672)"></span>Octubre</span><span>Septiembre está en la pestaña 2 · Meses.</span></div>
 <div class="rgrid">{POR_RED}</div>
 </div>
-<div class="chap"><span class="chn">5</span>Contenido</div><div class="card c5"><h3>Qué contenido funcionó</h3><p class="c5n">22 piezas orgánicas de noviembre. Número grande: tasa de interacción sin Facebook; en gris, con Facebook. Sin Facebook porque sus reels se reparten a gente que no nos sigue y bajan la tasa de cualquier tema que los tenga.</p>
+<div class="chap"><span class="chn">5</span>Contenido</div><div class="card c5"><h3>Qué contenido funcionó</h3><p class="c5n">22 piezas orgánicas de noviembre · número grande: tasa de interacción sin Facebook · en gris: con Facebook</p><details class="c5d" style="margin:4px 0 0"><summary>¿Por qué sin Facebook?</summary><div>Facebook reparte sus reels a gente que no nos sigue: los ve mucha gente y casi nadie reacciona. Eso baja la tasa de cualquier tema que tenga un reel ahí, aunque el contenido haya funcionado.</div></details>
 <div class="flow">
 <div class="fstep"><div class="fsn">1</div><h4 class="ch4">¿Cuántas piezas por pilar / tema?</h4>{PASO1}</div>
 <div class="fstep"><div class="fsn">2</div><h4 class="ch4">¿Qué pilar / tema tuvo mejor tasa?</h4>{PASO2}</div>
 <div class="fstep"><div class="fsn">3</div><h4 class="ch4">En Experta en talento, ¿qué tono funcionó?</h4>{PASO3}</div>
 </div>
 <div class="c5sep"></div>
-<h4 class="ch4">Tipo de contenido · todas las piezas</h4><div class="tgrid">{TIPOS}</div>
+<div class="c5h"><h4 class="ch4">Tipo de contenido · todas las piezas</h4><span class="c5n">tasa sin Facebook · número chico = piezas</span></div><div class="tpills">{TIPOS}</div>
 <div class="c5sep"></div>
 <div class="c5h"><h4 class="ch4">Piezas por etapa del funnel · 28</h4><span class="c5n">BOFU: 9 para anuncios (P5, P21 y P31 también en orgánico) · P16 solo orgánico</span></div>
 <div class="fstrip">{FUNNEL}</div>
