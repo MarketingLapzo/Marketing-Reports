@@ -587,7 +587,7 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .plg{{display:grid;grid-template-columns:12px minmax(0,1fr) auto 44px;align-items:center;gap:8px;font-size:13px;padding:3px 0}}.plg b{{font-variant-numeric:tabular-nums}}.pd{{width:10px;height:10px;border-radius:3px}}.pp{{text-align:right;color:var(--mut);font-size:12px}}
 .flow .fstep .cbt{{background:var(--line)}}.flow .fstep .c5n{{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}}
 .tpills{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}@media(max-width:700px){{.tpills{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}.tpill{{display:flex;justify-content:center;white-space:nowrap;align-items:baseline;gap:6px;padding:7px 12px;border-radius:999px;font-size:13px;background:color-mix(in srgb,var(--vio) calc(var(--a)*100%),var(--card));border:1px solid color-mix(in srgb,var(--vio) 20%,transparent)}}.tpill b{{font-variant-numeric:tabular-nums}}.tpill small{{font-size:11px;color:var(--mut)}}.tpill.tbest{{background:var(--vio);color:#fff;border-color:var(--vio)}}.tpill.tbest small{{color:rgba(255,255,255,.75)}}
-.pies{{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:900px){{.pies{{grid-template-columns:minmax(0,1fr)}}}}
+.pies{{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){{.pies{{grid-template-columns:minmax(0,1fr)}}}}
 .pcard{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column}}.pcard .ch4{{min-height:34px}}.pcard .c5n{{margin-top:auto;padding-top:10px}}
 .pie{{display:flex;flex-direction:column;align-items:center;gap:8px}}.ptot{{align-self:flex-start;font-size:13px;color:var(--mut)}}.ptot b{{font-size:22px;color:var(--ink,inherit);font-weight:800;margin-right:2px}}
 .pie svg{{filter:drop-shadow(0 8px 14px rgba(76,29,149,.18))}}.pl{{font-size:11.5px;font-weight:800;fill:#fff}}.pld{{fill:#1D1B2E}}
@@ -847,7 +847,6 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 <div class="pies">
 <div class="pcard"><h4 class="ch4">Interacciones por formato</h4>{PIEFMT}<p class="c5n">El reel trae 6 de cada 10 interacciones.</p></div>
 <div class="pcard"><h4 class="ch4">Impresiones: orgánico y pauta</h4>{PIEPAU}<p class="c5n">La pauta dio 9 de cada 10 impresiones.</p></div>
-<div class="pcard"><h4 class="ch4">Publicaciones y tasa por horario</h4>{PIEHOR}<p class="c5n">6 de cada 10 salen en la mañana. La noche (color fuerte) tiene la mejor tasa, 5.4 %, con solo 7 publicaciones: vale probar más.</p></div>
 </div></div></div>
 <div style="margin-top:16px">
 <div class="chap"><span class="chn">6</span>Conclusiones y siguientes pasos</div><div class="card"><h3>Cuatro conclusiones</h3><ol class="concl">
