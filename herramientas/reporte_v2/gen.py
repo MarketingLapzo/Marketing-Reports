@@ -549,6 +549,7 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .pstk{{display:flex;gap:2px;border-radius:8px;overflow:hidden;height:58px}}.pstk>div{{min-width:44px;padding:6px 8px;display:flex;flex-direction:column;justify-content:center;color:#1D1B2E;overflow:hidden}}.pstk>div.dk{{color:#fff}}.pstk b{{font-size:18px;line-height:1}}.pstk span{{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .tgrid{{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
 @media(max-width:600px){{.fstep:not(:last-child)::after{{content:"↓";right:50%;top:auto;bottom:-15px;transform:translateX(50%)}}}}
+.tpend{{align-self:center;margin-left:14px;padding-left:14px;border-left:1px solid var(--line);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);white-space:nowrap}}a.tp{{opacity:.55;font-size:.9em}}a.tp:hover,a.tp[aria-current],a.tp.on{{opacity:1}}
 .c5 h3{{margin-bottom:4px}}.c5n{{font-size:12.5px;color:var(--mut);margin:0}}
 .gwin{{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:14px 0 18px}}
 .gw{{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:12px;background:var(--vios);border:1px solid color-mix(in srgb,var(--vio) 18%,transparent)}}
@@ -721,7 +722,7 @@ footer{{color:var(--mut);font-size:13px;padding-block:24px 40px;border-top:1px s
 </header>
 </div>
 <nav class="tabs" aria-label="Pestañas del reporte"><div class="wrap in">
-<a href="#portada">1 · Portada</a><a href="#meses">2 · Meses</a><a href="#leads">3 · Contenido al lead</a><a href="#redes">4 · Cada red</a><a href="#variables">5 · Qué funcionó</a><a href="#piezas">6 · Piezas</a><a href="#horarios">7 · Horarios</a><a href="#parrilla">8 · Siguiente parrilla</a><a href="#conectores">Anexo · Conectores</a>
+<a href="#portada">1 · Portada</a><a href="#redes">2 · Cada red</a><a href="#piezas">3 · Piezas</a><span class="tpend">Pendiente:</span><a class="tp" href="#meses">Meses</a><a class="tp" href="#variables">Qué funcionó</a><a class="tp" href="#horarios">Horarios</a><a class="tp" href="#parrilla">Siguiente parrilla</a><a class="tp" href="#leads">Contenido al lead</a><a class="tp" href="#conectores">Conectores</a>
 </div></nav>
 <main class="wrap">
 

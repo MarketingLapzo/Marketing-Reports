@@ -30,6 +30,12 @@
 },
 "t|P|kdef|Qué mide: cuántas reacciones hubo (likes + comen#1": {
 "html": "<b>Qué mide:</b> cuántas reacciones hubo<br>(likes + comentarios + compartidos). Es cantidad."
+},
+"t|P|c5n|22 piezas: Experta en talento 68 %, Confiable 18#1": {
+"html": "22 piezas: Experta en talento 68 %,<br>Confiable 18 %, Innovadora 14 %."
+},
+"t|P|c5n|Reflexiva gana con 7 piezas. Directa (4.5 %) es #1": {
+"html": "Reflexiva gana con 7 piezas.<br>Directa (4.5 %) es una sola: el webinar P31."
 }
 },
 "moves": []
