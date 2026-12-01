@@ -255,22 +255,23 @@ FORMATOS = donut([("Reel", 243, "#6E3FD8"), ("Carrusel", 67, "#A98BFF"), ("Está
 PAUTA = donut([("Pauta (Meta Ads)", 218935, "#1D1B2E"), ("Orgánico", 26732, "#6E3FD8")], "246 mil", "impresiones")
 HORAS = "".join(f'''<div class="pb"><div class="pbt"><i style="width:{100*t/5.4:.0f}%"></i><span>{k}</span></div><div class="pbv">{t:.1f} %<small>{n} pub.</small></div></div>''' for k, t, n in [("Mañana · 8 a 12", 3.9, 35), ("Mediodía · 12 a 15", 3.5, 6), ("Tarde · 15 a 18", 4.0, 9), ("Noche · 18 o más", 5.4, 7)])
 HORASC = "".join(f'<div class="cb{" cbest" if t == 5.4 else ""}"><span class="cbl">{k}<small>{n} pub.</small></span><span class="cbt"><i style="width:{100*t/5.4:.0f}%"></i></span><span class="cbv">{t:.1f} %</span></div>' for k, t, n in [("Mañana · 8 a 12", 3.9, 35), ("Mediodía · 12 a 15", 3.5, 6), ("Tarde · 15 a 18", 4.0, 9), ("Noche · 18 o más", 5.4, 7)])
-def pie(parts, total, total_lab, extra=None):
-    tot = sum(v for _, v, _ in parts); a0 = -math.pi/2; segs = ""; labs = ""; R_ = 70; C = 80
-    for lab, v, col in parts:
-        f = v/tot; a1 = a0 + 2*math.pi*f
-        if f >= .999: segs += f'<circle cx="{C}" cy="{C}" r="{R_}" fill="{col}"/>'
-        else:
-            big = 1 if f > .5 else 0
-            segs += f'<path d="M{C},{C} L{C+R_*math.cos(a0):.2f},{C+R_*math.sin(a0):.2f} A{R_},{R_} 0 {big} 1 {C+R_*math.cos(a1):.2f},{C+R_*math.sin(a1):.2f} Z" fill="{col}" stroke="var(--card)" stroke-width="2"/>'
+def pie(parts, total, total_lab, extra=None, unit=""):
+    tot = sum(v for _, v, _ in parts); a0 = -math.pi/2; segs = ""; R_ = 70; C = 80; extra = extra or {}
+    for i, (lab, v, col) in enumerate(parts):
+        f = v/tot; a1 = a0 + 2*math.pi*f; am = (a0+a1)/2
+        big = 1 if f > .5 else 0
+        sh = f'<path d="M{C},{C} L{C+R_*math.cos(a0):.2f},{C+R_*math.sin(a0):.2f} A{R_},{R_} 0 {big} 1 {C+R_*math.cos(a1):.2f},{C+R_*math.sin(a1):.2f} Z" fill="{col}" stroke="var(--card)" stroke-width="2"/>'
+        lt = ""
         if f >= .09:
-            am = (a0+a1)/2; rr = R_*.62 if f < .5 else R_*.42
+            rr = R_*.62 if f < .5 else R_*.42
             dark = col.lower() in ("#d7ccfb", "#e9e3fd", "#c4b5fd", "#ddd6fe", "#a98bff")
-            labs += f'<text x="{C+rr*math.cos(am):.1f}" y="{C+rr*math.sin(am)+4:.1f}" text-anchor="middle" class="pl{" pld" if dark else ""}">{round(100*f)} %</text>'
+            lt = f'<text x="{C+rr*math.cos(am):.1f}" y="{C+rr*math.sin(am)+4:.1f}" text-anchor="middle" class="pl{" pld" if dark else ""}">{round(100*f)} %</text>'
+        info = extra.get(lab, f"{v:,}{(" " + unit) if unit else ""} · {round(100*f)} %")
+        segs += f'<g class="ps" data-i="{i}" data-info="{e(lab)}|{e(info)}" style="--dx:{8*math.cos(am):.1f}px;--dy:{8*math.sin(am):.1f}px" tabindex="0">{sh}{lt}</g>'
         a0 = a1
-    leg = "".join(f'<div class="pgl"><span class="sw" style="background:{col}"></span><span>{lab}</span><b>{(extra or {}).get(lab, f"{round(100*v/tot)} %")}</b></div>' for lab, v, col in parts)
-    return f'<div class="pie"><div class="ptot"><b>{total}</b> {total_lab}</div><svg viewBox="0 0 160 160" width="150" height="150" role="img" aria-label="{e(total_lab)}">{segs}{labs}</svg><div class="pleg">{leg}</div></div>'
-PIEFMT = pie([("Reel", 243, "#6E3FD8"), ("Carrusel", 67, "#A98BFF"), ("Estático", 48, "#D7CCFB"), ("Estático + copy", 41, "#1D1B2E")], "399", "interacciones")
+    leg = "".join(f'<div class="pgl" data-i="{i}"><span class="sw" style="background:{col}"></span><span>{lab}</span><b>{extra.get(lab, f"{round(100*v/tot)} %")}</b></div>' for i, (lab, v, col) in enumerate(parts))
+    return f'<div class="pie"><div class="ptot" data-def="&lt;b&gt;{total}&lt;/b&gt; {e(total_lab)}"><b>{total}</b> {total_lab}</div><svg viewBox="-8 -8 176 176" width="160" height="160" role="img" aria-label="{e(total_lab)}">{segs}</svg><div class="pleg">{leg}</div></div>'
+PIEFMT = pie([("Reel", 243, "#6E3FD8"), ("Carrusel", 67, "#A98BFF"), ("Estático", 48, "#D7CCFB"), ("Estático + copy", 41, "#1D1B2E")], "399", "interacciones", unit="interacciones")
 PIEPAU = pie([("Pauta (Meta Ads)", 218935, "#1D1B2E"), ("Orgánico", 26732, "#6E3FD8")], "246 mil", "impresiones", {"Pauta (Meta Ads)": "218,935 · 89 %", "Orgánico": "26,732 · 11 %"})
 PIEHOR = pie([("Mañana · 8 a 12", 35, "#C4B5FD"), ("Mediodía · 12 a 15", 6, "#DDD6FE"), ("Tarde · 15 a 18", 9, "#A78BFA"), ("Noche · 18 o más", 7, "#6D28D9")], "57", "publicaciones", {"Mañana · 8 a 12": "35 pub. · 3.9 %", "Mediodía · 12 a 15": "6 pub. · 3.5 %", "Tarde · 15 a 18": "9 pub. · 4.0 %", "Noche · 18 o más": "7 pub. · 5.4 %"})
 GAUGES = gauge(112, "28", "Piezas (KR1)", "meta 25 · 112 %") + gauge(175, "7", "Leads (KR3)", "meta 4 en el mes · 175 %") + gauge(100, "3", "Reporte semanal (KR4)", "3 de 3 semanas") + gauge(105, "+5 %", "Engagement (KR2)", "interacciones contra octubre")
@@ -590,6 +591,7 @@ section[data-id=portada] .card>h3{{background:linear-gradient(90deg,#4A2AA8,#8B5
 .pcard{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column}}.pcard .ch4{{min-height:34px}}.pcard .c5n{{margin-top:auto;padding-top:10px}}
 .pie{{display:flex;flex-direction:column;align-items:center;gap:8px}}.ptot{{align-self:flex-start;font-size:13px;color:var(--mut)}}.ptot b{{font-size:22px;color:var(--ink,inherit);font-weight:800;margin-right:2px}}
 .pie svg{{filter:drop-shadow(0 8px 14px rgba(76,29,149,.18))}}.pl{{font-size:11.5px;font-weight:800;fill:#fff}}.pld{{fill:#1D1B2E}}
+.ps{{cursor:pointer;transition:transform .18s ease,opacity .18s;transform-box:view-box}}.ps:focus{{outline:none}}.pie.act .ps{{opacity:.45}}.pie.act .ps.on{{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1.04);transform-origin:80px 80px}}.pgl{{border-radius:8px;padding:3px 6px;margin:0 -6px;cursor:pointer;transition:background .15s}}.pie.act .pgl{{opacity:.5}}.pie.act .pgl.on{{opacity:1;background:var(--vios)}}.ptot.hi b{{color:var(--vio)}}
 .pleg{{align-self:stretch;display:grid;gap:4px}}.pgl{{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}}.pgl b{{font-variant-numeric:tabular-nums;white-space:nowrap}}
 .c5 h3{{margin-bottom:4px}}.c5n{{font-size:12.5px;color:var(--mut);margin:0}}
 .gwin{{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:14px 0 18px}}
@@ -1015,5 +1017,6 @@ addEventListener('hashchange',()=>{{show();scrollTo({{top:0}})}});show();
 page += open(os.path.join(AQUI, 'editor.html')).read()
 import terminos
 page = terminos.html(page)
+page = page + ('<script>(()=>{for(const pie of document.querySelectorAll(\'.pie\')){const tot=pie.querySelector(\'.ptot\');const def=tot.innerHTML;const set=i=>{pie.classList.toggle(\'act\',i!=null);for(const el of pie.querySelectorAll(\'[data-i]\'))el.classList.toggle(\'on\',el.dataset.i==i);if(i==null){tot.innerHTML=def;tot.classList.remove(\'hi\');return}const g=pie.querySelector(\'.ps[data-i="\'+i+\'"]\');const [l,v]=g.dataset.info.split(\'|\');tot.innerHTML=\'<b>\'+v+\'</b> \'+l;tot.classList.add(\'hi\')};let pin=null;for(const el of pie.querySelectorAll(\'[data-i]\')){el.addEventListener(\'mouseenter\',()=>set(el.dataset.i));el.addEventListener(\'mouseleave\',()=>set(pin));el.addEventListener(\'click\',ev=>{ev.stopPropagation();pin=pin==el.dataset.i?null:el.dataset.i;set(pin)});el.addEventListener(\'focus\',()=>set(el.dataset.i))}document.addEventListener(\'click\',()=>{if(pin!=null){pin=null;set(null)}})}})()</script>')
 open(os.path.join(AQUI, '..', '..', 'rrss', '2026-11', 'reporte-v2.html'), 'w').write(page)
 print("written", len(page))
