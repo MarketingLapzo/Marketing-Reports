@@ -39,6 +39,8 @@
   .why{display:block;margin-top:4px;color:var(--gris);font-size:12px}
   #fugas .dp{display:block;font-weight:700;margin-bottom:3px}
   #fugas mark{background:#FFF1A8;color:inherit;padding:0 2px;border-radius:3px}
+  #fugas td:nth-child(4) mark{background:#E6DEFC}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #fugas mark{background:#4A3F1A} :root:not([data-theme="light"]) #fugas td:nth-child(4) mark{background:#3A2E5E}}
   tr.q4 td{background:var(--lila)}
   tr.pj td{color:var(--gris);font-style:italic}
   .ar{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;white-space:nowrap}
@@ -91,7 +93,7 @@
   <div class="tag">Meta Ads · avance de la auditoría</div>
   <h1>Cómo vamos con Meta producto y qué proponemos</h1>
   <div class="sub">Enero a noviembre 2026. Meta = solo campañas de producto (P1, AI Course Builder, TaaS); sin seminario web ni reclutamiento. Contactos, demos, SQL y ventas salen de HubSpot.</div>
-  <nav class="idx"><a href="#q">1 · Por trimestre</a><a href="#y25">2 · Contra 2025</a><a href="#fugas">3 · Fugas</a><a href="#doble">4 · Doble conteo</a><a href="#canal">5 · Dividir Marketing</a><a href="#aud">6 · Audiencias</a><a href="#sig">7 · Siguientes pasos</a></nav>
+  <nav class="idx"><a href="#q">1 · Por trimestre</a><a href="#y25">2 · Contra 2025</a><a href="#fugas">3 · Fugas</a><a href="#doble">4 · Doble conteo</a><a href="#ramas">5 · Avisos a Meta</a><a href="#canal">6 · Dividir Marketing</a><a href="#aud">7 · Audiencias</a><a href="#sig">8 · Siguientes pasos</a></nav>
 
   <section id="q">
     <div class="sh"><span class="n">1</span><h2>Comparación por trimestre</h2></div>
@@ -153,6 +155,12 @@
   <section id="doble">
     <div class="sh"><span class="n">4</span><h2>El doble conteo: un SQL, dos canales</h2></div>
     <div class="card">
+      <div class="ds">Ejemplo: alguien conoce a Lapzo en Instagram y días después nos busca en Google.</div>
+      <div class="flow">
+        <div class="fx ig"><b>1 · Instagram</b>ve el anuncio y da clic</div><div class="fa">→</div>
+        <div class="fx go"><b>2 · Google</b>días después busca «Lapzo»</div><div class="fa">→</div>
+        <div class="fx sq"><b>3 · SQL</b>se registra y Ventas lo califica</div>
+      </div>
       <div class="two">
         <div class="card bad"><span class="lbl">Hoy · «todas las interacciones»</span><br>Un SQL se le da a <b>cada canal que tocó</b>. La suma por canal da más que el total real y cada canal parece rendir más de lo que rinde.<br>Ejemplo en HubSpot, noviembre: Meta tiene <b>117</b> contactos con esta regla y <b>96</b> con primera interacción.</div>
         <div class="card ok"><span class="lbl">Propuesta · «primera interacción»</span><br>Cada SQL cuenta en <b>un solo canal</b>: el que trajo a la persona primero. La suma por canal da el total real.<br>Noviembre, HubSpot (fuente original): búsqueda (Google + Microsoft) <b>13</b> · Meta <b>4</b> = <b>17 SQL</b> de anuncios.</div>
@@ -161,8 +169,21 @@
     </div>
   </section>
 
+  <section id="ramas">
+    <div class="sh"><span class="n">5</span><h2>Que Meta aprenda de lo que sí funciona</h2></div>
+    <div class="card">
+      <div class="ds">Cada rama es una etapa del prospecto. Lo que llega a «Meta aprende» es lo que Meta usa para buscar a las siguientes personas.</div>
+      <svg viewBox="0 0 960 330" role="img" aria-label="Ramas de aviso de HubSpot y Vitally hacia Meta"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gris)"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--down)"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--up)"/></marker></defs><rect x="10" y="130" width="150" height="70" rx="12" fill="var(--meta)" stroke="var(--meta)" stroke-width="1.5"/><text x="85.0" y="162.0" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">Anuncio en Meta</text><text x="85.0" y="180.0" text-anchor="middle" font-size="11.5" fill="#fff" opacity=".85">la persona da clic</text><line x1="160" y1="165" x2="208" y2="165" stroke="var(--gris)" stroke-width="2" marker-end="url(#ah)"/><rect x="210" y="130" width="150" height="70" rx="12" fill="var(--lila)" stroke="var(--lila)" stroke-width="1.5"/><text x="285.0" y="162.0" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--tinta)">Contacto</text><text x="285.0" y="180.0" text-anchor="middle" font-size="11.5" fill="var(--tinta)" opacity=".85">entra a HubSpot</text><path d="M360 165 C400 165 400 46.0 418 46.0" fill="none" stroke="var(--gris)" stroke-width="2" marker-end="url(#ah)"/><rect x="420" y="20" width="180" height="52" rx="12" fill="var(--fondo)" stroke="var(--borde)" stroke-width="1.5"/><text x="510.0" y="43.0" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--tinta)">Registro</text><text x="510.0" y="61.0" text-anchor="middle" font-size="11.5" fill="var(--tinta)" opacity=".85">llena el formulario · HubSpot</text><path d="M600 46.0 L730 46.0 C765 46.0 760 165 788 165" fill="none" stroke="var(--down)" stroke-width="2.5" marker-end="url(#ag)"/><text x="610" y="39.0" font-size="11.5" font-weight="700" fill="var(--down)">✓ hoy sí llega</text><path d="M360 165 C400 165 400 126.0 418 126.0" fill="none" stroke="var(--gris)" stroke-width="2" marker-end="url(#ah)"/><rect x="420" y="100" width="180" height="52" rx="12" fill="var(--fondo)" stroke="var(--borde)" stroke-width="1.5"/><text x="510.0" y="123.0" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--tinta)">Registro calificado</text><text x="510.0" y="141.0" text-anchor="middle" font-size="11.5" fill="var(--tinta)" opacity=".85">cumple el perfil · HubSpot</text><path d="M600 126.0 L730 126.0 C765 126.0 760 165 788 165" fill="none" stroke="var(--up)" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ar)"/><text x="610" y="119.0" font-size="11.5" font-weight="700" fill="var(--up)">✗ hoy no llega</text><path d="M360 165 C400 165 400 206.0 418 206.0" fill="none" stroke="var(--gris)" stroke-width="2" marker-end="url(#ah)"/><rect x="420" y="180" width="180" height="52" rx="12" fill="var(--fondo)" stroke="var(--borde)" stroke-width="1.5"/><text x="510.0" y="203.0" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--tinta)">SQL</text><text x="510.0" y="221.0" text-anchor="middle" font-size="11.5" fill="var(--tinta)" opacity=".85">Ventas lo califica · HubSpot</text><path d="M600 206.0 L730 206.0 C765 206.0 760 165 788 165" fill="none" stroke="var(--up)" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ar)"/><text x="610" y="199.0" font-size="11.5" font-weight="700" fill="var(--up)">✗ hoy no llega</text><path d="M360 165 C400 165 400 286.0 418 286.0" fill="none" stroke="var(--gris)" stroke-width="2" marker-end="url(#ah)"/><rect x="420" y="260" width="180" height="52" rx="12" fill="var(--fondo)" stroke="var(--borde)" stroke-width="1.5"/><text x="510.0" y="283.0" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--tinta)">Cliente</text><text x="510.0" y="301.0" text-anchor="middle" font-size="11.5" fill="var(--tinta)" opacity=".85">compra · Vitally</text><path d="M600 286.0 L730 286.0 C765 286.0 760 165 788 165" fill="none" stroke="var(--up)" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ar)"/><text x="610" y="279.0" font-size="11.5" font-weight="700" fill="var(--up)">✗ hoy no llega</text><rect x="790" y="120" width="160" height="90" rx="12" fill="var(--meta)" stroke="var(--meta)" stroke-width="1.5"/><text x="870.0" y="162.0" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">Meta aprende</text><text x="870.0" y="180.0" text-anchor="middle" font-size="11.5" fill="#fff" opacity=".85">busca gente parecida</text><text x="870" y="195" text-anchor="middle" font-size="11" fill="#fff" opacity=".85">a la que sí avanzó</text></svg>
+      <div class="two" style="margin-top:12px">
+        <div class="card bad"><span class="lbl">Hoy · solo una rama avisa</span><br>Meta solo sabe <b>quién se registró</b>. Por eso busca gente que llena formularios, aunque no compre: <b>0 de 20 SQL</b> avisados desde junio.</div>
+        <div class="card ok"><span class="lbl">Propuesta · las cuatro ramas avisan</span><br><b>HubSpot:</b> avisos de registro calificado y SQL (Anuncios → Eventos de conversión).<br><b>Vitally:</b> lista de clientes activos cada mes, como semilla y como exclusión.</div>
+      </div>
+      <div class="msg"><b>Para qué sirve:</b> que Meta gaste en personas parecidas a las que llegan a SQL y compran, no solo a las que se registran. Es la fuga 3 resuelta.</div>
+    </div>
+  </section>
+
   <section id="canal">
-    <div class="sh"><span class="n">5</span><h2>Dividir «Marketing» por canal</h2></div>
+    <div class="sh"><span class="n">6</span><h2>Dividir «Marketing» por canal</h2></div>
     <div class="card">
       <div class="ds">Hoy Ventas anota «Channel Demand = Marketing» en ~56 de los 91 negocios abiertos, sin decir de qué canal. Propuesta: un campo nuevo, «Canal de Marketing», de una sola opción.</div>
       <table>
@@ -180,7 +201,7 @@
   </section>
 
   <section id="aud">
-    <div class="sh"><span class="n">6</span><h2>Audiencias nuevas y cómo se usa cada una</h2></div>
+    <div class="sh"><span class="n">7</span><h2>Audiencias nuevas y cómo se usa cada una</h2></div>
     <div class="card">
       <div class="ds">Todas nuevas y activas (se actualizan solas). Las listas viejas se archivan a las 2 semanas.</div>
       <table>
@@ -206,7 +227,7 @@
   </section>
 
   <section id="sig">
-    <div class="sh"><span class="n">7</span><h2>Siguientes pasos</h2></div>
+    <div class="sh"><span class="n">8</span><h2>Siguientes pasos</h2></div>
     <div class="card">
       <ul>
         <li><b>Revisar «Aprendizaje limitado»</b> de cada conjunto de producto (columna «Entrega» en Meta).</li>
