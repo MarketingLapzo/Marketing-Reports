@@ -237,3 +237,4 @@ Gasto 2026 (ene–nov): Google $2,311,869 · Microsoft $282,492 · Búsqueda $2,
 - Cuentas (por confirmar): $2.53 M ÷ 765 SQL ≈ **$3,300 por SQL en 2025, todos los canales juntos** → es casi seguro el «~$4,000» que mencionó Santiago. No es de Meta solo, y no se compara con los $9,364 de Meta en noviembre.
 - 765 × $12,925.58 = $9.89 M (cuadra con el pipeline, diferencia de ~1%).
 - Para comparar 2026 con la misma regla falta: inversión total 2026 de todos los canales (incluye LinkedIn y otros) y SQL totales 2026 de la misma fuente (Vitally / Ventas).
+- Confirmado: los 722 «leads» y los 765 SQL son lo mismo (SQL 2025), en dos reportes distintos. Costo por SQL 2025 todos los canales: **$3,300–$3,500** ($2.53 M ÷ 765 o ÷ 722). Pendiente: saber qué reporte es la fuente oficial (probablemente la diferencia es la fecha de corte o la regla de conteo).
