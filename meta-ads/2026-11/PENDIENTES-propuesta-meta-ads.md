@@ -128,3 +128,7 @@ Alguien del equipo compartió esta tabla (noviembre, MXN): Google $203k · 37 le
   - Google $203,037 (03_Evaluacion $75,136 · 02_Aprendizaje $60,102 · A_Aprendizaje 2.0 $36,625 · A_Marca $21,172 · ACB Search $10,002). Microsoft $23,953 (A_Lapzo_Evaluaciones $12,339 · A_Aprendizaje 2.0 $11,614). Ninguno tiene campaña de seminario.
   - Búsqueda pagada: $226,990 ÷ 16 SQL = $14,187. Meta producto: $46,819 ÷ 5 = $9,364.
   - $3,055 por SQL de Meta sale de la tabla de BigQuery (16 SQL), no de HubSpot.
+
+- **Separar remarketing de prospección** (hoja 7b de la guía): el conjunto «LAL&RMKT_SQL - ALL - Static_list_ Mayo_2026» de P1 junta 10 listas (SQL de mayo + públicos parecidos + expansión). $11,791 (25% de producto) → 17 registros → 4 contactos → 1 venta. El contacto de Fellows se creó el 12 nov, no podía estar en la lista de SQL de mayo (deducción: vino de parecidos o expansión). Para la diapositiva de nueva arquitectura.
+
+- **Dato de Fernando Nuñez (líder de Ventas), 2 dic 2026:** 260 clientes activos (empresas). HubSpot tiene 893 contactos en etapa «Cliente» (varias personas por empresa y posiblemente excliente sin actualizar). La lista de exclusión tiene 15 contactos. Pendiente: cuántos SQL vivos (en proceso comercial) hay hoy.

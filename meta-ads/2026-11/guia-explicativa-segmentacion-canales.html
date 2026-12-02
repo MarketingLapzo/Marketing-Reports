@@ -83,6 +83,7 @@
   .se{white-space:nowrap}
   .glos{list-style:none;padding:0;margin:4px 0} .glos>li{display:grid;grid-template-columns:140px 1fr;gap:10px;padding:3px 0;border-bottom:1px solid var(--borde);font-size:9.5pt;margin:0!important} .glos>li::before{display:none} .glos>li>b:first-child{color:var(--violeta)}
   .h7 table{font-size:9pt} .h7 td{padding:3px 6px} .h7 .box.m{font-size:8.5pt;padding:6px 10px} .h7 li ul li{font-size:9.5pt}
+  .h7b h3{margin:8px 0 2px} .h7b .box{margin:6px 0;padding:6px 12px;font-size:10pt} .h7b .hoja>ul>li, .h7b>ul>li{margin:2px 0}
   .foot{margin-top:24px;font-size:9pt;color:var(--gris);border-top:1px solid var(--borde);padding-top:8px}
   @page{size:letter;margin:14mm}
   @media print{.page{padding:0;max-width:none} h2{break-before:auto} .pb{break-before:page}}
@@ -233,9 +234,45 @@
 <tr><td><b>3. Contenido</b></td><td>1</td><td>Abierto (seminarios, guías)</td><td>Clientes</td><td>$7,000 (<mark>15%</mark>)</td></tr>
 </table>
 <div class="box m"><span class="mt">Hoy: 49 registros ÷ 9 conjuntos = 5.4 por conjunto al mes</span><br/><span class="mt">Propuesta: $39,700 ÷ $955 = 42 registros ÷ 4 conjuntos = 10.5 por conjunto al mes</span><br/>→ casi el doble de datos por conjunto para que Meta aprenda</div>
-<ul><li><b>Por qué así</b><ul><li><b>Menos conjuntos:</b> Concentrar el dinero da más resultados por conjunto y Meta aprende más rápido.</li><li><b>Público abierto:</b> En noviembre fue entre 17% y 67% más barato por contacto que el promedio.</li><li><b>Separar remarketing:</b> Para saber qué trae ventas (hoy está mezclado).</li></ul></li><li><b>Anuncios por conjunto</b><ul><li>3 a 5 en prospección, 3 a 4 en remarketing, 2 a 3 en contenido.</li><li>Se prueba <b>una sola variable a la vez</b> (formato o mensaje).</li></ul></li><li><b>Contenido por frente</b><ul><li>Prospección: el problema y el beneficio (video corto, carrusel, dato fuerte).</li>
+<ul><li><b>Por qué así</b><ul><li><b>Menos conjuntos:</b> Concentrar el dinero da más resultados por conjunto y Meta aprende más rápido.</li><li><b>Público abierto:</b> En noviembre fue entre 17% y 67% más barato por contacto que el promedio.</li><li><b>Separar remarketing:</b> hoy el conjunto «LAL&amp;RMKT Mayo 2026» de P1 junta en 10 listas a <b>SQL de mayo</b> (remarketing) y <b>públicos parecidos</b> (gente nueva). Ver hoja 7b.</li></ul></li><li><b>Anuncios por conjunto</b><ul><li>3 a 5 en prospección, 3 a 4 en remarketing, 2 a 3 en contenido.</li><li>Se prueba <b>una sola variable a la vez</b> (formato o mensaje).</li></ul></li><li><b>Contenido por frente</b><ul><li>Prospección: el problema y el beneficio (video corto, carrusel, dato fuerte).</li>
 <li>Remarketing: casos de éxito, testimonios, demo grabada, «agenda tu demo».</li>
 <li>Contenido: seminarios y guías.</li></ul></li><li><b>Refrescar anuncios</b><ul><li>Cada 3–4 semanas, o antes si la frecuencia pasa de ~3 (prospección) o ~6 (remarketing).</li><li>Supuesto de referencia.</li></ul></li><li><b>Ajustes de configuración</b><ul><li><b>Pausar:</b> TaaS parecidos a C-level ($4,730, 0 contactos).</li><li><b>Misma ventana de conteo:</b> Para todas las campañas: 7 días clic + 1 día interacción, sin «solo ver».</li></ul></li><li><b>Optimización</b><ul><li>Por registro mientras tanto.</li><li>HubSpot avisa <b>registro calificado</b>, <b>SQL</b> y <b>cliente</b>.</li><li>Después se prueba optimizar por registro calificado (correo de empresa + 50 colaboradores o más).</li><li>Razón: SQL son 5 al mes, muy pocos para que Meta aprenda.</li></ul></li></ul>
+</section><section class="hoja h7 h7b">
+<div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 7b</span></div>
+<div class="tema"><span class="tn">7b</span><span class="tt">Por qué separar remarketing de prospección</span></div>
+<h3>Dónde se ve la mezcla</h3>
+<ul>
+<li><b>El conjunto</b><ul>
+<li>«LAL&amp;RMKT_SQL - ALL - Static_list_ Mayo_2026», campaña P1. El nombre lo dice: <b>LAL</b> (público parecido) <b>&amp;</b> <b>RMKT</b> (remarketing).</li>
+<li>Ruta: Administrador de anuncios → P1 → este conjunto → Editar → Audiencia → Audiencias personalizadas.</li></ul></li>
+</ul>
+<table>
+<tr><th>Tipo</th><th>Listas dentro del conjunto</th><th>A quién le muestra</th></tr>
+<tr><td><b>Remarketing</b></td><td>«SQLs Lapzo 8 mayo 26»</td><td>Personas que <b>ya eran SQL</b> en mayo</td></tr>
+<tr><td><b>Públicos parecidos</b></td><td>Parecidos a «Clientes 8 mayo» (3) · a «SQLs 8 mayo» (3) · a «Lista Dinámica SQLs» (4)</td><td><b>Gente nueva</b> parecida a clientes y SQL</td></tr>
+<tr><td><b>Expansión</b></td><td>Meta puede salirse de las listas</td><td>Gente fuera de todas las listas</td></tr>
+</table>
+<h3>Qué problema trae</h3>
+<ul>
+<li><b>No se sabe qué funcionó</b><ul>
+<li><span class="mt">$11,791 (<mark>25% de producto</mark>) → 17 registros → 4 contactos → 1 venta (Fellows)</span></li>
+<li>Pista: el contacto de Fellows se creó el <b>12 nov</b>, así que no podía estar en la lista de SQL de mayo. Lo más probable es que viniera de públicos parecidos o expansión (deducción, no confirmado).</li></ul></li>
+<li><b>Meta reparte el dinero como quiere</b><ul>
+<li>El público parecido es enorme y la lista de remarketing es chica: casi todo el gasto se va al grande.</li></ul></li>
+<li><b>El mismo anuncio para dos públicos distintos</b><ul>
+<li>A un SQL no le sirve «conoce Lapzo»; a alguien nuevo no le sirve «retoma tu demo».</li></ul></li>
+<li><b>Contradice la exclusión</b><ul>
+<li>Muestra anuncios de venta a SQL a propósito, cuando la propuesta es excluirlos.</li></ul></li>
+</ul>
+<h3>Qué beneficio trae separarlos</h3>
+<table>
+<tr><th></th><th>Prospección (público nuevo)</th><th>Remarketing (ya te conocen)</th></tr>
+<tr><td><b>A quién</b></td><td>Parecidos a clientes y SQL + público abierto</td><td>Visitantes del sitio y registrados que no avanzaron (no SQL)</td></tr>
+<tr><td><b>Mensaje</b></td><td>El problema y el beneficio</td><td>Casos de éxito, demo grabada, «agenda tu demo»</td></tr>
+<tr><td><b>Presupuesto</b></td><td>Lo controlas tú (60%)</td><td>Lo controlas tú (25%), no se lo «come» el otro</td></tr>
+<tr><td><b>Cómo se mide</b></td><td>Costo por contacto nuevo</td><td>% que llega a demo</td></tr>
+</table>
+<div class="box k"><b class="t">En una frase</b>Separar permite saber <mark>qué trae cada venta</mark>, decidir cuánto dinero va a cada público y darle a cada uno el mensaje que le sirve.</div>
 </section>
 <section class="hoja">
 <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 8 de 13</span></div>
