@@ -66,17 +66,33 @@
   .rr{color:var(--rojo)} .vv{color:var(--verde)}
   .nota{background:#FFF7E8;border-top:1px solid #F1DDB0;padding:7px 12px;font-size:9.5pt}
   .nota b{display:inline-block;background:#F2A93B;color:#fff;border-radius:4px;padding:0 6px;margin-right:6px;font-size:8.5pt;text-transform:uppercase;letter-spacing:.05em}
+  .hoja{break-after:page;padding-bottom:6px}
+  .hoja:last-of-type{break-after:auto}
+  .hh{display:flex;justify-content:space-between;font-size:8pt;color:var(--gris);border-bottom:1px solid var(--borde);padding-bottom:4px;margin-bottom:10px;letter-spacing:.04em;text-transform:uppercase}
+  .tema{display:flex;align-items:center;gap:12px;background:var(--tinta);color:#fff;border-radius:10px;padding:8px 14px;margin:6px 0 12px;break-after:avoid}
+  .tema .tn{font-size:22pt;font-weight:800;color:var(--lila2);line-height:1}
+  .tema .tt{font-size:15pt;font-weight:800}
+  .hoja>ul>li{margin:7px 0;list-style:none;position:relative;padding-left:4px}
+  .hoja>ul>li::before{content:"";position:absolute;left:-14px;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--violeta)}
+  .hoja>ul>li{margin:4px 0} li ul li{font-size:10pt;margin:2px 0} .tema{margin:4px 0 10px} table{margin:4px 0 8px}
+  .ex{margin:10px 0} .exb{padding:8px 10px;gap:12px} .sp{padding:3px 0;font-size:10pt} .se{font-size:10pt} .res{margin-top:6px;padding:5px 10px;font-size:10pt} .nota{padding:6px 12px;font-size:9pt}
+  .dat{padding:6px 10px} .dat table{font-size:9pt}
+  @media screen{.hoja{border-bottom:3px dashed var(--borde);margin-bottom:24px}}
   .foot{margin-top:24px;font-size:9pt;color:var(--gris);border-top:1px solid var(--borde);padding-top:8px}
   @page{size:letter;margin:14mm}
   @media print{.page{padding:0;max-width:none} h2{break-before:auto} .pb{break-before:page}}
 </style>
 </head>
-<body><div class="page">
+<body><div class="page"><section class="hoja">
+  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 1 de 13</span></div>
+  
 
 <h1>Guía explicativa · Segmentación y papel de los canales de anuncios</h1>
 <div class="sub">Lapzo · Meta, Google y HubSpot · Borrador del 2 de diciembre de 2026 · Cifras de noviembre 2026 en pesos mexicanos, salvo que se indique otra cosa.<br>Lo <mark>resaltado</mark> son los datos clave. Lo marcado como «propuesta» o «supuesto» todavía se tiene que validar.</div>
 
-<h2><span class="n">1</span>Palabras clave (para leer el resto)</h2>
+
+  <div class="tema"><span class="tn">1</span><span class="tt">Palabras clave (para leer el resto)</span></div>
+  
 <ul>
   <li><b>Registro:</b> lo que cuenta Meta cuando alguien llena un formulario y Meta cree que su anuncio influyó. <mark>No siempre es una persona nueva.</mark></li>
   <li><b>Contacto real:</b> una persona <b>nueva</b> que entra a HubSpot y que viene de ese anuncio.</li>
@@ -95,7 +111,13 @@
   <li><b>Fase de aprendizaje:</b> periodo en que Meta prueba a quién mostrar el anuncio. Necesita del orden de <mark>50 resultados por semana por conjunto</mark> para terminarla (regla general de Meta).</li>
 </ul>
 
-<h2><span class="n">2</span>Cómo se conectan Meta, Google y HubSpot</h2>
+
+</section>
+<section class="hoja">
+  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 2 de 13</span></div>
+  
+  <div class="tema"><span class="tn">2</span><span class="tt">Cómo se conectan Meta, Google y HubSpot</span></div>
+  
 <div class="flow2">
   <div class="fx a"><span>1 · Anuncios</span><b>Meta y Google</b><em>muestran el anuncio</em></div>
   <div class="fa">→</div>
@@ -120,7 +142,13 @@
 </ul>
 <div class="box k"><b class="t">En una frase</b>Meta le manda personas a HubSpot, pero HubSpot nunca le dice a Meta cuáles sirvieron. <mark>Meta aprende a ciegas.</mark></div>
 
-<h2><span class="n">3</span>Funciones de cada área</h2>
+
+</section>
+<section class="hoja">
+  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 3 de 13</span></div>
+  
+  <div class="tema"><span class="tn">3</span><span class="tt">Funciones de cada área</span></div>
+  
 <table>
 <tr><th style="width:22%">Área</th><th>Qué le toca</th><th style="width:30%">Por qué importa</th></tr>
 <tr><td><b>Marketing (campañas)</b></td><td>Estructura de Meta y Google, anuncios, presupuesto por frente, exclusiones, revisión semanal del tablero</td><td>Define a quién se le muestra cada anuncio y cuánto se gasta</td></tr>
@@ -130,7 +158,13 @@
 <tr><td><b>Dirección</b></td><td>Decidir en la semana 6 cuánto presupuesto va a cada canal</td><td>La decisión se toma con datos de la prueba, no con suposiciones</td></tr>
 </table>
 
-<h2 class="pb"><span class="n">4</span>Dónde estamos: el embudo de Meta (producto, noviembre)</h2>
+
+</section>
+<section class="hoja">
+  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 4 de 13</span></div>
+  
+  <div class="tema"><span class="tn">4</span><span class="tt">Dónde estamos: el embudo y lo que sí funciona</span></div>
+  
 <table>
 <tr><th>Paso</th><th>Cantidad</th><th>Costo por unidad</th><th>Paso a paso</th></tr>
 <tr><td>Invertido (P1, AI Course Builder, TaaS)</td><td>$46,819</td><td>—</td><td>—</td></tr>
@@ -146,7 +180,24 @@
   <li><b>Meta se califica a sí mismo:</b> mide registros a su favor. Por eso se juzga por contacto real y SQL en HubSpot.</li>
 </ul>
 
-<h2><span class="n">5</span>Por qué Meta no está convirtiendo (7 causas con número)</h2>
+<h3>Lo que sí funciona</h3>
+<table>
+<tr><th>Conjunto</th><th>Gasto</th><th>Contactos</th><th>Costo por contacto</th><th>vs promedio ($2,128)</th></tr>
+<tr><td>P1 · Core Audience (abierto)</td><td>$2,110</td><td>3</td><td><mark>$703</mark></td><td class="v">−67%</td></tr>
+<tr><td>ACB · Advantage+ (abierto)</td><td>$7,115</td><td>5</td><td><mark>$1,423</mark></td><td class="v">−33%</td></tr>
+<tr><td>TaaS · Advantage+ (abierto)</td><td>$5,313</td><td>3</td><td>$1,771</td><td class="v">−17%</td></tr>
+<tr><td>TaaS · parecidos a RRHH</td><td>$4,724</td><td>1</td><td>$4,724</td><td class="r">+122%</td></tr>
+<tr><td>TaaS · parecidos a C-level</td><td>$4,730</td><td>0</td><td>—</td><td class="r">sin contactos</td></tr>
+</table>
+<p style="font-size:9.5pt;color:var(--gris)">Contactos según HubSpot → Anuncios, «primera interacción con anuncio». Cálculo: (costo del conjunto ÷ promedio) − 1. Ejemplo: 703 ÷ 2,128 − 1 = −67%. Es un solo mes con números chicos: confirmar con más semanas.</p>
+
+
+</section>
+<section class="hoja">
+  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 5 de 13</span></div>
+  
+  <div class="tema"><span class="tn">5</span><span class="tt">Por qué Meta no está convirtiendo (7 causas con número)</span></div>
+  
 <ul>
   <li><b>1. Demasiados conjuntos para el presupuesto</b>
     <ul><li><b>Dato:</b> 49 registros ÷ 9 conjuntos ÷ 4.3 semanas = <mark>1.3 registros por conjunto por semana</mark>. Meta necesita ~50 → 2.6% de lo necesario.</li>
@@ -171,18 +222,13 @@
         <li><b>Por qué importa:</b> cada pausa reinicia parte del aprendizaje.</li></ul></li>
 </ul>
 
-<h3>Lo que sí funciona</h3>
-<table>
-<tr><th>Conjunto</th><th>Gasto</th><th>Contactos</th><th>Costo por contacto</th><th>vs promedio ($2,128)</th></tr>
-<tr><td>P1 · Core Audience (abierto)</td><td>$2,110</td><td>3</td><td><mark>$703</mark></td><td class="v">−67%</td></tr>
-<tr><td>ACB · Advantage+ (abierto)</td><td>$7,115</td><td>5</td><td><mark>$1,423</mark></td><td class="v">−33%</td></tr>
-<tr><td>TaaS · Advantage+ (abierto)</td><td>$5,313</td><td>3</td><td>$1,771</td><td class="v">−17%</td></tr>
-<tr><td>TaaS · parecidos a RRHH</td><td>$4,724</td><td>1</td><td>$4,724</td><td class="r">+122%</td></tr>
-<tr><td>TaaS · parecidos a C-level</td><td>$4,730</td><td>0</td><td>—</td><td class="r">sin contactos</td></tr>
-</table>
-<p style="font-size:9.5pt;color:var(--gris)">Contactos según HubSpot → Anuncios, «primera interacción con anuncio». Cálculo: (costo del conjunto ÷ promedio) − 1. Ejemplo: 703 ÷ 2,128 − 1 = −67%. Es un solo mes con números chicos: confirmar con más semanas.</p>
 
-<h2 class="pb"><span class="n">6</span>Papel de cada canal y cómo trabajan juntos</h2>
+</section>
+<section class="hoja">
+  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 6 de 13</span></div>
+  
+  <div class="tema"><span class="tn">6</span><span class="tt">Papel de cada canal y cómo trabajan juntos</span></div>
+  
 <table>
 <tr><th></th><th>Google</th><th>Meta</th><th>Microsoft</th></tr>
 <tr><td><b>Papel</b></td><td><mark>Capturar</mark> a quien ya busca</td><td><mark>Generar</mark> demanda nueva y <mark>recuperar</mark> a quien visitó</td><td>Complemento de búsqueda</td></tr>
@@ -199,7 +245,13 @@
   <li><b>Una sola regla:</b> cada SQL cuenta en un solo canal (fuente original). Razón: hoy la suma por canal (36) supera al total real (31), y Meta parece costar $3,055 por SQL cuando con HubSpot da $9,364.</li>
 </ul>
 
-<h2><span class="n">7</span>Nueva estructura de Meta (propuesta)</h2>
+
+</section>
+<section class="hoja">
+  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 7 de 13</span></div>
+  
+  <div class="tema"><span class="tn">7</span><span class="tt">Nueva estructura de Meta (propuesta)</span></div>
+  
 <table>
 <tr><th>Frente</th><th>Conjuntos</th><th>Público</th><th>Excluye</th><th>Presupuesto</th></tr>
 <tr><td><b>1. Prospección</b></td><td>3: P1, ACB, TaaS</td><td>Abierto + «Lista Dinámica SQLs» como sugerencia</td><td>Clientes · SQL abiertos · registrados 30 días</td><td>$28,000 (<mark>60%</mark>)<br>P1 $13k · ACB $10k · TaaS $5k</td></tr>
@@ -222,7 +274,13 @@
   <li><b>Optimización:</b> por registro mientras tanto. HubSpot avisa <b>registro calificado</b>, <b>SQL</b> y <b>cliente</b>. Después se prueba optimizar por registro calificado (correo de empresa + 50 colaboradores o más). Razón: SQL son 5 al mes, muy pocos para que Meta aprenda.</li>
 </ul>
 
-<h2 class="pb"><span class="n">8</span>Audiencias de HubSpot</h2>
+
+</section>
+<section class="hoja">
+  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 8 de 13</span></div>
+  
+  <div class="tema"><span class="tn">8</span><span class="tt">Audiencias de HubSpot: cuáles crear y cuáles retirar</span></div>
+  
 <h3>Nuevas (todas activas, se actualizan solas)</h3>
 <table>
 <tr><th>Nombre sugerido</th><th>Regla (a definir)</th><th>Meta</th><th>Google</th><th>Razón</th></tr>
@@ -240,7 +298,13 @@
         <li>listas subidas a mano en Meta (SQLs 17 sep, SQLs 8 mayo, Clientes 8 mayo, TaaS).</li></ul></li>
   <li><b>Por qué crear desde cero:</b> una lista estática no se puede volver activa; las viejas tienen reglas que nadie conoce.</li>
 </ul>
-<h3>Cómo se alimentan</h3>
+
+</section>
+<section class="hoja">
+  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 9 de 13</span></div>
+  
+  <div class="tema"><span class="tn">8</span><span class="tt">Audiencias de HubSpot: cómo se alimentan</span></div>
+  
 <ul>
   <li><b>Ventas mueve el negocio</b> → una automatización de HubSpot cambia la etapa del contacto (negocio en «Demo agendado» → contacto en «Demo Agendada»; «Ganado» → «Cliente»).</li>
   <li><b>La lista activa</b> detecta el cambio y agrega o quita a la persona sola.</li>
@@ -250,7 +314,13 @@
 </ul>
 <div class="box w"><b class="t">Aviso</b>Cambiar públicos o exclusiones puede regresar un conjunto unos días a «aprendizaje». Por eso todos los cambios se hacen juntos en la semana 1.</div>
 
-<h2><span class="n">9</span>Qué medir, con fórmula</h2>
+
+</section>
+<section class="hoja">
+  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 10 de 13</span></div>
+  
+  <div class="tema"><span class="tn">9</span><span class="tt">Qué medir: indicadores y fórmulas</span></div>
+  
 <table>
 <tr><th>Indicador</th><th>Fórmula</th><th>Nov Meta</th><th>Meta propuesta</th></tr>
 <tr><td>% registros que son contacto real</td><td>contactos ÷ registros</td><td>53%</td><td><mark>≥ 70%</mark></td></tr>
@@ -264,7 +334,6 @@
 <tr><td>Costo por peso de ingreso nuevo</td><td>gasto ÷ nMRR</td><td>por calcular</td><td>por definir</td></tr>
 <tr><td>Frecuencia</td><td>impresiones ÷ personas alcanzadas</td><td>por medir</td><td>≤ 3 prospección · ≤ 6 remarketing</td></tr>
 </table>
-<h3>Las cuentas, paso a paso (como en clase de matemáticas)</h3>
 <div class="form">
   <b>Fórmulas que se usan en todos los ejemplos</b>
   <div class="fr"><span>Contactos</span>= Registros × % que llegan como contacto real</div>
@@ -272,7 +341,13 @@
   <div class="fr"><span>SQL</span>= Demos × % que llegan a SQL</div>
   <div class="fr"><span>Costo por SQL</span>= Gasto ÷ SQL</div>
 </div>
-<div class="ex">
+
+</section>
+<section class="hoja">
+  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 11 de 13</span></div>
+  
+  <div class="tema"><span class="tn">9</span><span class="tt">Las cuentas paso a paso · Ejemplos 1 a 3</span></div>
+  <div class="ex">
   <div class="exh"><span>Ejemplo 1</span>¿Cuánto cuesta un SQL hoy?</div>
   <div class="exb">
     <div class="dat"><b>Datos</b><table><tr><td>Gasto</td><td>$46,819</td></tr><tr><td>Registros</td><td>49</td></tr><tr><td>% a SQL</td><td>80%</td></tr><tr><td>% contacto real</td><td>53%</td></tr><tr><td>% a demo</td><td>19%</td></tr></table></div>
@@ -293,7 +368,13 @@
     <div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">Contactos</span><span class="se">49 × 0.70 = <b>34.3</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Demos</span><span class="se">34.3 × 0.25 = <b>8.6</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">SQL</span><span class="se">8.6 × 0.80 = <b>6.9</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">Costo por SQL</span><span class="se">$46,819 ÷ 6.9 = <b>$6,825</b></span></div><div class="res">Resultado: <b>6.9 SQL</b> a <b class="vv">≈ $6,800</b> cada uno (−42%) · <b>meta cumplida</b></div></div>
   </div><div class="nota"><b>Recuerda</b>Cómo se sube de 19% a 25%: remarketing con casos de éxito y demo grabada a los registrados que aún no agendan.</div>
 </div>
-<div class="ex">
+
+</section>
+<section class="hoja">
+  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 12 de 13</span></div>
+  
+  <div class="tema"><span class="tn">9</span><span class="tt">Las cuentas paso a paso · Ejemplos 4 y 5</span></div>
+  <div class="ex">
   <div class="exh"><span>Ejemplo 4</span>Ejercicio inverso: ¿bastaría con mejorar solo la calidad?</div>
   <div class="exb">
     <div class="dat"><b>Datos</b><table><tr><td>Meta de costo por SQL</td><td>$7,000</td></tr><tr><td>Gasto</td><td>$46,819</td></tr><tr><td>% a demo (sin cambio)</td><td>19%</td></tr><tr><td>% a SQL</td><td>80%</td></tr><tr><td>Registros</td><td>49</td></tr></table></div>
@@ -308,7 +389,13 @@
   </div><div class="nota"><b>Recuerda</b>Aun con la propuesta no se llega a 50. Por eso además se le manda a Meta la señal de «registro calificado», SQL y cliente: que aprenda con calidad, no solo con cantidad.</div>
 </div>
 
-<h2><span class="n">10</span>Calendario (6 semanas)</h2>
+
+</section>
+<section class="hoja">
+  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 13 de 13</span></div>
+  
+  <div class="tema"><span class="tn">10</span><span class="tt">Calendario (6 semanas) y pendientes</span></div>
+  
 <ul>
   <li><b>Semana 1 · Arreglos:</b> listas activas nuevas · exclusiones en Meta y Google · avisos de SQL, cliente y registro calificado hacia Meta · pausar TaaS C-level y las 2 campañas de Google sin leads ($19,941 en la semana 23–29 nov).</li>
   <li><b>Semana 2 · Nueva estructura:</b> 3 frentes de Meta (5 conjuntos) · misma ventana de conteo · anuncios nuevos por frente.</li>
@@ -316,7 +403,7 @@
   <li><b>Semana 6 · Decisión:</b> si Meta da SQL a ≤ $7,000 y suma SQL nuevos → sube presupuesto (con lo liberado de Google). Si no → Meta queda solo para remarketing y contenido.</li>
 </ul>
 
-<h2><span class="n">11</span>Pendientes antes de presentar</h2>
+<h3>Pendientes antes de presentar</h3>
 <ul>
   <li>Regla con la que la tabla de BigQuery y el reporte de Growth asignan SQL por canal (16 de Meta vs 5 en HubSpot). Preguntas: ¿un SQL puede contar en dos canales? ¿Qué cuentan como SQL? ¿Con qué fecha?</li>
   <li>Origen de los «~$4,000 por SQL»: probablemente es el «Coste por oportunidad calificada» de HubSpot ($3,930 en el conjunto principal de P1), que no es costo por SQL.</li>
@@ -325,5 +412,7 @@
   <li>Reparto de presupuesto y metas: propuesta inicial, se ajustan con quien administra las campañas.</li>
 </ul>
 
+
+</section>
 <div class="foot">Fuentes: Meta Ads (cuenta Lernit - Lapzo), Google Ads (vía Supermetrics), HubSpot (contactos, negocios, Anuncios → Gestionar, Eventos de conversión y Audiencias), consultados el 1 y 2 de diciembre de 2026. Contactos reales y demos/SQL de producto: contactos nuevos de redes sociales pagadas creados en el mes, sin seminario web, y sus negocios.</div>
 </div></body></html>
