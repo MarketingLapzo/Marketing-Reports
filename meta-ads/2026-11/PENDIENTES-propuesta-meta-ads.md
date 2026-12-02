@@ -219,3 +219,11 @@ Gasto 2026 (ene–nov): Google $2,311,869 · Microsoft $282,492 · Búsqueda $2,
 - Para cada conjunto: estado, desde cuándo, registros de la última semana, presupuesto diario y si hubo cambios recientes (los cambios reinician el aprendizaje).
 - Usarlo como respaldo de la propuesta de pasar de 9 a 5 conjuntos y de enviar a Meta el aviso de «registro calificado» (más volumen que SQL).
 - Agregarlo a la sección de puntos de fuga (punto 5, «Conjuntos que no aprenden») cuando se tenga el dato.
+
+## Datos nuevos de la usuaria (2 dic 2026)
+
+- **2025: 722 a $3,499 por lead.** Por confirmar: ¿«lead» = contacto, SQL o registro? ¿Solo Meta o todos los canales? (722 × $3,499 ≈ $2.53 M, parecido a la inversión anual de búsqueda + Meta, así que probablemente es de todos los canales). Comparar con 2026 con la misma definición.
+- **Los clientes activos «finales» viven en Vitally** (plataforma de Customer Success), no en HubSpot. La lista de 244 activos sale de ahí.
+- **La exclusión de clientes en Meta está mal por dos lados:** está incompleta (15 contactos para 244 clientes) y además puede excluir a **exclientes** que ya no son clientes y sí se podrían recuperar. La fuente correcta para la lista de clientes activos es Vitally (o una propiedad en HubSpot sincronizada con Vitally).
+- **SQL y negocios en proceso (propuesta, negociación, etc.) no deben ver anuncios directos de venta de producto.** Confirma la lista «Negocios abiertos · Excluir» (~111 contactos de 91 negocios).
+- Por revisar: ¿Vitally se puede conectar con HubSpot para que la propiedad «Cliente activo» se actualice sola?
