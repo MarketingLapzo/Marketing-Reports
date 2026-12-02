@@ -181,13 +181,13 @@ function badges(){
   svg.insertAdjacentHTML('beforeend',g);
 }
 function draw(){
-  chart('c0',[{n:'Meta',v:metaC,c:'--meta',w:3.5,r:6}],{h:320,max:50000,ticks:[0,10000,20000,30000,40000,50000],aria:'Costo por SQL de Meta mes a mes con cambios',tipf:(se,i)=>`${f(metaC[i])} (${metaS[i]} SQL · $${metaG[i].toLocaleString('en-US')} invertidos)`});
+  chart('c0',[{n:'Meta',v:metaC,c:'--meta',w:3.5,r:6}],{h:320,max:50000,ticks:[0,10000,20000,30000,40000,50000],aria:'Costo por SQL de Meta mes a mes con cambios',tipf:(se,i)=>`<br>Costo por SQL: <b>${f(metaC[i])}</b><br>SQL: ${metaS[i]}<br>Inversión: $${metaG[i].toLocaleString('en-US')}`});
   badges();
   chart('c1',[
     {n:'Búsqueda',v:busC,c:'--google',w:2,r:4,labels:[0,10],lo:-12},
     {n:'Meta',v:metaC,c:'--meta',w:3.5,r:5.5,labels:[[9,-14],[10,18]]},
   ],{max:110000,ticks:[0,25000,50000,75000,100000],aria:'Costo por SQL de Meta y búsqueda por mes',
-     tipf:(se,i)=>se.n==='Meta'?`${f(metaC[i])} (${metaS[i]} SQL)`:`${f(busC[i])} (${busS[i]} SQL)`});
+     tipf:(se,i)=>se.n==='Meta'?`costo por SQL <b>${f(metaC[i])}</b> · ${metaS[i]} SQL · inversión $${metaG[i].toLocaleString('en-US')}`:`costo por SQL <b>${f(busC[i])}</b> · ${busS[i]} SQL · inversión $${busG[i].toLocaleString('en-US')}`});
   chart('c2',[
     {n:'Microsoft',v:ms,c:'--ms',w:1.5,r:3,dash:true},
     {n:'Google',v:goog,c:'--google',w:2,r:3.5},
