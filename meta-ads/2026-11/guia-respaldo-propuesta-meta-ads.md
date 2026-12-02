@@ -100,3 +100,17 @@ Para mostrar en vivo de dónde sale cada cifra. Los nombres de los menús pueden
 | $11,705 por oportunidad calificada de venta | 46,818.81 ÷ 4 negocios que llegaron a lead calificado (Fellows, Total Prevention, Atheneo, Ixsteam). |
 | 7.9 % de cierre | Igual que en la diapositiva 1. |
 | ~$4,000 al mes y $8,845 en 30 días | Igual que en la diapositiva 2. |
+
+## Evidencia · Configuración de atribución por campaña (capturas del 2 dic 2026)
+
+**Dónde verlo:** Administrador de anuncios → abrir un conjunto → Editar → sección «Conversion» → «Show more options» → «Attribution settings».
+
+| Campaña · conjunto | Attribution settings | Qué cuenta como registro |
+|---|---|---|
+| AI Course Builder · ACB_02_Core_Intereses_RH-CyD_MX | 7-day click | Solo clic en el enlace (7 días) |
+| P1 · LAL&RMKT_SQL - ALL - Static_list_ Mayo_2026 | 7-day click, 1-day engagement | Clic (7 días) + interacción sin clic al enlace o video 5+ s (1 día) |
+| TaaS (conjuntos de Taas_ABO_23_Oct_2026) | 7-day click, 1-day engagement, 1-day view | Lo anterior + **solo ver** el anuncio (1 día) |
+
+- Todos: objetivo «Maximize number of leads», evento «Lead» del Lernit Pixel, puja «Highest volume», sin reglas de valor.
+- «1-day engagement» (antes «engaged-view»), según Meta: clics en el anuncio que no son al enlace y videos vistos más de 5 segundos, con registro dentro de 1 día.
+- Conclusión: TaaS usa la regla más amplia, por eso sus registros no se comparan directo con los de ACB y P1. Propuesta: misma regla para todas (7-day click + 1-day engagement, sin «view»).
