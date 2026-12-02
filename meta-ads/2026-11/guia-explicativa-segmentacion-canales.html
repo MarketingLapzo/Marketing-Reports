@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Guía de segmentación y canales</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <style>
   :root{--tinta:#211435;--violeta:#7D4DE5;--lila:#EBECFE;--lila2:#C7A4FF;--verde:#019B63;--rojo:#D93A5B;--gris:#5E5778;--borde:#E4E1EE;--amarillo:#FFF1C2}
   *{box-sizing:border-box}
@@ -80,77 +81,63 @@
   @media screen{.hoja{border-bottom:3px dashed var(--borde);margin-bottom:24px}}
   .mt{white-space:nowrap} .box.m{font-size:9.5pt}
   .se{white-space:nowrap}
+  .glos{list-style:none;padding:0;margin:4px 0} .glos>li{display:grid;grid-template-columns:140px 1fr;gap:10px;padding:3px 0;border-bottom:1px solid var(--borde);font-size:9.5pt;margin:0!important} .glos>li::before{display:none} .glos>li>b:first-child{color:var(--violeta)}
+  .h7 table{font-size:9pt} .h7 td{padding:3px 6px} .h7 .box.m{font-size:8.5pt;padding:6px 10px} .h7 li ul li{font-size:9.5pt}
   .foot{margin-top:24px;font-size:9pt;color:var(--gris);border-top:1px solid var(--borde);padding-top:8px}
   @page{size:letter;margin:14mm}
   @media print{.page{padding:0;max-width:none} h2{break-before:auto} .pb{break-before:page}}
 </style>
 </head>
 <body><div class="page"><section class="hoja">
-  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 1 de 13</span></div>
-  
-
+<div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 1 de 13</span></div>
 <h1>Guía explicativa · Segmentación y papel de los canales de anuncios</h1>
-<div class="sub">Lapzo · Meta, Google y HubSpot · Borrador del 2 de diciembre de 2026 · Cifras de noviembre 2026 en pesos mexicanos, salvo que se indique otra cosa.<br>Lo <mark>resaltado</mark> son los datos clave. Lo marcado como «propuesta» o «supuesto» todavía se tiene que validar.</div>
-
-
-  <div class="tema"><span class="tn">1</span><span class="tt">Palabras clave (para leer el resto)</span></div>
-  
-<ul>
-  <li><b>Registro:</b> lo que cuenta Meta cuando alguien llena un formulario y Meta cree que su anuncio influyó. <mark>No siempre es una persona nueva.</mark></li>
-  <li><b>Contacto real:</b> una persona <b>nueva</b> que entra a HubSpot y que viene de ese anuncio.</li>
-  <li><b>Demo:</b> negocio que llegó a «demostración agendada», aunque hoy esté más adelante.</li>
-  <li><b>SQL:</b> prospecto que Ventas califica como oportunidad real (etapa SQL en HubSpot).</li>
-  <li><b>Cliente:</b> negocio ganado.</li>
-  <li><b>Fuente original:</b> el primer canal por el que llegó la persona. <mark>Es la regla para que cada SQL cuente en un solo canal.</mark></li>
-  <li><b>Conjunto de anuncios:</b> dentro de una campaña de Meta, define a quién se le muestra, cuánto se gasta y dónde.</li>
-  <li><b>Público abierto:</b> Meta decide a quién mostrar el anuncio (solo con país y edad).</li>
-  <li><b>Público parecido:</b> Meta busca gente parecida a una lista (por ejemplo, SQL o clientes).</li>
-  <li><b>Remarketing:</b> mostrar anuncios a quien ya visitó el sitio o ya se registró.</li>
-  <li><b>Exclusión:</b> lista de personas a quienes <b>no</b> se les muestra el anuncio (por ejemplo, clientes).</li>
-  <li><b>Lista activa / estática:</b> la activa se actualiza sola; la estática es una foto fija que solo cambia a mano.</li>
-  <li><b>Píxel:</b> código en la página que le avisa a Meta cuando alguien la visita o se registra.</li>
-  <li><b>Aviso (evento de conversión):</b> mensaje que HubSpot le manda a Meta o Google: «esta persona se volvió SQL» o «compró».</li>
-  <li><b>Fase de aprendizaje:</b> periodo en que Meta prueba a quién mostrar el anuncio. Necesita del orden de <mark>50 resultados por semana por conjunto</mark> para terminarla (regla general de Meta).</li>
+<div class="sub">Lapzo · Meta, Google y HubSpot · Borrador del 2 de diciembre de 2026 · Cifras de noviembre 2026 en pesos mexicanos, salvo que se indique otra cosa.<br/>Lo <mark>resaltado</mark> son los datos clave. Lo marcado como «propuesta» o «supuesto» todavía se tiene que validar.</div>
+<div class="tema"><span class="tn">1</span><span class="tt">Palabras clave (para leer el resto)</span></div>
+<ul class="glos">
+<li><b>Registro</b><span> lo que cuenta Meta cuando alguien llena un formulario y Meta cree que su anuncio influyó. <mark>No siempre es una persona nueva.</mark></span></li>
+<li><b>Contacto real</b><span> una persona <b>nueva</b> que entra a HubSpot y que viene de ese anuncio.</span></li>
+<li><b>Demo</b><span> negocio que llegó a «demostración agendada», aunque hoy esté más adelante.</span></li>
+<li><b>SQL</b><span> prospecto que Ventas califica como oportunidad real (etapa SQL en HubSpot).</span></li>
+<li><b>Cliente</b><span> negocio ganado.</span></li>
+<li><b>Fuente original</b><span> el primer canal por el que llegó la persona. <mark>Es la regla para que cada SQL cuente en un solo canal.</mark></span></li>
+<li><b>Conjunto de anuncios</b><span> dentro de una campaña de Meta, define a quién se le muestra, cuánto se gasta y dónde.</span></li>
+<li><b>Público abierto</b><span> Meta decide a quién mostrar el anuncio (solo con país y edad).</span></li>
+<li><b>Público parecido</b><span> Meta busca gente parecida a una lista (por ejemplo, SQL o clientes).</span></li>
+<li><b>Remarketing</b><span> mostrar anuncios a quien ya visitó el sitio o ya se registró.</span></li>
+<li><b>Exclusión</b><span> lista de personas a quienes <b>no</b> se les muestra el anuncio (por ejemplo, clientes).</span></li>
+<li><b>Lista activa / estática</b><span> la activa se actualiza sola; la estática es una foto fija que solo cambia a mano.</span></li>
+<li><b>Píxel</b><span> código en la página que le avisa a Meta cuando alguien la visita o se registra.</span></li>
+<li><b>Aviso (evento de conversión)</b><span> mensaje que HubSpot le manda a Meta o Google: «esta persona se volvió SQL» o «compró».</span></li>
+<li><b>Fase de aprendizaje</b><span> periodo en que Meta prueba a quién mostrar el anuncio. Necesita del orden de <mark>50 resultados por semana por conjunto</mark> para terminarla (regla general de Meta).</span></li>
 </ul>
-
-
 </section>
 <section class="hoja">
-  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 2 de 13</span></div>
-  
-  <div class="tema"><span class="tn">2</span><span class="tt">Cómo se conectan Meta, Google y HubSpot</span></div>
-  
+<div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 2 de 13</span></div>
+<div class="tema"><span class="tn">2</span><span class="tt">Cómo se conectan Meta, Google y HubSpot</span></div>
 <div class="flow2">
-  <div class="fx a"><span>1 · Anuncios</span><b>Meta y Google</b><em>muestran el anuncio</em></div>
-  <div class="fa">→</div>
-  <div class="fx b"><span>2 · Página de Lapzo</span><b>Formulario + píxel</b><em>la persona se registra</em></div>
-  <div class="fa">→</div>
-  <div class="fx b wide"><span>3 · HubSpot</span><div class="st"><i>Contacto</i>→<i>Demo</i>→<i>SQL</i></div><em>Ventas mueve cada etapa</em></div>
-  <div class="fa">→</div>
-  <div class="fx c"><span>4 · Venta</span><b>Cliente</b><em>negocio ganado</em></div>
+<div class="fx a"><span>1 · Anuncios</span><b>Meta y Google</b><em>muestran el anuncio</em></div>
+<div class="fa">→</div>
+<div class="fx b"><span>2 · Página de Lapzo</span><b>Formulario + píxel</b><em>la persona se registra</em></div>
+<div class="fa">→</div>
+<div class="fx b wide"><span>3 · HubSpot</span><div class="st"><i>Contacto</i>→<i>Demo</i>→<i>SQL</i></div><em>Ventas mueve cada etapa</em></div>
+<div class="fa">→</div>
+<div class="fx c"><span>4 · Venta</span><b>Cliente</b><em>negocio ganado</em></div>
 </div>
 <div class="back2">↩ <b>De regreso:</b> HubSpot debería avisarle a Meta y Google quién llegó a SQL y quién compró (tubo C)</div>
 <p>Hay <b>tres «tubos»</b> que conectan a los canales con HubSpot:</p>
 <ul>
-  <li><b>Tubo A · Listas (HubSpot → Meta/Google).</b> HubSpot manda listas para decir <i>a quién parecerse</i> (públicos parecidos) y <i>a quién excluir</i> (clientes).
-    <ul><li>Razón: sin listas buenas, Meta busca a cualquiera que llene formularios.</li>
-        <li>Hoy: <span class="r">la lista de exclusión de clientes es estática, con 15 de 893 clientes (1.7%)</span>. La «Lista Dinámica SQLs» sí está viva (sincronizada el 2 dic).</li></ul></li>
-  <li><b>Tubo B · Píxel (página → Meta).</b> Le dice a Meta quién visitó y quién se registró.
-    <ul><li>Razón: es lo que Meta usa hoy para aprender.</li>
-        <li>Hoy: <span class="v">funciona</span>, pero solo mide registros, no calidad.</li></ul></li>
-  <li><b>Tubo C · Avisos (HubSpot → Meta/Google).</b> Le dice a cada canal quién se volvió SQL o cliente.
-    <ul><li>Razón: con esto el canal aprende a buscar compradores, no solo gente que llena formularios.</li>
-        <li>Hoy: <span class="r">a Meta solo le llegan visitas (82,342 en 7 días); SQL: 0 de 20 desde junio; cliente: 0</span>. <span class="v">A Google sí le llegan: SQL 9, cliente 1 en 7 días.</span></li></ul></li>
+<li><b>Tubo A · Listas (HubSpot → Meta/Google)</b><ul><li>HubSpot manda listas para decir <i>a quién parecerse</i> (públicos parecidos) y <i>a quién excluir</i> (clientes).</li><li>Razón: sin listas buenas, Meta busca a cualquiera que llene formularios.</li>
+<li>Hoy: <span class="r">la lista de exclusión de clientes es estática, con 15 de 893 clientes (1.7%)</span>. La «Lista Dinámica SQLs» sí está viva (sincronizada el 2 dic).</li></ul></li>
+<li><b>Tubo B · Píxel (página → Meta)</b><ul><li>Le dice a Meta quién visitó y quién se registró.</li><li>Razón: es lo que Meta usa hoy para aprender.</li>
+<li>Hoy: <span class="v">funciona</span>, pero solo mide registros, no calidad.</li></ul></li>
+<li><b>Tubo C · Avisos (HubSpot → Meta/Google)</b><ul><li>Le dice a cada canal quién se volvió SQL o cliente.</li><li>Razón: con esto el canal aprende a buscar compradores, no solo gente que llena formularios.</li>
+<li>Hoy: <span class="r">a Meta solo le llegan visitas (82,342 en 7 días); SQL: 0 de 20 desde junio; cliente: 0</span>. <span class="v">A Google sí le llegan: SQL 9, cliente 1 en 7 días.</span></li></ul></li>
 </ul>
 <div class="box k"><b class="t">En una frase</b>Meta le manda personas a HubSpot, pero HubSpot nunca le dice a Meta cuáles sirvieron. <mark>Meta aprende a ciegas.</mark></div>
-
-
 </section>
 <section class="hoja">
-  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 3 de 13</span></div>
-  
-  <div class="tema"><span class="tn">3</span><span class="tt">Funciones de cada área</span></div>
-  
+<div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 3 de 13</span></div>
+<div class="tema"><span class="tn">3</span><span class="tt">Funciones de cada área</span></div>
 <table>
 <tr><th style="width:22%">Área</th><th>Qué le toca</th><th style="width:30%">Por qué importa</th></tr>
 <tr><td><b>Marketing (campañas)</b></td><td>Estructura de Meta y Google, anuncios, presupuesto por frente, exclusiones, revisión semanal del tablero</td><td>Define a quién se le muestra cada anuncio y cuánto se gasta</td></tr>
@@ -159,14 +146,10 @@
 <tr><td><b>Growth / Datos</b></td><td>Tablero y regla de atribución única (fuente original)</td><td>Hoy dos reportes no coinciden: <mark>31 SQL totales en nov vs 36 SQL solo de anuncios</mark></td></tr>
 <tr><td><b>Dirección</b></td><td>Decidir en la semana 6 cuánto presupuesto va a cada canal</td><td>La decisión se toma con datos de la prueba, no con suposiciones</td></tr>
 </table>
-
-
 </section>
 <section class="hoja">
-  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 4 de 13</span></div>
-  
-  <div class="tema"><span class="tn">4</span><span class="tt">Dónde estamos: el embudo y lo que sí funciona</span></div>
-  
+<div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 4 de 13</span></div>
+<div class="tema"><span class="tn">4</span><span class="tt">Dónde estamos: el embudo y lo que sí funciona</span></div>
 <table>
 <tr><th>Paso</th><th>Cantidad</th><th>Costo por unidad</th><th>Paso a paso</th></tr>
 <tr><td>Invertido (P1, AI Course Builder, TaaS)</td><td>$46,819</td><td>—</td><td>—</td></tr>
@@ -177,16 +160,12 @@
 <tr><td>Cliente ganado</td><td>1 (Fellows, $60,000)</td><td>$46,819</td><td>1 ÷ 4 = 25%</td></tr>
 </table>
 <ul>
-  <li><b>Costo por contacto real: subió 129% en dos meses</b>
-    <ul><li><span class="mt">sep $787 → oct $1,309 → nov $1,801</span></li>
-        <li><span class="mt">$1,801 ÷ $787 = 2.29 → <span class="r">▲ 129%</span></span></li></ul></li>
-  <li><b>¿Por qué 49 registros son solo 26 contactos?</b>
-    <ul><li><span class="mt">49 = <mark>26 nuevos</mark> + 5 ya existían + 2 por otro canal + 16 sin vínculo</span></li>
-        <li>Sin vínculo = repetidos, gente que solo vio el anuncio o datos que no sirven.</li></ul></li>
-  <li><b>Meta se califica a sí mismo</b>
-    <ul><li>Mide registros a su favor. Por eso se juzga por contacto real y SQL en HubSpot.</li></ul></li>
+<li><b>Costo por contacto real: subió 129% en dos meses</b><ul><li><span class="mt">sep $787 → oct $1,309 → nov $1,801</span></li>
+<li><span class="mt">$1,801 ÷ $787 = 2.29 → <span class="r">▲ 129%</span></span></li></ul></li>
+<li><b>¿Por qué 49 registros son solo 26 contactos?</b><ul><li><span class="mt">49 = <mark>26 nuevos</mark> + 5 ya existían + 2 por otro canal + 16 sin vínculo</span></li>
+<li>Sin vínculo = repetidos, gente que solo vio el anuncio o datos que no sirven.</li></ul></li>
+<li><b>Meta se califica a sí mismo</b><ul><li>Mide registros a su favor. Por eso se juzga por contacto real y SQL en HubSpot.</li></ul></li>
 </ul>
-
 <h3>Lo que sí funciona</h3>
 <table>
 <tr><th>Conjunto</th><th>Gasto</th><th>Contactos</th><th>Costo por contacto</th><th>vs promedio ($2,128)</th></tr>
@@ -197,48 +176,33 @@
 <tr><td>TaaS · parecidos a C-level</td><td>$4,730</td><td>0</td><td>—</td><td class="r">sin contactos</td></tr>
 </table>
 <p style="font-size:9.5pt;color:var(--gris)">Contactos según HubSpot → Anuncios, «primera interacción con anuncio». Cálculo: (costo del conjunto ÷ promedio) − 1. Ejemplo: 703 ÷ 2,128 − 1 = −67%. Es un solo mes con números chicos: confirmar con más semanas.</p>
-
-
 </section>
 <section class="hoja">
-  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 5 de 13</span></div>
-  
-  <div class="tema"><span class="tn">5</span><span class="tt">Por qué Meta no está convirtiendo (7 causas con número)</span></div>
-  
+<div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 5 de 13</span></div>
+<div class="tema"><span class="tn">5</span><span class="tt">Por qué Meta no está convirtiendo (7 causas con número)</span></div>
 <ul>
-  <li><b>1. Demasiados conjuntos para el presupuesto</b>
-    <ul><li><b>Dato:</b> <span class="mt">49 registros ÷ 9 conjuntos ÷ 4.3 semanas = <mark>1.3 por conjunto por semana</mark></span></li>
-        <li><b>Contra lo que pide Meta:</b> <span class="mt">1.3 ÷ 50 = <span class="r">2.6% de lo necesario</span></span></li>
-        <li><b>Por qué importa:</b> ningún conjunto termina de aprender; Meta reparte el gasto casi al azar.</li></ul></li>
-  <li><b>2. Meta optimiza por registro y nunca se entera de la calidad</b>
-    <ul><li><b>Dato:</b> SQL avisados a Meta: <span class="r">0 de 20</span> desde junio. Clientes avisados: 0.</li>
-        <li><b>Por qué importa:</b> Meta busca gente que llena formularios, no gente que compra.</li></ul></li>
-  <li><b>3. Exclusión de clientes rota</b>
-    <ul><li><b>Dato:</b> <span class="mt">15 de 893 clientes → 15 ÷ 893 = <span class="r">1.7%</span></span>. TaaS no excluye a nadie.</li>
-        <li><b>Por qué importa:</b> se paga por mostrar anuncios a clientes; si llenan el formulario, cuentan como registro y Meta aprende de gente equivocada.</li></ul></li>
-  <li><b>4. Públicos mezclados</b>
-    <ul><li><b>Dato:</b> el conjunto que más gasta (LAL&amp;RMKT) junta remarketing a SQL con públicos parecidos.</li>
-        <li><b>Peso:</b> <span class="mt">$11,791 ÷ $46,819 = <mark>25% de producto</mark></span></li>
-        <li><b>Por qué importa:</b> no se puede saber cuál de los dos trajo la venta.</li></ul></li>
-  <li><b>5. Cada campaña cuenta distinto</b>
-    <ul><li><b>Dato:</b> TaaS cuenta registros de gente que <b>solo vio</b> el anuncio → 5 registros, 1 contacto (20%).</li>
-        <li><b>Por qué importa:</b> TaaS se ve mejor de lo que es y no se puede comparar con P1 ni ACB.</li></ul></li>
-  <li><b>6. Semillas viejas</b>
-    <ul><li><b>Dato:</b> listas subidas a mano en sep 2025, may 2026 y oct 2025.</li>
-        <li><b>Por qué importa:</b> Meta busca gente parecida a SQL y clientes de hace meses.</li></ul></li>
-  <li><b>7. Interrupciones</b>
-    <ul><li><b>Dato:</b> 3 días sin anuncios (21–23 nov) por límite de gasto.</li>
-        <li><b>Registros:</b> <span class="mt">1–18 nov = 44 · 19–30 nov = <span class="r">solo 5</span></span></li>
-        <li><b>Por qué importa:</b> cada pausa reinicia parte del aprendizaje.</li></ul></li>
+<li><b>1. Demasiados conjuntos para el presupuesto</b><ul><li><b>Dato:</b> <span class="mt">49 registros ÷ 9 conjuntos ÷ 4.3 semanas = <mark>1.3 por conjunto por semana</mark></span></li>
+<li><b>Contra lo que pide Meta:</b> <span class="mt">1.3 ÷ 50 = <span class="r">2.6% de lo necesario</span></span></li>
+<li><b>Por qué importa:</b> ningún conjunto termina de aprender; Meta reparte el gasto casi al azar.</li></ul></li>
+<li><b>2. Meta optimiza por registro y nunca se entera de la calidad</b><ul><li><b>Dato:</b> SQL avisados a Meta: <span class="r">0 de 20</span> desde junio. Clientes avisados: 0.</li>
+<li><b>Por qué importa:</b> Meta busca gente que llena formularios, no gente que compra.</li></ul></li>
+<li><b>3. Exclusión de clientes rota</b><ul><li><b>Dato:</b> <span class="mt">15 de 893 clientes → 15 ÷ 893 = <span class="r">1.7%</span></span>. TaaS no excluye a nadie.</li>
+<li><b>Por qué importa:</b> se paga por mostrar anuncios a clientes; si llenan el formulario, cuentan como registro y Meta aprende de gente equivocada.</li></ul></li>
+<li><b>4. Públicos mezclados</b><ul><li><b>Dato:</b> el conjunto que más gasta (LAL&amp;RMKT) junta remarketing a SQL con públicos parecidos.</li>
+<li><b>Peso:</b> <span class="mt">$11,791 ÷ $46,819 = <mark>25% de producto</mark></span></li>
+<li><b>Por qué importa:</b> no se puede saber cuál de los dos trajo la venta.</li></ul></li>
+<li><b>5. Cada campaña cuenta distinto</b><ul><li><b>Dato:</b> TaaS cuenta registros de gente que <b>solo vio</b> el anuncio → 5 registros, 1 contacto (20%).</li>
+<li><b>Por qué importa:</b> TaaS se ve mejor de lo que es y no se puede comparar con P1 ni ACB.</li></ul></li>
+<li><b>6. Semillas viejas</b><ul><li><b>Dato:</b> listas subidas a mano en sep 2025, may 2026 y oct 2025.</li>
+<li><b>Por qué importa:</b> Meta busca gente parecida a SQL y clientes de hace meses.</li></ul></li>
+<li><b>7. Interrupciones</b><ul><li><b>Dato:</b> 3 días sin anuncios (21–23 nov) por límite de gasto.</li>
+<li><b>Registros:</b> <span class="mt">1–18 nov = 44 · 19–30 nov = <span class="r">solo 5</span></span></li>
+<li><b>Por qué importa:</b> cada pausa reinicia parte del aprendizaje.</li></ul></li>
 </ul>
-
-
 </section>
 <section class="hoja">
-  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 6 de 13</span></div>
-  
-  <div class="tema"><span class="tn">6</span><span class="tt">Papel de cada canal y cómo trabajan juntos</span></div>
-  
+<div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 6 de 13</span></div>
+<div class="tema"><span class="tn">6</span><span class="tt">Papel de cada canal y cómo trabajan juntos</span></div>
 <table>
 <tr><th></th><th>Google</th><th>Meta</th><th>Microsoft</th></tr>
 <tr><td><b>Papel</b></td><td><mark>Capturar</mark> a quien ya busca</td><td><mark>Generar</mark> demanda nueva y <mark>recuperar</mark> a quien visitó</td><td>Complemento de búsqueda</td></tr>
@@ -248,58 +212,34 @@
 <tr><td><b>Ventas sep–nov</b></td><td>6</td><td>2 (INFASA $162,000 · Fellows $60,000)</td><td>—</td></tr>
 </table>
 <ul>
-  <li><b>No es pagar doble</b>
-    <ul><li>Cada canal cobra por sus propios anuncios.</li>
-        <li>Lo que se duplica es <b>el crédito</b>: los dos reportes se anotan la misma venta.</li></ul></li>
-  <li><b>Meta siembra, Google cosecha</b>
-    <ul><li>Alguien ve a Lapzo en Meta y días después busca «Lapzo» en Google.</li>
-        <li>Señal a medir: <mark>búsquedas de marca</mark> (campaña «A_Marca»).</li></ul></li>
-  <li><b>Google trae visitas, Meta las recupera</b>
-    <ul><li>Quien llegó por Google y no se registró entra al remarketing de Meta.</li></ul></li>
-  <li><b>Mismas exclusiones en los dos</b>
-    <ul><li>Clientes y SQL abiertos no ven anuncios de venta en ningún canal.</li></ul></li>
-  <li><b>Una sola regla</b>
-    <ul><li>Cada SQL cuenta en un solo canal (fuente original).</li>
-        <li>Razón: hoy la suma por canal (<b>36</b>) supera al total real (<b>31</b>).</li>
-        <li>Por eso Meta parece costar <span class="r">$3,055</span> por SQL, cuando con HubSpot da <b>$9,364</b>.</li></ul></li>
+<li><b>No es pagar doble</b><ul><li>Cada canal cobra por sus propios anuncios.</li>
+<li>Lo que se duplica es <b>el crédito</b>: los dos reportes se anotan la misma venta.</li></ul></li>
+<li><b>Meta siembra, Google cosecha</b><ul><li>Alguien ve a Lapzo en Meta y días después busca «Lapzo» en Google.</li>
+<li>Señal a medir: <mark>búsquedas de marca</mark> (campaña «A_Marca»).</li></ul></li>
+<li><b>Google trae visitas, Meta las recupera</b><ul><li>Quien llegó por Google y no se registró entra al remarketing de Meta.</li></ul></li>
+<li><b>Mismas exclusiones en los dos</b><ul><li>Clientes y SQL abiertos no ven anuncios de venta en ningún canal.</li></ul></li>
+<li><b>Una sola regla</b><ul><li>Cada SQL cuenta en un solo canal (fuente original).</li>
+<li>Razón: hoy la suma por canal (<b>36</b>) supera al total real (<b>31</b>).</li>
+<li>Por eso Meta parece costar <span class="r">$3,055</span> por SQL, cuando con HubSpot da <b>$9,364</b>.</li></ul></li>
 </ul>
-
-
 </section>
-<section class="hoja">
-  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 7 de 13</span></div>
-  
-  <div class="tema"><span class="tn">7</span><span class="tt">Nueva estructura de Meta (propuesta)</span></div>
-  
+<section class="hoja h7">
+<div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 7 de 13</span></div>
+<div class="tema"><span class="tn">7</span><span class="tt">Nueva estructura de Meta (propuesta)</span></div>
 <table>
 <tr><th>Frente</th><th>Conjuntos</th><th>Público</th><th>Excluye</th><th>Presupuesto</th></tr>
-<tr><td><b>1. Prospección</b></td><td>3: P1, ACB, TaaS</td><td>Abierto + «Lista Dinámica SQLs» como sugerencia</td><td>Clientes · SQL abiertos · registrados 30 días</td><td>$28,000 (<mark>60%</mark>)<br>P1 $13k · ACB $10k · TaaS $5k</td></tr>
+<tr><td><b>1. Prospección</b></td><td>3: P1, ACB, TaaS</td><td>Abierto + «Lista Dinámica SQLs» como sugerencia</td><td>Clientes · SQL abiertos · registrados 30 días</td><td>$28,000 (<mark>60%</mark>)<br/>P1 $13k · ACB $10k · TaaS $5k</td></tr>
 <tr><td><b>2. Remarketing</b></td><td>1</td><td>Visitantes del sitio (incluye tráfico de Google) · registrados sin SQL · seminario con correo de empresa</td><td>Clientes · SQL abiertos</td><td>$11,700 (<mark>25%</mark>)</td></tr>
 <tr><td><b>3. Contenido</b></td><td>1</td><td>Abierto (seminarios, guías)</td><td>Clientes</td><td>$7,000 (<mark>15%</mark>)</td></tr>
 </table>
-<div class="box m"><span class="mt">Hoy: 49 registros ÷ 9 conjuntos = 5.4 por conjunto al mes</span><br><span class="mt">Propuesta: $39,700 ÷ $955 = 42 registros ÷ 4 conjuntos = 10.5 por conjunto al mes</span><br>→ casi el doble de datos por conjunto para que Meta aprenda</div>
-<ul>
-  <li><b>Por qué menos conjuntos:</b> concentrar el dinero da más resultados por conjunto y Meta aprende más rápido.</li>
-  <li><b>Por qué público abierto:</b> en noviembre fue entre 17% y 67% más barato por contacto que el promedio.</li>
-  <li><b>Por qué separar remarketing:</b> para saber qué trae ventas (hoy está mezclado).</li>
-  <li><b>Anuncios por conjunto:</b> 3 a 5 en prospección, 3 a 4 en remarketing, 2 a 3 en contenido. Se prueba <b>una sola variable a la vez</b> (formato o mensaje).</li>
-  <li><b>Contenido por frente:</b>
-    <ul><li>Prospección: el problema y el beneficio (video corto, carrusel, dato fuerte).</li>
-        <li>Remarketing: casos de éxito, testimonios, demo grabada, «agenda tu demo».</li>
-        <li>Contenido: seminarios y guías.</li></ul></li>
-  <li><b>Refrescar anuncios</b> cada 3–4 semanas, o antes si la frecuencia pasa de ~3 (prospección) o ~6 (remarketing). Supuesto de referencia.</li>
-  <li><b>Pausar:</b> TaaS parecidos a C-level ($4,730, 0 contactos).</li>
-  <li><b>Misma ventana de conteo</b> para todas las campañas: 7 días clic + 1 día interacción, sin «solo ver».</li>
-  <li><b>Optimización:</b> por registro mientras tanto. HubSpot avisa <b>registro calificado</b>, <b>SQL</b> y <b>cliente</b>. Después se prueba optimizar por registro calificado (correo de empresa + 50 colaboradores o más). Razón: SQL son 5 al mes, muy pocos para que Meta aprenda.</li>
-</ul>
-
-
+<div class="box m"><span class="mt">Hoy: 49 registros ÷ 9 conjuntos = 5.4 por conjunto al mes</span><br/><span class="mt">Propuesta: $39,700 ÷ $955 = 42 registros ÷ 4 conjuntos = 10.5 por conjunto al mes</span><br/>→ casi el doble de datos por conjunto para que Meta aprenda</div>
+<ul><li><b>Por qué así</b><ul><li><b>Menos conjuntos:</b> Concentrar el dinero da más resultados por conjunto y Meta aprende más rápido.</li><li><b>Público abierto:</b> En noviembre fue entre 17% y 67% más barato por contacto que el promedio.</li><li><b>Separar remarketing:</b> Para saber qué trae ventas (hoy está mezclado).</li></ul></li><li><b>Anuncios por conjunto</b><ul><li>3 a 5 en prospección, 3 a 4 en remarketing, 2 a 3 en contenido.</li><li>Se prueba <b>una sola variable a la vez</b> (formato o mensaje).</li></ul></li><li><b>Contenido por frente</b><ul><li>Prospección: el problema y el beneficio (video corto, carrusel, dato fuerte).</li>
+<li>Remarketing: casos de éxito, testimonios, demo grabada, «agenda tu demo».</li>
+<li>Contenido: seminarios y guías.</li></ul></li><li><b>Refrescar anuncios</b><ul><li>Cada 3–4 semanas, o antes si la frecuencia pasa de ~3 (prospección) o ~6 (remarketing).</li><li>Supuesto de referencia.</li></ul></li><li><b>Ajustes de configuración</b><ul><li><b>Pausar:</b> TaaS parecidos a C-level ($4,730, 0 contactos).</li><li><b>Misma ventana de conteo:</b> Para todas las campañas: 7 días clic + 1 día interacción, sin «solo ver».</li></ul></li><li><b>Optimización</b><ul><li>Por registro mientras tanto.</li><li>HubSpot avisa <b>registro calificado</b>, <b>SQL</b> y <b>cliente</b>.</li><li>Después se prueba optimizar por registro calificado (correo de empresa + 50 colaboradores o más).</li><li>Razón: SQL son 5 al mes, muy pocos para que Meta aprenda.</li></ul></li></ul>
 </section>
 <section class="hoja">
-  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 8 de 13</span></div>
-  
-  <div class="tema"><span class="tn">8</span><span class="tt">Audiencias de HubSpot: cuáles crear y cuáles retirar</span></div>
-  
+<div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 8 de 13</span></div>
+<div class="tema"><span class="tn">8</span><span class="tt">Audiencias de HubSpot: cuáles crear y cuáles retirar</span></div>
 <h3>Nuevas (todas activas, se actualizan solas)</h3>
 <table>
 <tr><th>Nombre sugerido</th><th>Regla (a definir)</th><th>Meta</th><th>Google</th><th>Razón</th></tr>
@@ -309,37 +249,26 @@
 <tr><td>AUD · Seminario correo empresa · Remarketing</td><td>Registro al seminario + correo de empresa</td><td>Incluir en remarketing</td><td>—</td><td>Pasar de contenido gratis a producto (88% del seminario usa correo personal)</td></tr>
 </table>
 <ul>
-  <li><b>Se conservan:</b> «Lista Dinámica SQLs» (viva, semilla de parecidos) y «Leads tier 1 y tier 2» (viva en Google; conectarla también a Meta).</li>
-  <li><b>Se retiran</b> (sin borrar, archivar a las 2 semanas):
-    <ul><li>«Clientes Activos» (estática, 15, creada en 2021);</li>
-        <li>«Acepta propuesta técnica» (sin sincronizar desde jul 2024);</li>
-        <li>«SQLs lista activa» si repite la dinámica (sin cambios desde 23 oct);</li>
-        <li>listas subidas a mano en Meta (SQLs 17 sep, SQLs 8 mayo, Clientes 8 mayo, TaaS).</li></ul></li>
-  <li><b>Por qué crear desde cero:</b> una lista estática no se puede volver activa; las viejas tienen reglas que nadie conoce.</li>
+<li><b>Se conservan</b><ul><li>«Lista Dinámica SQLs»: viva, semilla de parecidos.</li><li>«Leads tier 1 y tier 2»: viva en Google; conectarla también a Meta.</li></ul></li>
+<li><b>Se retiran (sin borrar: se archivan a las 2 semanas)</b><ul><li>«Clientes Activos» (estática, 15, creada en 2021).</li><li>«Acepta propuesta técnica» (sin sincronizar desde jul 2024).</li><li>«SQLs lista activa», si repite la dinámica (sin cambios desde el 23 oct).</li><li>Listas subidas a mano en Meta (SQLs 17 sep, SQLs 8 mayo, Clientes 8 mayo, TaaS).</li></ul></li>
+<li><b>Por qué crear desde cero</b><ul><li>Una lista estática no se puede volver activa.</li><li>Las viejas tienen reglas que nadie conoce.</li></ul></li>
 </ul>
-
 </section>
 <section class="hoja">
-  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 9 de 13</span></div>
-  
-  <div class="tema"><span class="tn">8</span><span class="tt">Audiencias de HubSpot: cómo se alimentan</span></div>
-  
+<div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 9 de 13</span></div>
+<div class="tema"><span class="tn">8</span><span class="tt">Audiencias de HubSpot: cómo se alimentan</span></div>
 <ul>
-  <li><b>Ventas mueve el negocio</b> → una automatización de HubSpot cambia la etapa del contacto (negocio en «Demo agendado» → contacto en «Demo Agendada»; «Ganado» → «Cliente»).</li>
-  <li><b>La lista activa</b> detecta el cambio y agrega o quita a la persona sola.</li>
-  <li><b>HubSpot sincroniza</b> la lista con Meta y Google (Anuncios → Audiencias).</li>
-  <li><b>Formularios</b> con correo de empresa, empresa y número de colaboradores obligatorios, para poder calcular «registro calificado».</li>
-  <li><b>Revisión mensual</b> del tamaño de cada lista y de su fecha de última sincronización. <mark>Ojo:</mark> «Fuente · Última actualización» es cuando se editaron las reglas; la fecha útil es «Última sincronización».</li>
+<li><b>Ventas mueve el negocio</b><ul><li>Una automatización de HubSpot cambia la etapa del contacto.</li><li>Negocio en «Demo agendado» → contacto en «Demo Agendada».</li><li>Negocio «Ganado» → contacto en «Cliente».</li></ul></li>
+<li><b>La lista activa</b><ul><li>Detecta el cambio y agrega o quita a la persona sola.</li></ul></li>
+<li><b>HubSpot sincroniza</b><ul><li>La lista se actualiza sola en Meta y Google (Anuncios → Audiencias).</li></ul></li>
+<li><b>Formularios</b><ul><li>Con correo de empresa, empresa y número de colaboradores obligatorios, para poder calcular «registro calificado».</li></ul></li>
+<li><b>Revisión mensual</b><ul><li>Revisar el tamaño de cada lista y su fecha de última sincronización.</li><li><mark>Ojo:</mark> «Fuente · Última actualización» es cuando se editaron las reglas.</li><li>La fecha útil es «Última sincronización».</li></ul></li>
 </ul>
 <div class="box w"><b class="t">Aviso</b>Cambiar públicos o exclusiones puede regresar un conjunto unos días a «aprendizaje». Por eso todos los cambios se hacen juntos en la semana 1.</div>
-
-
 </section>
 <section class="hoja">
-  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 10 de 13</span></div>
-  
-  <div class="tema"><span class="tn">9</span><span class="tt">Qué medir: indicadores y fórmulas</span></div>
-  
+<div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 10 de 13</span></div>
+<div class="tema"><span class="tn">9</span><span class="tt">Qué medir: indicadores y fórmulas</span></div>
 <table>
 <tr><th>Indicador</th><th>Fórmula</th><th>Nov Meta</th><th>Meta propuesta</th></tr>
 <tr><td>% registros que son contacto real</td><td>contactos ÷ registros</td><td>53%</td><td><mark>≥ 70%</mark></td></tr>
@@ -354,84 +283,73 @@
 <tr><td>Frecuencia</td><td>impresiones ÷ personas alcanzadas</td><td>por medir</td><td>≤ 3 prospección · ≤ 6 remarketing</td></tr>
 </table>
 <div class="form">
-  <b>Fórmulas que se usan en todos los ejemplos</b>
-  <div class="fr"><span>Contactos</span>= Registros × % que llegan como contacto real</div>
-  <div class="fr"><span>Demos</span>= Contactos × % que llegan a demo</div>
-  <div class="fr"><span>SQL</span>= Demos × % que llegan a SQL</div>
-  <div class="fr"><span>Costo por SQL</span>= Gasto ÷ SQL</div>
+<b>Fórmulas que se usan en todos los ejemplos</b>
+<div class="fr"><span>Contactos</span>= Registros × % que llegan como contacto real</div>
+<div class="fr"><span>Demos</span>= Contactos × % que llegan a demo</div>
+<div class="fr"><span>SQL</span>= Demos × % que llegan a SQL</div>
+<div class="fr"><span>Costo por SQL</span>= Gasto ÷ SQL</div>
 </div>
-
 </section>
 <section class="hoja">
-  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 11 de 13</span></div>
-  
-  <div class="tema"><span class="tn">9</span><span class="tt">Las cuentas paso a paso · Ejemplos 1 a 3</span></div>
-  <div class="ex">
-  <div class="exh"><span>Ejemplo 1</span>¿Cuánto cuesta un SQL hoy?</div>
-  <div class="exb">
-    <div class="dat"><b>Datos</b><table><tr><td>Gasto</td><td>$46,819</td></tr><tr><td>Registros</td><td>49</td></tr><tr><td>% a SQL</td><td>80%</td></tr><tr><td>% contacto real</td><td>53%</td></tr><tr><td>% a demo</td><td>19%</td></tr></table></div>
-    <div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">Contactos</span><span class="se">49 × 0.53 = <b>26</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Demos</span><span class="se">26 × 0.19 = 4.9 ≈ <b>5</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">SQL</span><span class="se">5 × 0.80 = <b>4</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">Costo por SQL</span><span class="se">$46,819 ÷ 4 = <b>$11,705</b></span></div><div class="res">Resultado: <b>4 SQL</b> a <b class="rr">$11,705</b> cada uno</div></div>
-  </div><div class="nota"><b>Recuerda</b>Con esta regla (SQL que vienen de negocios) son 4. Contando la etapa SQL del contacto son 5 y el costo baja a $9,364. Lo importante es comparar siempre con la misma regla.</div>
+<div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 11 de 13</span></div>
+<div class="tema"><span class="tn">9</span><span class="tt">Las cuentas paso a paso · Ejemplos 1 a 3</span></div>
+<div class="ex">
+<div class="exh"><span>Ejemplo 1</span>¿Cuánto cuesta un SQL hoy?</div>
+<div class="exb">
+<div class="dat"><b>Datos</b><table><tr><td>Gasto</td><td>$46,819</td></tr><tr><td>Registros</td><td>49</td></tr><tr><td>% a SQL</td><td>80%</td></tr><tr><td>% contacto real</td><td>53%</td></tr><tr><td>% a demo</td><td>19%</td></tr></table></div>
+<div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">Contactos</span><span class="se">49 × 0.53 = <b>26</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Demos</span><span class="se">26 × 0.19 = 4.9 ≈ <b>5</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">SQL</span><span class="se">5 × 0.80 = <b>4</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">Costo por SQL</span><span class="se">$46,819 ÷ 4 = <b>$11,705</b></span></div><div class="res">Resultado: <b>4 SQL</b> a <b class="rr">$11,705</b> cada uno</div></div>
+</div><div class="nota"><b>Recuerda</b>Con esta regla (SQL que vienen de negocios) son 4. Contando la etapa SQL del contacto son 5 y el costo baja a $9,364. Lo importante es comparar siempre con la misma regla.</div>
 </div>
 <div class="ex">
-  <div class="exh"><span>Ejemplo 2</span>¿Qué pasa si mejora la calidad del registro?</div>
-  <div class="exb">
-    <div class="dat"><b>Datos</b><table><tr><td>Gasto</td><td>$46,819</td></tr><tr><td>Registros</td><td>49</td></tr><tr><td>% a SQL</td><td>80%</td></tr><tr><td>% contacto real</td><td><mark>70%</mark></td></tr><tr><td>% a demo</td><td>19%</td></tr></table></div>
-    <div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">Contactos</span><span class="se">49 × 0.70 = <b>34.3</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Demos</span><span class="se">34.3 × 0.19 = <b>6.5</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">SQL</span><span class="se">6.5 × 0.80 = <b>5.2</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">Costo por SQL</span><span class="se">$46,819 ÷ 5.2 = <b>$9,003</b></span></div><div class="res">Resultado: <b>5.2 SQL</b> a <b>≈ $9,000</b> cada uno (−23%)</div></div>
-  </div><div class="nota"><b>Recuerda</b>Cómo se sube de 53% a 70%: excluir a los clientes, usar la misma regla de conteo en todas las campañas y pausar los conjuntos con muchos registros y pocos contactos.</div>
+<div class="exh"><span>Ejemplo 2</span>¿Qué pasa si mejora la calidad del registro?</div>
+<div class="exb">
+<div class="dat"><b>Datos</b><table><tr><td>Gasto</td><td>$46,819</td></tr><tr><td>Registros</td><td>49</td></tr><tr><td>% a SQL</td><td>80%</td></tr><tr><td>% contacto real</td><td><mark>70%</mark></td></tr><tr><td>% a demo</td><td>19%</td></tr></table></div>
+<div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">Contactos</span><span class="se">49 × 0.70 = <b>34.3</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Demos</span><span class="se">34.3 × 0.19 = <b>6.5</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">SQL</span><span class="se">6.5 × 0.80 = <b>5.2</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">Costo por SQL</span><span class="se">$46,819 ÷ 5.2 = <b>$9,003</b></span></div><div class="res">Resultado: <b>5.2 SQL</b> a <b>≈ $9,000</b> cada uno (−23%)</div></div>
+</div><div class="nota"><b>Recuerda</b>Cómo se sube de 53% a 70%: excluir a los clientes, usar la misma regla de conteo en todas las campañas y pausar los conjuntos con muchos registros y pocos contactos.</div>
 </div>
 <div class="ex">
-  <div class="exh"><span>Ejemplo 3</span>Calidad del registro + más demos</div>
-  <div class="exb">
-    <div class="dat"><b>Datos</b><table><tr><td>Gasto</td><td>$46,819</td></tr><tr><td>Registros</td><td>49</td></tr><tr><td>% a SQL</td><td>80%</td></tr><tr><td>% contacto real</td><td><mark>70%</mark></td></tr><tr><td>% a demo</td><td><mark>25%</mark></td></tr></table></div>
-    <div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">Contactos</span><span class="se">49 × 0.70 = <b>34.3</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Demos</span><span class="se">34.3 × 0.25 = <b>8.6</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">SQL</span><span class="se">8.6 × 0.80 = <b>6.9</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">Costo por SQL</span><span class="se">$46,819 ÷ 6.9 = <b>$6,825</b></span></div><div class="res">Resultado: <b>6.9 SQL</b> a <b class="vv">≈ $6,800</b> cada uno (−42%) · <b>meta cumplida</b></div></div>
-  </div><div class="nota"><b>Recuerda</b>Cómo se sube de 19% a 25%: remarketing con casos de éxito y demo grabada a los registrados que aún no agendan.</div>
+<div class="exh"><span>Ejemplo 3</span>Calidad del registro + más demos</div>
+<div class="exb">
+<div class="dat"><b>Datos</b><table><tr><td>Gasto</td><td>$46,819</td></tr><tr><td>Registros</td><td>49</td></tr><tr><td>% a SQL</td><td>80%</td></tr><tr><td>% contacto real</td><td><mark>70%</mark></td></tr><tr><td>% a demo</td><td><mark>25%</mark></td></tr></table></div>
+<div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">Contactos</span><span class="se">49 × 0.70 = <b>34.3</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Demos</span><span class="se">34.3 × 0.25 = <b>8.6</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">SQL</span><span class="se">8.6 × 0.80 = <b>6.9</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">Costo por SQL</span><span class="se">$46,819 ÷ 6.9 = <b>$6,825</b></span></div><div class="res">Resultado: <b>6.9 SQL</b> a <b class="vv">≈ $6,800</b> cada uno (−42%) · <b>meta cumplida</b></div></div>
+</div><div class="nota"><b>Recuerda</b>Cómo se sube de 19% a 25%: remarketing con casos de éxito y demo grabada a los registrados que aún no agendan.</div>
 </div>
-
 </section>
 <section class="hoja">
-  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 12 de 13</span></div>
-  
-  <div class="tema"><span class="tn">9</span><span class="tt">Las cuentas paso a paso · Ejemplos 4 y 5</span></div>
-  <div class="ex">
-  <div class="exh"><span>Ejemplo 4</span>Ejercicio inverso: ¿bastaría con mejorar solo la calidad?</div>
-  <div class="exb">
-    <div class="dat"><b>Datos</b><table><tr><td>Meta de costo por SQL</td><td>$7,000</td></tr><tr><td>Gasto</td><td>$46,819</td></tr><tr><td>% a demo (sin cambio)</td><td>19%</td></tr><tr><td>% a SQL</td><td>80%</td></tr><tr><td>Registros</td><td>49</td></tr></table></div>
-    <div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">SQL necesarios</span><span class="se">$46,819 ÷ $7,000 = <b>6.7</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Demos necesarias</span><span class="se">6.7 ÷ 0.80 = <b>8.4</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">Contactos necesarios</span><span class="se">8.4 ÷ 0.19 = <b>44</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">% contacto necesario</span><span class="se">44 ÷ 49 = <b>90%</b></span></div><div class="res">Resultado: haría falta que <b class="rr">9 de cada 10</b> registros fueran contactos reales. <b>No es realista</b></div></div>
-  </div><div class="nota"><b>Recuerda</b>Por eso se mueven <b>las dos palancas</b>: calidad del registro (70%) y paso a demo (25%). Con 25% a demo bastan 8.4 ÷ 0.25 = 34 contactos = 34 ÷ 49 = 69%.</div>
+<div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 12 de 13</span></div>
+<div class="tema"><span class="tn">9</span><span class="tt">Las cuentas paso a paso · Ejemplos 4 y 5</span></div>
+<div class="ex">
+<div class="exh"><span>Ejemplo 4</span>Ejercicio inverso: ¿bastaría con mejorar solo la calidad?</div>
+<div class="exb">
+<div class="dat"><b>Datos</b><table><tr><td>Meta de costo por SQL</td><td>$7,000</td></tr><tr><td>Gasto</td><td>$46,819</td></tr><tr><td>% a demo (sin cambio)</td><td>19%</td></tr><tr><td>% a SQL</td><td>80%</td></tr><tr><td>Registros</td><td>49</td></tr></table></div>
+<div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">SQL necesarios</span><span class="se">$46,819 ÷ $7,000 = <b>6.7</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Demos necesarias</span><span class="se">6.7 ÷ 0.80 = <b>8.4</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">Contactos necesarios</span><span class="se">8.4 ÷ 0.19 = <b>44</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">% contacto necesario</span><span class="se">44 ÷ 49 = <b>90%</b></span></div><div class="res">Resultado: haría falta que <b class="rr">9 de cada 10</b> registros fueran contactos reales. <b>No es realista</b></div></div>
+</div><div class="nota"><b>Recuerda</b>Por eso se mueven <b>las dos palancas</b>: calidad del registro (70%) y paso a demo (25%). Con 25% a demo bastan 8.4 ÷ 0.25 = 34 contactos = 34 ÷ 49 = 69%.</div>
 </div>
 <div class="ex">
-  <div class="exh"><span>Ejemplo 5</span>¿Por qué Meta no termina de aprender?</div>
-  <div class="exb">
-    <div class="dat"><b>Datos</b><table><tr><td>Registros al mes</td><td>49</td></tr><tr><td>Conjuntos de producto</td><td>9</td></tr><tr><td>Semanas en el mes</td><td>4.3</td></tr><tr><td>Lo que pide Meta</td><td>~50 por semana por conjunto</td></tr></table></div>
-    <div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">Registros por conjunto al mes</span><span class="se">49 ÷ 9 = <b>5.4</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Por semana</span><span class="se">5.4 ÷ 4.3 = <b>1.3</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">Qué tanto de lo necesario</span><span class="se">1.3 ÷ 50 = <b>2.6%</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">Con 4 conjuntos (propuesta)</span><span class="se">42 ÷ 4 ÷ 4.3 = <b>2.4</b> por semana</span></div><div class="res">Resultado: hoy cada conjunto recibe <b class="rr">1.3</b> registros por semana. Con la propuesta, <b class="vv">casi el doble</b></div></div>
-  </div><div class="nota"><b>Recuerda</b>Aun con la propuesta no se llega a 50. Por eso además se le manda a Meta la señal de «registro calificado», SQL y cliente: que aprenda con calidad, no solo con cantidad.</div>
+<div class="exh"><span>Ejemplo 5</span>¿Por qué Meta no termina de aprender?</div>
+<div class="exb">
+<div class="dat"><b>Datos</b><table><tr><td>Registros al mes</td><td>49</td></tr><tr><td>Conjuntos de producto</td><td>9</td></tr><tr><td>Semanas en el mes</td><td>4.3</td></tr><tr><td>Lo que pide Meta</td><td>~50 por semana por conjunto</td></tr></table></div>
+<div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">Registros por conjunto al mes</span><span class="se">49 ÷ 9 = <b>5.4</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Por semana</span><span class="se">5.4 ÷ 4.3 = <b>1.3</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">Qué tanto de lo necesario</span><span class="se">1.3 ÷ 50 = <b>2.6%</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">Con 4 conjuntos (propuesta)</span><span class="se">42 ÷ 4 ÷ 4.3 = <b>2.4</b> por semana</span></div><div class="res">Resultado: hoy cada conjunto recibe <b class="rr">1.3</b> registros por semana. Con la propuesta, <b class="vv">casi el doble</b></div></div>
+</div><div class="nota"><b>Recuerda</b>Aun con la propuesta no se llega a 50. Por eso además se le manda a Meta la señal de «registro calificado», SQL y cliente: que aprenda con calidad, no solo con cantidad.</div>
 </div>
-
-
 </section>
 <section class="hoja">
-  <div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 13 de 13</span></div>
-  
-  <div class="tema"><span class="tn">10</span><span class="tt">Calendario (6 semanas) y pendientes</span></div>
-  
+<div class="hh"><span>Guía · Segmentación y canales de anuncios</span><span>Hoja 13 de 13</span></div>
+<div class="tema"><span class="tn">10</span><span class="tt">Calendario (6 semanas) y pendientes</span></div>
 <ul>
-  <li><b>Semana 1 · Arreglos:</b> listas activas nuevas · exclusiones en Meta y Google · avisos de SQL, cliente y registro calificado hacia Meta · pausar TaaS C-level y las 2 campañas de Google sin leads ($19,941 en la semana 23–29 nov).</li>
-  <li><b>Semana 2 · Nueva estructura:</b> 3 frentes de Meta (5 conjuntos) · misma ventana de conteo · anuncios nuevos por frente.</li>
-  <li><b>Semanas 2 a 6 · Prueba:</b> apagar Meta para un grupo o región y medir si bajan los SQL y las búsquedas de marca. Razón: saber si Meta <b>suma</b> SQL o solo se lleva crédito.</li>
-  <li><b>Semana 6 · Decisión:</b> si Meta da SQL a ≤ $7,000 y suma SQL nuevos → sube presupuesto (con lo liberado de Google). Si no → Meta queda solo para remarketing y contenido.</li>
+<li><b>Semana 1 · Arreglos</b><ul><li>Listas activas nuevas</li><li>Exclusiones en Meta y Google</li><li>Avisos de SQL, cliente y registro calificado hacia Meta</li><li>Pausar TaaS C-level y las 2 campañas de Google sin leads ($19,941 en la semana 23–29 nov).</li></ul></li>
+<li><b>Semana 2 · Nueva estructura</b><ul><li>3 frentes de Meta (5 conjuntos)</li><li>Misma ventana de conteo</li><li>Anuncios nuevos por frente.</li></ul></li>
+<li><b>Semanas 2 a 6 · Prueba</b><ul><li>Apagar Meta para un grupo o región y medir si bajan los SQL y las búsquedas de marca.</li><li>Razón: saber si Meta <b>suma</b> SQL o solo se lleva crédito.</li></ul></li>
+<li><b>Semana 6 · Decisión</b><ul><li>Si Meta da SQL a ≤ $7,000 y suma SQL nuevos → sube presupuesto (con lo liberado de Google).</li><li>Si no → Meta queda solo para remarketing y contenido.</li></ul></li>
 </ul>
-
 <h3>Pendientes antes de presentar</h3>
 <ul>
-  <li>Regla con la que la tabla de BigQuery y el reporte de Growth asignan SQL por canal (16 de Meta vs 5 en HubSpot). Preguntas: ¿un SQL puede contar en dos canales? ¿Qué cuentan como SQL? ¿Con qué fecha?</li>
-  <li>Origen de los «~$4,000 por SQL»: probablemente es el «Coste por oportunidad calificada» de HubSpot ($3,930 en el conjunto principal de P1), que no es costo por SQL.</li>
-  <li>Número de anuncios activos por conjunto hoy.</li>
-  <li>Datos de Microsoft Ads (solo vienen de la vista de BigQuery).</li>
-  <li>Reparto de presupuesto y metas: propuesta inicial, se ajustan con quien administra las campañas.</li>
+<li>Regla con la que la tabla de BigQuery y el reporte de Growth asignan SQL por canal (16 de Meta vs 5 en HubSpot). Preguntas: ¿un SQL puede contar en dos canales? ¿Qué cuentan como SQL? ¿Con qué fecha?</li>
+<li>Origen de los «~$4,000 por SQL»: probablemente es el «Coste por oportunidad calificada» de HubSpot ($3,930 en el conjunto principal de P1), que no es costo por SQL.</li>
+<li>Número de anuncios activos por conjunto hoy.</li>
+<li>Datos de Microsoft Ads (solo vienen de la vista de BigQuery).</li>
+<li>Reparto de presupuesto y metas: propuesta inicial, se ajustan con quien administra las campañas.</li>
 </ul>
-
-
 </section>
 <div class="foot">Fuentes: Meta Ads (cuenta Lernit - Lapzo), Google Ads (vía Supermetrics), HubSpot (contactos, negocios, Anuncios → Gestionar, Eventos de conversión y Audiencias), consultados el 1 y 2 de diciembre de 2026. Contactos reales y demos/SQL de producto: contactos nuevos de redes sociales pagadas creados en el mes, sin seminario web, y sus negocios.</div>
 </div></body></html>
