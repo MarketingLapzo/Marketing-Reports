@@ -62,3 +62,15 @@ Gasto de Meta en producto por mes 2026: ene $40,386 · feb $38,758 · mar $31,16
 - A Google sí le llegan Lead (395 en 7 días), SQL (9) y Cliente (1).
 - «ID de clic de Facebook»: 102 de 106 contactos de redes pagadas en noviembre lo tienen. «MKT Account ID»: vacío (0).
 - «4 problemas» del panel: método de pago de «Lapzo Tests» (cuenta de pruebas) y cuentas de LinkedIn inactivas. La cuenta Lernit - Lapzo no tiene problemas.
+
+## Vista de BigQuery `marketing_digital.v_channel_performance_monthly` (2 dic 2026)
+
+Alguien del equipo compartió esta tabla (noviembre, MXN): Google $203k · 37 leads · 16 SQL · $12,690 por SQL (oct $9,037); Meta $49k · 23 leads · 16 SQL · $3,055 por SQL; Microsoft $24k · 11 leads · 4 SQL · $5,988. Dice «Google cuesta 4 veces más por SQL que Meta».
+
+- No hay acceso a esa vista (no está en los repos; BigQuery sin proyecto ni permisos en este chat).
+- Google sí coincide con HubSpot: $203,037 y 16 SQL = $12,690. Octubre no: HubSpot da 17 SQL ($12,226), la vista implica ~23.
+- Meta no coincide: la vista cuenta 16 SQL; HubSpot da 5 (fuente original redes pagadas), 6 (última fuente) o 6 (con ID de clic de Facebook).
+- Los $49k de Meta incluyen el seminario web ($2,061). La idea es separarlos: producto = $46,819.
+- «Lead» = contacto con nombre y teléfono o correo. Con esa regla, HubSpot da 26–28 contactos de producto en noviembre (la vista dice 23).
+- Con la misma regla que Google, Meta producto en noviembre = $46,819 ÷ 5 = $9,364 por SQL → Google es ~1.4 veces más caro, no 4.
+- **Pendiente:** saber quién armó la vista y con qué regla asigna un SQL a Meta. No usar «4 veces más caro» en la presentación hasta confirmarlo.
