@@ -89,3 +89,20 @@ Alguien del equipo compartió esta tabla (noviembre, MXN): Google $203k · 37 le
   - Fellows, $60,000, cierre 27 nov (contacto de nov 2026, P1).
   - La diapositiva 1/7 cuenta por mes de llegada del contacto, por eso solo muestra Fellows. Decidir cómo presentarlo.
 - Ganados del mismo periodo por búsqueda pagada (Google): Gisnet, Grupo Thanos, Katcon, GIBRALTAR, Addiuva, QM Transports y, en parte, Gonac y Refaccionaria Mario García. Sirve para la diapositiva de Google.
+
+## Audiencias de HubSpot hacia Meta (2 dic 2026) · para «Fugas críticas»
+
+- **«HubSpot - Clientes Activos» (exclusión de clientes en P1)**: lista **estática** de **15 contactos**, creada en ago 2021, reglas sin tocar desde may 2024, último contacto agregado a mano el 19 mar 2026. HubSpot tiene **893 contactos en etapa «Cliente»**. Los demás clientes pueden ver anuncios de venta y, si llenan el formulario, cuentan como registro. Solución: lista activa «Etapa del ciclo de vida = Cliente» como exclusión en todas las campañas.
+- **«HubSpot - Lista Dinámica SQLs» (Meta)**: viva, última sincronización 2 dic 2026. Es la semilla de los públicos parecidos de P1 y ACB.
+- **«HubSpot - SQLs lista activa» (Meta)**: sin cambios desde el 23 oct 2026; en Google tamaño 0; en LinkedIn archivada. Revisar sus filtros.
+- **«Acepta propuesta técnica»**: sin sincronizar desde jul 2024 (Meta, Google; vencida en LinkedIn).
+- Listas subidas a mano en Meta (no se actualizan): «SQLs List 17 sep» (2025), «SQLs Lapzo 8 mayo 26», «Clientes lapzo 8 de mayo 26», listas de TaaS (oct 2025).
+- Nota: en Audiencias, «Fuente · Última actualización» es cuando se editaron las reglas de la lista; la fecha útil es «Última sincronización».
+
+## Hallazgos por conjunto de anuncios (nov 2026, primera interacción) · para «Optimización por calidad»
+
+- Producto: 49 registros → 22 contactos (45%); $2,128 por contacto.
+- Más baratos (públicos abiertos): P1 Core Audience $703, ACB Advantage+ $1,423, TaaS Advantage+ $1,771.
+- Caros o nulos: TaaS parecidos a RRHH $4,724 (5 registros → 1 contacto), TaaS parecidos a C-level $4,730 sin contactos, ACB intereses RH 8 registros → 2 contactos.
+- La única venta (Fellows) salió de «LAL&RMKT_SQL - ALL - Static_list_ Mayo_2026», que mezcla remarketing a SQL con públicos parecidos.
+- Acciones propuestas: pausar TaaS C-level, bajar TaaS RRHH, mover dinero a públicos abiertos, separar remarketing de parecidos, medir por contacto real y SQL. Confirmar con más semanas antes de cortar.
