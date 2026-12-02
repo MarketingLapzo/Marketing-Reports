@@ -211,3 +211,11 @@ Gasto 2026 (ene–nov): Google $2,311,869 · Microsoft $282,492 · Búsqueda $2,
 - Fase 1 (semanas 1–6): Meta igual (~$47,000, en 3 frentes 60/25/15) · Google −$20,000 (pausar campañas sin leads; en la semana 23–29 nov dos campañas gastaron $19,941 sin leads) · Microsoft igual (~$24,000) · ~$20,000/mes en reserva.
 - Fase 2 (desde semana 6, si Meta da SQL ≤ $7,000 y la prueba muestra que suma SQL): Meta a $60,000–$70,000 con la reserva, subiendo 20–30% cada 2 semanas. Google ~$183,000 (revisar sus campañas). Microsoft igual.
 - Cuenta: con 5.8 SQL por $100,000, +$20,000 ≈ +1.2 SQL/mes (≈ +3.8 con el costo de oct–nov). Advertencias: el siguiente peso suele rendir menos que el promedio; Meta cierra igual que búsqueda (necesita seguimiento rápido de Ventas y remarketing).
+
+## Siguiente paso: «Aprendizaje limitado» en Meta (pendiente)
+
+- Revisar el estado de aprendizaje de cada conjunto de anuncios de producto (columna «Entrega» en el Administrador de anuncios: «Aprendizaje», «Aprendizaje limitado» o «Activo»).
+- Hipótesis a confirmar: casi todos están en «Aprendizaje limitado», porque cada conjunto recibe ~1.3 registros por semana y Meta pide ~50 para terminar de aprender.
+- Para cada conjunto: estado, desde cuándo, registros de la última semana, presupuesto diario y si hubo cambios recientes (los cambios reinician el aprendizaje).
+- Usarlo como respaldo de la propuesta de pasar de 9 a 5 conjuntos y de enviar a Meta el aviso de «registro calificado» (más volumen que SQL).
+- Agregarlo a la sección de puntos de fuga (punto 5, «Conjuntos que no aprenden») cuando se tenga el dato.
