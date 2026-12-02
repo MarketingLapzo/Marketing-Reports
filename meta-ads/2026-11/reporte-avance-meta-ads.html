@@ -84,6 +84,7 @@
   .chip.ex{background:#FBE9ED;color:var(--up)} .chip.in{background:#E6F5EF;color:var(--down)} .chip.sd{background:var(--lila);color:var(--meta)}
   ul{margin:4px 0 4px 18px;padding:0;font-size:13px}
   li{margin:3px 0}
+  ul.plan>li{margin:8px 0} ul.plan ul{margin:2px 0 0 16px;color:var(--gris)}
   .foot{font-size:11.5px;color:var(--gris);border-top:1px solid var(--borde);padding-top:10px;margin-top:24px}
   @media (max-width:760px){.kpis,.two{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.fa{transform:rotate(90deg)}}
   @media print{.idx{display:none}section{break-inside:avoid}}
@@ -126,13 +127,13 @@
         <div class="kpi"><span>2025 · costo por SQL</span><b>$3,302</b><em>$2,526,278 ÷ 765</em></div>
       </div>
       <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-bottom:0">
-        <div class="kpi hl"><span>2026 · SQL total</span><b>pendiente</b><em>ene–nov, misma fuente que los 765</em></div>
-        <div class="kpi hl"><span>2026 · pipeline total</span><b>pendiente</b><em>misma fuente que los $9.99 M</em></div>
-        <div class="kpi hl"><span>2026 · costo por SQL</span><b>pendiente</b><em>$3,012,987 ÷ SQL de 2026</em></div>
+        <div class="kpi hl"><span>2026 · SQL total</span><b>487</b><em>ene–nov · <i style="font-style:normal;color:var(--up);font-weight:700">▼ −30%</i> vs 697 de ene–nov 2025</em></div>
+        <div class="kpi hl"><span>2026 · pipeline total</span><b>$5.61 M</b><em>ticket $11,514 · <i style="font-style:normal;color:var(--up);font-weight:700">▼ −40%</i> vs $9.30 M de ene–nov 2025</em></div>
+        <div class="kpi hl"><span>2026 · costo por SQL</span><b>$6,187</b><em>$3,012,987 ÷ 487 · <i style="font-style:normal;color:var(--up);font-weight:700">▲ +87%</i> vs $3,302</em></div>
       </div>
     </div>
     </div>
-    <div class="note"><b>Cómo leerla.</b> 2026 incluye todas las campañas (producto, seminario web y vacantes), igual que el total de 2025, que no sabemos si traía campañas que no eran de producto; lo que no es producto en 2026 son solo $2,817 (0.1%). No incluye LinkedIn. De 2025 solo tenemos el total del año, por eso va como línea fija. Los $3,302 por SQL de 2025 dividen toda la inversión entre todos los SQL; los $9,289 son solo Meta, así que no son la misma cuenta. <b>Para cerrar la comparación falta</b> el pipeline y los SQL de 2026 del mismo reporte que los $9.99 M y los 765.</div>
+    <div class="note"><b>Cómo leerla.</b> Inversión: Google + Meta + Microsoft, todas las campañas (lo que no es producto en 2026 son $2,817, 0.1%); no incluye LinkedIn. SQL y pipeline: negocios creados en HubSpot con valor mensual (NMRR) en todos los pipelines menos Customer Success. Con esa regla, 2025 da 753 SQL y $9.98 M, casi igual a los 765 y $9.99 M oficiales, así que 2026 se compara con la misma vara. <b>Lectura:</b> en 2026 invertimos más que en todo 2025, pero llegaron menos SQL y de menor valor; por eso cada SQL cuesta casi el doble. Confirmar con Santiago o Fer antes de presentarlo.</div>
   </section>
 
   <section id="fugas">
@@ -233,12 +234,15 @@
   <section id="sig">
     <div class="sh"><span class="n">8</span><h2>Siguientes pasos</h2></div>
     <div class="card">
-      <ul>
-        <li><b>Revisar «Aprendizaje limitado»</b> de cada conjunto de producto (columna «Entrega» en Meta).</li>
-        <li><b>Preguntas a Fer:</b> 244 o 260 clientes; correos de administradores de cuentas activas; qué pasó con Ixsteam y Atheneo; si cambian la etapa del contacto; qué cuentan como SQL; subcanal de Marketing; tiempo de respuesta.</li>
-        <li><b>Para comparar con 2025:</b> inversión total 2026 de todos los canales y SQL totales 2026 de la misma fuente que los 765.</li>
-        <li><b>Conectar Vitally con HubSpot</b> para que «Cliente activo» se actualice solo.</li>
-        <li><b>Pasar todo a la presentación</b> con un hallazgo y una acción por diapositiva, y el plan de mejora al final.</li>
+      <ul class="plan">
+        <li><b>Darle un papel a cada plataforma</b><ul><li><b>Google, capturar demanda:</b> solo a quien ya busca («LMS», «evaluación 360», «Lapzo»); demos y SQL de alta intención.</li><li><b>Meta, generar y recuperar demanda:</b> solo a quien aún no busca pero encaja (líderes de RH, empresas sin RH para TaaS), lanzamientos de producto y remarketing de quien visitó y no se registró.</li><li><b>Microsoft, complemento de Google:</b> las mismas búsquedas, menor volumen.</li><li>Juntas: Meta siembra y Google cosecha; quien llega por Google y no se registra entra al remarketing de Meta; las mismas exclusiones en las tres.</li></ul></li>
+        <li><b>Apagar lo que no rinde</b><ul><li>Conjuntos de producto sin registros ni SQL en las últimas semanas.</li><li>TaaS C-level: mejor CTR, pero 0 demos y 0 SQL.</li><li>Ubicaciones fuera del feed: WhatsApp, Threads y Audience Network.</li></ul></li>
+        <li><b>Reordenar la estructura</b><ul><li>De 9 conjuntos a ≈5, para que cada uno junte registros y salga de «Aprendizaje limitado».</li><li>Subir la edad mínima: desde 18 años registran, pero no cierran.</li><li>Separar prospección (60%), remarketing (25%) y contenido (15%).</li></ul></li>
+        <li><b>Arreglar exclusiones</b><ul><li>Clientes activos desde Vitally en todas las campañas, TaaS incluida.</li><li>Lista dinámica «Negocios abiertos · Excluir» en prospección.</li><li>Clientes sí pueden ver anuncios de productos adicionales que no tienen.</li></ul></li>
+        <li><b>Que Meta aprenda de lo que funciona</b><ul><li>Avisos de registro calificado y SQL desde HubSpot (Eventos de conversión).</li><li>Lista de clientes activos de Vitally cada mes, como semilla.</li></ul></li>
+        <li><b>Recuperar a quien ya levantó la mano</b><ul><li>Audiencia «Remarketing · demos desaparecidas» con casos de éxito.</li><li>Ventas responde en menos de 1 hora desde el registro, en horario laboral.</li></ul></li>
+        <li><b>Contar igual en todos lados</b><ul><li>Todas las campañas con «7 días clic + 1 día interacción», sin «1 día vista».</li><li>Comparar canales con «primera interacción» (fuente original).</li><li>Medir por contacto real y SQL, no por CTR.</li></ul></li>
+        <li><b>Cuidar la operación</b><ul><li>Revisar el límite de gasto de la cuenta antes de cada mes.</li></ul></li>
       </ul>
     </div>
   </section>
