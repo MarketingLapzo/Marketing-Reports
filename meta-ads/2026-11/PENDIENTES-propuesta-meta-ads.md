@@ -227,3 +227,13 @@ Gasto 2026 (ene–nov): Google $2,311,869 · Microsoft $282,492 · Búsqueda $2,
 - **La exclusión de clientes en Meta está mal por dos lados:** está incompleta (15 contactos para 244 clientes) y además puede excluir a **exclientes** que ya no son clientes y sí se podrían recuperar. La fuente correcta para la lista de clientes activos es Vitally (o una propiedad en HubSpot sincronizada con Vitally).
 - **SQL y negocios en proceso (propuesta, negociación, etc.) no deben ver anuncios directos de venta de producto.** Confirma la lista «Negocios abiertos · Excluir» (~111 contactos de 91 negocios).
 - Por revisar: ¿Vitally se puede conectar con HubSpot para que la propiedad «Cliente activo» se actualice sola?
+
+## Cifras 2025 (de la usuaria, fuente: Vitally / tablero de Ventas)
+
+- Pipeline total 2025: **$9,988,073.09**
+- SQL 2025: **765**
+- Ticket promedio: **$12,925.58** (por confirmar si es mensual, como el NMRR de la lista de SQL activos)
+- Antes dio: 722 leads a $3,499 por lead (≈ $2.53 M de inversión).
+- Cuentas (por confirmar): $2.53 M ÷ 765 SQL ≈ **$3,300 por SQL en 2025, todos los canales juntos** → es casi seguro el «~$4,000» que mencionó Santiago. No es de Meta solo, y no se compara con los $9,364 de Meta en noviembre.
+- 765 × $12,925.58 = $9.89 M (cuadra con el pipeline, diferencia de ~1%).
+- Para comparar 2026 con la misma regla falta: inversión total 2026 de todos los canales (incluye LinkedIn y otros) y SQL totales 2026 de la misma fuente (Vitally / Ventas).
