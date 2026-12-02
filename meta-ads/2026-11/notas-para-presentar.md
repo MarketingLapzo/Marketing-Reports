@@ -30,3 +30,12 @@ Meta y HubSpot cuentan con reglas distintas: Meta solo cuenta un registro si la 
 - Por eso Meta y Google pueden los dos contar el mismo registro como suyo.
 
 **Solución:** una sola regla para todos los canales, «primera interacción» (fuente original). En HubSpot, comparar canales con esa vista; en el reporte por canal, cada SQL en un solo canal; en Meta, quitar «1-day view» de TaaS para que todas las campañas cuenten igual.
+
+## «Mejoró la calidad, no el precio»
+
+- Costo por contacto real casi igual todo el año: Q1 $1,511 · Q2 $1,365 · Q3 $1,355 · Q4 $1,581.
+- % de contactos que llega a SQL: Q1 1% · Q2 1% · Q3 6% · Q4 17%.
+- Costo por SQL = costo por contacto ÷ % que llega a SQL → Q1 $1,511 ÷ 1.4% ≈ $110,304; Q4 $1,581 ÷ 17% ≈ $9,289 (−92%).
+- Ejemplo: el anzuelo cuesta lo mismo, pero ahora sacas peces que sí sirven.
+- La mejora llegó **con las fugas todavía abiertas** (exclusiones mal armadas, sin aviso de SQL a Meta, conjuntos que no aprenden, TaaS sin demos). Corregirlas debería subir más la calidad.
+- No se puede asegurar la causa: coincide con AI Course Builder y TaaS (fin de octubre), cambios de audiencias en P1 y quizá mejor seguimiento de Ventas. Números chicos (1, 1, 5 y 8 SQL).
