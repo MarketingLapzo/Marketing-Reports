@@ -10,6 +10,13 @@
         --meta:#7D4DE5;--google:#1F6FA8;--ms:#7EB6D9;--lila:#EBECFE}
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tinta:#F2F0F8;--gris:#B9B4CC;--gris2:#8F89A6;--borde:#332B47;--grid:#2A2340;--fondo:#17111F;--meta:#A88BF0;--google:#5AA3D6;--ms:#5E8FAF;--lila:#2A2340}}
   :root[data-theme="dark"]{--tinta:#F2F0F8;--gris:#B9B4CC;--gris2:#8F89A6;--borde:#332B47;--grid:#2A2340;--fondo:#17111F;--meta:#A88BF0;--google:#5AA3D6;--ms:#5E8FAF;--lila:#2A2340}
+  :root{--up:#D93A5B;--down:#019B63;--mcell:#EAF2FB}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--mcell:#1B2A3A}}
+  :root[data-theme="dark"]{--mcell:#1B2A3A}
+  th.mh{background:var(--mcell);color:var(--google)}
+  td.mc{background:var(--mcell)}
+  .tot{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin:4px 0 8px}
+  .badge{font-size:11.5px;font-weight:800}
   *{box-sizing:border-box}
   body{margin:0;font-family:Poppins,Arial,sans-serif;background:var(--fondo);color:var(--tinta)}
   .page{max-width:1040px;margin:0 auto;padding:28px 16px 40px}
@@ -51,13 +58,20 @@
 <div class="page">
   <div class="tag">Meta, Google y Microsoft · 2026</div>
   <h1>Costo por SQL por canal, enero a noviembre</h1>
-  <div class="sub">Meta = campañas de producto (sin seminario web). Búsqueda = Google + Microsoft: HubSpot los junta en «búsqueda pagada» y sus SQL no se pueden separar.</div>
+  <div class="sub"><b>Meta se mide solo con campañas de producto</b> (P1, AI Course Builder, TaaS y las campañas de producto de cada mes; sin seminario web ni reclutamiento). Búsqueda = Google + Microsoft: HubSpot los junta en «búsqueda pagada» y sus SQL no se pueden separar.</div>
 
+  <div class="card" id="c0">
+    <h2>Meta (producto) · cómo subió y bajó el costo por SQL</h2>
+    <div class="ds">Debajo de cada mes: cambio contra el mes anterior con SQL. <span style="color:var(--up);font-weight:700">▲ rojo = más caro</span> · <span style="color:var(--down);font-weight:700">▼ verde = más barato</span> · un hueco = mes sin SQL.</div>
+    <div class="chart"></div><div class="tip"></div>
+  </div>
+
+  <div class="tot">Total enero a noviembre</div>
   <div class="kpis">
-    <div class="kpi"><span><i class="dot" style="background:var(--meta)"></i>Meta · costo por SQL</span><b>$17,330</b><em>24 SQL · ene–nov</em></div>
-    <div class="kpi"><span><i class="dot" style="background:var(--google)"></i>Búsqueda · costo por SQL</span><b>$32,839</b><em>79 SQL · ene–nov</em></div>
+    <div class="kpi"><span><i class="dot" style="background:var(--meta)"></i>Meta (producto) · costo por SQL</span><b>$17,330</b><em>24 SQL · $415,909 invertidos · ene–nov</em></div>
+    <div class="kpi"><span><i class="dot" style="background:var(--google)"></i>Búsqueda · costo por SQL</span><b>$32,839</b><em>79 SQL · $2,594,261 invertidos · ene–nov</em></div>
     <div class="kpi"><span>Mejor mes de Meta</span><b>$2,749</b><em>octubre · 10 SQL</em></div>
-    <div class="kpi"><span>Gasto en búsqueda</span><b>86%</b><em>$2.59 M de $3.01 M en anuncios</em></div>
+    <div class="kpi"><span>Inversión en búsqueda</span><b>86%</b><em>$2.59 M de $3.01 M en anuncios</em></div>
   </div>
 
   <div class="msg"><b>Meta da SQL más baratos que búsqueda desde septiembre</b>; búsqueda da más volumen (79 contra 24 SQL) y más ventas (27 contra 4). Por venta, los dos cuestan parecido: ~$96,000 búsqueda y ~$104,000 Meta.</div>
@@ -71,7 +85,7 @@
 
   <div class="two">
     <div class="card" id="c2">
-      <h2>Gasto mensual por plataforma</h2>
+      <h2>Inversión mensual por plataforma</h2>
       <div class="ds">Pesos mexicanos</div>
       <div class="leg"><span><i style="border-color:var(--meta)"></i>Meta</span><span><i style="border-color:var(--google)"></i>Google</span><span><i class="d" style="border-color:var(--ms)"></i>Microsoft</span></div>
       <div class="chart"></div><div class="tip"></div>
@@ -87,10 +101,10 @@
   <div class="card">
     <h2>Tabla de datos</h2>
     <table>
-      <thead><tr><th>Mes</th><th>Meta gasto</th><th>Meta SQL</th><th>Meta costo</th><th>Google gasto</th><th>Microsoft gasto</th><th>Búsqueda SQL</th><th>Búsqueda costo</th></tr></thead>
+      <thead><tr><th>Mes</th><th class="mh">Meta inversión (producto)</th><th class="mh">Meta SQL</th><th class="mh">Meta costo por SQL</th><th>Google inversión</th><th>Microsoft inversión</th><th>Búsqueda SQL</th><th>Búsqueda costo por SQL</th></tr></thead>
       <tbody id="tb"></tbody>
     </table>
-    <div class="note">Fuentes: Meta Ads, Google Ads y Microsoft Ads (gasto), HubSpot (SQL), consultados el 2 dic 2026. «SQL o más» = lead calificado, validación, hot deal, propuesta, negociación, pendiente de aprobación o ganado (sin negocios «Passdown» de Customer Success). Incluye negocios de contactos de cualquier antigüedad. Números chicos: un negocio mueve mucho el costo. «Redes pagadas» puede incluir algo de LinkedIn. Ventas ganadas ene–nov: búsqueda 27, Meta 4 (Tim Hortons, Gustinos, Prosesa, Fellows).</div>
+    <div class="note">Fuentes: Meta Ads, Google Ads y Microsoft Ads (inversión), HubSpot (SQL), consultados el 2 dic 2026. «SQL o más» = lead calificado, validación, hot deal, propuesta, negociación, pendiente de aprobación o ganado (sin negocios «Passdown» de Customer Success). Incluye negocios de contactos de cualquier antigüedad. Números chicos: un negocio mueve mucho el costo. «Redes pagadas» puede incluir algo de LinkedIn. Ventas ganadas ene–nov: búsqueda 27, Meta 4 (Tim Hortons, Gustinos, Prosesa, Fellows).</div>
   </div>
 </div>
 <script>
@@ -146,7 +160,29 @@ function chart(id,series,opt){
   });
   svg.querySelector('.hit').addEventListener('mouseleave',()=>{tip.style.opacity=0;xh.setAttribute('opacity',0)});
 }
+
+function badges(){
+  const card=document.getElementById('c0'); const svg=card.querySelector('svg'); if(!svg) return;
+  const W=960,H=320,P={l:56,r:70,t:14,b:28},iw=W-P.l-P.r,ih=H-P.t-P.b,max=50000;
+  const x=i=>P.l+iw*i/(M.length-1), y=v=>P.t+ih*(1-Math.min(v,max)/max);
+  let prev=null, g='';
+  metaC.forEach((v,i)=>{
+    if(v==null){g+=`<text x="${x(i)}" y="${P.t+ih-6}" text-anchor="middle" class="badge" fill="${css('--gris2')}">sin SQL</text>`;return}
+    if(prev!=null){
+      const pc=Math.round((v-metaC[prev])/metaC[prev]*100), up=pc>0;
+      const col=css(up?'--up':'--down'), txt=(up?'▲ +':'▼ ')+pc+'%'+(prev!==i-1?' vs '+M[prev].toLowerCase():'');
+      const bw=txt.length*6.6+12, by=H+4;
+      g+=`<rect x="${x(i)-bw/2}" y="${by}" width="${bw}" height="20" rx="10" fill="${col}"/><text x="${x(i)}" y="${by+14}" text-anchor="middle" class="badge" fill="#fff">${txt}</text>`;
+    }
+    g+=`<text x="${x(i)}" y="${y(v)-12}" text-anchor="middle" class="lbl" fill="${css('--tinta')}">${f(v)}</text>`;
+    prev=i;
+  });
+  svg.setAttribute('viewBox','0 0 960 '+(H+30));
+  svg.insertAdjacentHTML('beforeend',g);
+}
 function draw(){
+  chart('c0',[{n:'Meta',v:metaC,c:'--meta',w:3.5,r:6}],{h:320,max:50000,ticks:[0,10000,20000,30000,40000,50000],aria:'Costo por SQL de Meta mes a mes con cambios',tipf:(se,i)=>`${f(metaC[i])} (${metaS[i]} SQL · $${metaG[i].toLocaleString('en-US')} invertidos)`});
+  badges();
   chart('c1',[
     {n:'Búsqueda',v:busC,c:'--google',w:2,r:4,labels:[0,10],lo:-12},
     {n:'Meta',v:metaC,c:'--meta',w:3.5,r:5.5,labels:[[9,-14],[10,18]]},
@@ -156,14 +192,14 @@ function draw(){
     {n:'Microsoft',v:ms,c:'--ms',w:1.5,r:3,dash:true},
     {n:'Google',v:goog,c:'--google',w:2,r:3.5},
     {n:'Meta',v:metaG,c:'--meta',w:3.5,r:5},
-  ],{w:470,h:300,rl:72,max:300000,ticks:[0,100000,200000,300000],aria:'Gasto mensual por plataforma'});
+  ],{w:470,h:300,rl:72,max:300000,ticks:[0,100000,200000,300000],aria:'Inversión mensual por plataforma'});
   chart('c3',[
     {n:'Búsqueda',v:busA,c:'--google',w:2,r:4,labels:[10],lo:-12},
     {n:'Meta',v:metaA,c:'--meta',w:3.5,r:5.5,labels:[9],lo:18},
   ],{w:470,h:300,rl:72,idx:[5,6,7,8,9,10],max:30000,ticks:[0,10000,20000,30000],aria:'Costo por SQL desde junio'});
 }
-document.getElementById('tb').innerHTML=M.map((m,i)=>`<tr><td>${m}</td><td>$${metaG[i].toLocaleString('en-US')}</td><td>${metaS[i]}</td><td class="m">${f(metaC[i])}</td><td>$${goog[i].toLocaleString('en-US')}</td><td>$${ms[i].toLocaleString('en-US')}</td><td>${busS[i]}</td><td class="m">${f(busC[i])}</td></tr>`).join('')
- +`<tr><td><b>Ene–nov</b></td><td><b>$415,909</b></td><td><b>24</b></td><td class="m">$17,330</td><td><b>$2,311,869</b></td><td><b>$282,492</b></td><td><b>79</b></td><td class="m">$32,839</td></tr>`;
+document.getElementById('tb').innerHTML=M.map((m,i)=>`<tr><td>${m}</td><td class="mc">$${metaG[i].toLocaleString('en-US')}</td><td class="mc">${metaS[i]}</td><td class="m mc">${f(metaC[i])}</td><td>$${goog[i].toLocaleString('en-US')}</td><td>$${ms[i].toLocaleString('en-US')}</td><td>${busS[i]}</td><td class="m">${f(busC[i])}</td></tr>`).join('')
+ +`<tr><td><b>Ene–nov</b></td><td class="mc"><b>$415,909</b></td><td class="mc"><b>24</b></td><td class="m mc">$17,330</td><td><b>$2,311,869</b></td><td><b>$282,492</b></td><td><b>79</b></td><td class="m">$32,839</td></tr>`;
 draw();
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 </script>
