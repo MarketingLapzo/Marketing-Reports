@@ -44,6 +44,9 @@
   .qc b{display:block;font-size:20px;font-weight:800;line-height:1.15}
   .qc em{display:block;font-style:normal;font-size:11px;color:var(--gris)}
   .qc.win b{color:var(--down)}
+  .ar{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px;margin:3px 0 4px;white-space:nowrap}
+  .ar.g{background:#E6F5EF;color:var(--down)} .ar.r{background:var(--up);color:#fff} .ar.n{background:var(--grid);color:var(--gris)}
+  .qc em.pc{color:var(--tinta);font-weight:600}
   .qmr{display:grid;grid-template-columns:96px repeat(6,1fr);font-size:12px;border-top:1px solid var(--borde);font-variant-numeric:tabular-nums}
   .qmr>div{padding:6px 10px;border-left:1px solid var(--borde)} .qmr>div:first-child{border-left:none;color:var(--gris);padding-left:16px} .qmr .cv{color:var(--gris)}
   .qm{width:100%;border-collapse:collapse;font-size:12px;background:var(--fondo)}
@@ -127,7 +130,7 @@
 
   <div class="card" id="emb">
     <h2>Meta (producto) · del dinero a la venta, por trimestre</h2>
-    <div class="ds">Contactos nuevos que llegaron por Meta en cada periodo y hasta dónde llegaron sus negocios. Da clic en un trimestre para ver sus meses.</div>
+    <div class="ds">Contactos nuevos que llegaron por Meta en cada periodo y hasta dónde llegaron sus negocios. Da clic en un trimestre para ver sus meses. Flechas: cambio contra el trimestre anterior (<span style="color:var(--down);font-weight:700">▲ verde = más</span>, <span style="color:var(--up);font-weight:700">▼ rojo = menos</span>; la inversión va en gris). Oct–nov tiene 2 meses, así que se compara por promedio mensual.</div>
     <div id="embq"></div>
     <div class="note">Inversión y registros: Meta Ads (solo campañas de producto). Contactos reales: contactos nuevos de redes sociales pagadas en HubSpot (sin seminario web). Demos, SQL y ventas: negocios de esos contactos que llegaron a esa etapa (demo incluye «no show / reagendar»). En enero–abril HubSpot registra más contactos que Meta registros: parte llegó por formularios que el píxel no contó. Esta vista solo cuenta lo que trajo cada periodo: no incluye SQL o ventas de contactos que llegaron antes (por ejemplo Tim Hortons y Prosesa, que llegaron en 2025), por eso suma 15 SQL y 2 ventas, y no 24 y 4.</div>
   </div>
@@ -304,17 +307,32 @@ function embudo(){
   const cu=(inv,n)=>n?money(inv/n)+' c/u':'—';
   const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
   let h='';
+  const keys=['inv','reg','con','dem','sql','ven'];
+  const avg=(key,a,b)=>sum(key,a,b)/(b-a);
+  const arrow=(key,k)=>{
+    if(k===0) return '';
+    const [,a,b]=Q[k],[,pa,pb]=Q[k-1];
+    const same=(b-a)===(pb-pa);
+    const cur=same?sum(key,a,b):avg(key,a,b), prv=same?sum(key,pa,pb):avg(key,pa,pb);
+    if(!prv&&!cur) return '<i class="ar n">= sin cambio</i>';
+    const d=cur-prv, pc=prv?Math.round(d/prv*100):null;
+    const up=d>0, cls=key==='inv'?'n':(up?'g':'r');
+    const num=key==='inv'?money(Math.abs(d)):(Math.abs(d)%1?Math.abs(d).toFixed(1):Math.abs(d));
+    const pctTxt=pc===null?'':` (${up?'+':'−'}${Math.abs(pc)}%)`;
+    if(d===0||(pc!==null&&pc===0)) return '<i class="ar n">= igual</i>';
+    return `<i class="ar ${cls}">${up?'▲ +':'▼ −'}${num}${same?'':'/mes'}${pctTxt}</i>`;
+  };
   Q.forEach(([q,a,b],k)=>{
     const inv=sum('inv',a,b),reg=sum('reg',a,b),con=sum('con',a,b),dem=sum('dem',a,b),sq=sum('sql',a,b),ven=sum('ven',a,b);
     const vn=EMB.vnom.slice(a,b).filter(Boolean).join(', ');
     h+=`<details class="qrow"${k===3?' open':''}><summary>
-      <div class="qh"><b>${q}</b><span>▸ ver meses</span></div>
-      <div class="qc"><span>Inversión</span><b>${money(inv)}</b><em>&nbsp;</em></div>
-      <div class="qc"><span>Registros (Meta)</span><b>${reg}</b><em>${cu(inv,reg)}</em></div>
-      <div class="qc"><span>Contactos reales</span><b>${con}</b><em>${cu(inv,con)}</em></div>
-      <div class="qc"><span>Demos</span><b>${dem}</b><em>${cu(inv,dem)} · ${pct(dem,con)} de contactos</em></div>
-      <div class="qc"><span>SQL</span><b>${sq}</b><em>${cu(inv,sq)} · ${pct(sq,con)} de contactos</em></div>
-      <div class="qc${ven?' win':''}"><span>Ventas</span><b>${ven}</b><em>${vn||'—'}</em></div>
+      <div class="qh"><b>${q}</b><span>${b-a} meses</span><span>▸ ver meses</span></div>
+      <div class="qc"><span>Inversión</span><b>${money(inv)}</b>${arrow('inv',k)}</div>
+      <div class="qc"><span>Registros (Meta)</span><b>${reg}</b>${arrow('reg',k)}<em>${cu(inv,reg)}</em></div>
+      <div class="qc"><span>Contactos reales</span><b>${con}</b>${arrow('con',k)}<em class="pc">${pct(con,reg)} de los registros</em><em>${cu(inv,con)}</em></div>
+      <div class="qc"><span>Demos</span><b>${dem}</b>${arrow('dem',k)}<em class="pc">${pct(dem,con)} de los contactos</em><em>${cu(inv,dem)}</em></div>
+      <div class="qc"><span>SQL</span><b>${sq}</b>${arrow('sql',k)}<em class="pc">${pct(sq,con)} de los contactos</em><em>${cu(inv,sq)}</em></div>
+      <div class="qc${ven?' win':''}"><span>Ventas</span><b>${ven}</b>${arrow('ven',k)}<em>${vn||'—'}</em></div>
     </summary>`;
     for(let i=a;i<b;i++){
       h+=`<div class="qmr"><div>${EMB.meses[i]}</div><div>${money(EMB.inv[i])}</div><div>${EMB.reg[i]} <span class="cv">· ${cu(EMB.inv[i],EMB.reg[i])}</span></div><div>${EMB.con[i]} <span class="cv">· ${cu(EMB.inv[i],EMB.con[i])}</span></div><div>${EMB.dem[i]} <span class="cv">· ${cu(EMB.inv[i],EMB.dem[i])}</span></div><div>${EMB.sql[i]} <span class="cv">· ${cu(EMB.inv[i],EMB.sql[i])}</span></div><div>${EMB.ven[i]}${EMB.vnom[i]?' · '+EMB.vnom[i]:''}</div></div>`;
