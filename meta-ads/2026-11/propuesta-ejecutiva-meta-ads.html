@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta Meta Ads Lapzo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tinta:#211435; --texto:#262338; --gris:#4E4B66; --gris2:#666983;
+    --violeta:#7D4DE5; --lila:#EBECFE; --lila2:#C7A4FF;
+    --borde:#D9DBE9; --fondo:#FFFFFF; --lienzo:#F7F8F9;
+    --verde:#019B63; --rojo:#D93A5B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--lienzo);color:var(--texto);font-family:'Poppins',system-ui,sans-serif}
+  body{padding:32px 16px 64px}
+  .deck{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+  .slide{background:var(--fondo);border:1px solid var(--borde);border-radius:20px;
+    aspect-ratio:16/9;padding:44px 56px 36px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .slide::before{content:"";position:absolute;left:56px;top:0;width:120px;height:6px;border-radius:0 0 3px 3px;background:var(--violeta)}
+  .tag{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--violeta);margin-bottom:8px}
+  h1{font-size:32px;line-height:1.15;font-weight:800;color:var(--tinta);letter-spacing:-.02em;margin-bottom:20px;max-width:1060px}
+  .num{position:absolute;right:56px;top:36px;font-size:14px;font-weight:600;color:var(--gris2)}
+  .foot{margin-top:auto;padding-top:12px;font-size:11.5px;color:var(--gris2);border-top:1px solid var(--borde);line-height:1.4}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;flex:1;min-height:0}
+  .grid4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;flex:1;min-height:0}
+  .card{background:var(--fondo);border:1.5px solid var(--borde);border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;gap:10px;min-height:0}
+  .card.lila{background:var(--lila);border-color:var(--lila)}
+  .card.tinta{background:var(--tinta);border-color:var(--tinta);color:#fff}
+  .card h3{font-size:17px;font-weight:700;color:var(--tinta);line-height:1.25}
+  .card.tinta h3{color:#fff}
+  .big{font-size:40px;font-weight:800;color:var(--violeta);line-height:1;letter-spacing:-.02em}
+  .card.tinta .big{color:var(--lila2)}
+  .small{font-size:13px;color:var(--gris);line-height:1.45}
+  .card.tinta .small{color:#D9DBE9}
+  .dha{display:grid;grid-template-columns:84px 1fr;row-gap:6px;column-gap:10px;font-size:13.5px;line-height:1.4;color:var(--texto)}
+  .dha dt{font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+  .dha dt.d{color:var(--gris2)} .dha dt.h{color:var(--violeta)} .dha dt.a{color:var(--verde)}
+  .dha dd b{color:var(--tinta)}
+  .card.tinta .dha{color:#fff} .card.tinta .dha dd b{color:#fff}
+  .card.tinta .dha dt.d,.card.tinta .dha dt.h{color:var(--lila2)} .card.tinta .dha dt.a{color:#01DA8C}
+  .bars{display:flex;flex-direction:column;gap:9px}
+  .bar{height:24px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+  .bar.meta{background:var(--violeta)} .bar.google{background:var(--tinta)} .bar.lila{background:var(--lila2);color:var(--tinta)}
+  .up{color:var(--rojo);font-weight:700}
+  /* diapositiva 1 */
+  .ctx{display:grid;grid-template-columns:210px repeat(3,1fr);gap:14px;align-items:center;border:1.5px solid var(--borde);border-radius:14px;padding:12px 18px;margin-bottom:16px}
+  .ctx .t{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris2);line-height:1.35}
+  .ctx .c{font-size:12.5px;color:var(--gris);line-height:1.35}
+  .ctx .c b{font-size:17px;color:var(--violeta);font-weight:800;display:block}
+  .ctx .c s{color:var(--gris2);text-decoration:none}
+  .split{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;flex:1;min-height:0}
+  .mt{width:100%;border-collapse:collapse;font-size:14px}
+  .mt th{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris2);text-align:right;padding:6px 8px;border-bottom:1.5px solid var(--borde)}
+  .mt th:first-child,.mt td:first-child{text-align:left}
+  .mt td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--borde);color:var(--texto);font-weight:600}
+  .mt td:first-child{font-weight:500;color:var(--gris)}
+  .mt .hl{color:var(--violeta);font-weight:800;font-size:16px}
+  .ct{font-size:12.5px}
+  .ct th{font-size:10.5px;letter-spacing:.03em;text-transform:none}
+  .ct td{padding:4px 6px}
+  .split .card{gap:8px;padding:16px 20px}
+  .ct .grp td{background:var(--lila);color:var(--violeta);font-weight:700;font-size:11.5px;text-align:left;letter-spacing:.02em}
+  .ct .sub td{color:var(--tinta);font-weight:800}
+  .mix{display:flex;flex-direction:column;gap:6px}
+  .mixrow{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:10px;font-size:12px;color:var(--gris)}
+  .mixbar{display:flex;height:14px;border-radius:7px;overflow:hidden}
+  .mixbar i{display:block;height:100%}
+  .mixleg{display:flex;gap:16px;font-size:12px;color:var(--gris);padding-left:90px}
+  .mixleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+  .months{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;align-items:stretch;margin-bottom:10px}
+  .mtitle{grid-column:1 / -1;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris2)}
+  .mcell{border:1.5px solid var(--borde);border-radius:12px;padding:8px 16px}
+  .mcell>span{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris2);margin-bottom:4px}
+  .mrow{display:grid;grid-template-columns:1.25fr .9fr 1fr;gap:8px}
+  .mrow b{display:block;font-size:24px;font-weight:800;color:var(--tinta);line-height:1.1;white-space:nowrap}
+  .mrow em{font-style:normal;font-size:12px;color:var(--gris);white-space:nowrap}
+  .mcell.hl{border:2px solid var(--violeta);background:#fff} .mcell.hl b{color:var(--violeta)}
+  .mcell.hl>span{display:inline-block;background:var(--lila);color:var(--violeta);padding:0 8px;border-radius:6px;margin:0 0 0 -8px}
+  .mcell.hl{padding:7px 15px}
+  .share{display:flex;flex-shrink:0;gap:3px;height:36px;border-radius:8px;overflow:hidden;margin-bottom:12px}
+  .share div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+  .sp{background:var(--violeta)} .sw{background:var(--verde)}
+  .rowc{display:grid;grid-template-columns:1.25fr .8fr 70px 1.25fr;align-items:center;gap:14px;border:1.5px solid var(--borde);border-left:6px solid var(--violeta);border-radius:14px;padding:7px 14px 7px 20px;margin-bottom:8px}
+  .rowc.web{border-left-color:var(--verde)}
+  .rname b{display:block;font-size:20px;font-weight:700;color:var(--tinta)}
+  .rname span{font-size:13px;color:var(--gris)} .rname strong{color:var(--tinta)}
+  .rinv span,.rres span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gris2)}
+  .rinv b{font-size:32px;font-weight:800;color:var(--tinta);line-height:1.1}
+  .rarr{font-size:34px;font-weight:800;color:var(--violeta);text-align:center}
+  .web .rarr{color:var(--verde)}
+  .rres{border-radius:12px;padding:8px 16px;background:var(--lila)}
+  .web .rres{background:#E3F4EC}
+  .rres b{display:block;font-size:32px;font-weight:800;color:var(--violeta);line-height:1.1}
+  .web .rres b{color:var(--tinta)}
+  .rres em{font-style:normal;font-size:13px;color:var(--gris)} .rres strong{color:var(--tinta)}
+  .slow{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:center;background:var(--tinta);color:#fff;border-radius:14px;padding:12px 20px}
+  .sbig{font-size:30px;font-weight:800;line-height:1.1;color:#fff}
+  .sbig small{font-size:13px;font-weight:600;color:var(--lila2)} .sbig i{font-style:normal;font-size:15px;color:var(--lila2);margin:0 4px}
+  .slow .dha{color:#fff} .slow .dha dd b{color:#fff} .slow .dha dt.h{color:var(--lila2)} .slow .dha dt.a{color:#01DA8C}
+  .mrow small{display:block;font-size:12.5px;font-weight:800;margin-top:2px}
+  .vu{color:var(--verde)} .vd{color:var(--rojo)}
+  .vb{font-size:10.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--gris2);margin-left:4px}
+  .slow .nota{font-size:12px;color:#B9B4CC}
+  .fun{display:grid;grid-template-columns:repeat(6,1fr);gap:0;flex-shrink:0}
+  .fstep{position:relative;background:var(--lila);padding:11px 14px 11px 24px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);margin-right:-8px}
+  .fstep:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding-left:16px;border-radius:10px 0 0 10px}
+  .fstep:nth-child(2){background:#DCD6FC} .fstep:nth-child(3){background:#CDBFFB} .fstep:nth-child(4){background:#B79CF7} .fstep:nth-child(5){background:#9F7AF0}
+  .fstep:nth-child(4) span,.fstep:nth-child(5) span,.fstep:nth-child(4) em,.fstep:nth-child(5) em{color:var(--tinta)}
+  .fstep.win{background:var(--verde);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,14px 50%);border-radius:0 10px 10px 0;margin-right:0}
+  .fstep span{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris2);line-height:1.25;margin-bottom:4px}
+  .fstep b{display:block;font-size:32px;font-weight:800;color:var(--tinta);line-height:1.1}
+  .fstep em{font-style:normal;font-size:12px;color:var(--gris)}
+  .fstep.win span,.fstep.win b,.fstep.win em{color:#fff}
+  .funnote{font-size:13px;color:var(--gris);margin:8px 0 14px}
+  .funnote b{color:var(--tinta)}
+  .ctxr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:10px;flex-shrink:0}
+  .ctxr div{display:flex;align-items:center;gap:12px;border:1.5px solid var(--borde);border-radius:12px;padding:8px 16px}
+  .ctxr b{font-size:30px;font-weight:800;color:var(--violeta)}
+  .ctxr span{font-size:12px;color:var(--gris);line-height:1.3}
+  .vu{color:var(--verde)} .vd{color:var(--rojo)} .vg{color:var(--gris2)}
+  .mrow small{display:block;font-size:12.5px;font-weight:800;margin-top:2px}
+  .vb{font-size:10.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--gris2);margin-left:4px}
+  .attr{display:grid;grid-template-columns:110px 1fr 250px;gap:16px;align-items:center;margin:10px 0 12px;flex-shrink:0}
+  .attn b{display:block;font-size:32px;font-weight:800;color:var(--tinta);line-height:1}
+  .attn span{display:block;font-size:11.5px;color:var(--gris);line-height:1.25;margin-top:4px}
+  .attbar{display:flex;height:24px;border-radius:6px;overflow:hidden;gap:2px;margin-bottom:5px}
+  .attbar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;color:#fff}
+  .attbar i.nolink{background:repeating-linear-gradient(45deg,#E4E4EC,#E4E4EC 6px,#F1F1F6 6px,#F1F1F6 12px);color:var(--gris)}
+  .attleg{font-size:12px;color:var(--gris);line-height:1.35} .attleg b{color:var(--violeta)} .attleg.g b{color:var(--gris)}
+  .atts{background:var(--tinta);color:#fff;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.35}
+  .atts span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#01DA8C}
+  .circ{display:grid;display:block;margin:12px 0 14px;flex-shrink:0;border:1.5px solid var(--borde);border-radius:14px;padding:8px 16px 10px}
+  .ctit{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris2)}
+  .chd{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--violeta);margin-bottom:6px}
+  .cbig{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+  .cbig b{font-size:30px;font-weight:800;color:var(--tinta);line-height:1}
+  .cbig span{font-size:12px;color:var(--gris)}
+  .cout{border-left:1.5px solid var(--borde);padding-left:18px}
+  .crow{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:3px 0;font-size:14px;color:var(--texto)}
+  .crow i{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:12px;font-weight:800;color:#fff}
+  .crow i.ok{background:var(--verde)} .crow i.no{background:var(--rojo)}
+  .crow b{font-size:15px;font-weight:800;text-align:right} .crow b em{font-style:normal;font-size:11.5px;font-weight:500;color:var(--gris);margin-left:4px}
+  .crow b.cg{color:var(--tinta)} .crow b.cr0{color:var(--rojo)}
+  .circ .atts{display:flex;flex-direction:column;justify-content:center;font-size:13.5px}
+  .circ .atts b{color:#fff}
+  .cgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;column-gap:18px;row-gap:2px;align-items:center}
+  .ch2{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--violeta);padding-bottom:4px;border-bottom:1.5px solid var(--borde)}
+  .cl{font-size:14.5px;color:var(--texto);padding:5px 0}
+  .cv{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:var(--tinta)}
+  .cv.r{color:var(--rojo)} .cv.mut{color:var(--gris2);font-weight:500}
+  .cv em{font-style:normal;font-size:12px;font-weight:500;color:var(--gris)}
+  .cv i{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:12px;font-weight:800;color:#fff;flex-shrink:0}
+  .cv i.ok{background:var(--verde)} .cv i.no{background:var(--rojo)}
+  .ftab{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;flex-shrink:0;margin:6px 0 4px}
+  .ftab>div{padding:6px 14px;border-bottom:1px solid var(--borde);display:flex;align-items:center;gap:8px}
+  .fh{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gris2);border-bottom:1.5px solid var(--borde)!important}
+  .fh.hlc{color:var(--violeta)}
+  .fl{font-size:14.5px;color:var(--texto)}
+  .fc{font-size:20px;font-weight:800;color:var(--tinta)}
+  .fc em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--gris)}
+  .fc em.vd{color:var(--rojo)} .fc.mut{color:var(--gris2)}
+  .hlc{background:var(--lila)} .fc.win{color:var(--verde)} .fc.win em{color:var(--tinta)}
+  .v1{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;margin:8px 0 14px;flex:1;min-height:0}
+  .vbox{border:1.5px solid var(--borde);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;min-height:0}
+  .vt{font-size:18px;font-weight:800;color:var(--tinta)}
+  .vsub{font-size:12px;color:var(--gris);margin:2px 0 10px}
+  .vchart{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;min-height:0}
+  .vcol{display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+  .vval{font-size:24px;font-weight:800;color:var(--tinta);line-height:1.1;margin-bottom:5px}
+  .vval small{display:block;font-size:11.5px;font-weight:800}
+  .vbar{background:var(--lila2);border-radius:8px 8px 0 0;flex:0 0 auto}
+  .vcol.hl .vbar{background:var(--violeta)} .vcol.hl .vval{color:var(--violeta)}
+  .vmes{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gris2);border-top:2px solid var(--tinta);padding-top:6px}
+  .vcol.hl .vmes{color:var(--violeta)}
+  .vmeta{font-size:11.5px;color:var(--gris);line-height:1.45;margin-top:2px} .vmeta b{color:var(--tinta)} .vmeta b.gw{color:var(--verde)}
+  .loop{display:grid;grid-template-columns:120px 1fr 200px;align-items:center;gap:6px;margin-top:8px}
+  .node{border-radius:12px;padding:14px;text-align:center}
+  .node span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .node b{display:block;font-size:19px;font-weight:800}
+  .node em{display:block;font-style:normal;font-size:11.5px;margin-top:2px}
+  .node.meta{background:var(--tinta);color:#fff} .node.meta span{color:var(--lila2)}
+  .node.hs{background:var(--lila);color:var(--tinta)} .node.hs span{color:var(--violeta)} .node.hs em{color:var(--gris)}
+  .arr{text-align:center}
+  .arrl{font-size:15px;font-weight:800;color:var(--tinta)} .arrl.s{font-size:11px;font-weight:600;color:var(--gris);margin-top:4px}
+  .line{height:3px;background:var(--tinta);position:relative;margin:4px 10px 0}
+  .line.r:after{content:"";position:absolute;right:-2px;top:-5px;border-left:10px solid var(--tinta);border-top:6.5px solid transparent;border-bottom:6.5px solid transparent}
+  .back{margin-top:0;padding-top:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .backh{width:100%;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gris2)}
+  .backh .la{font-style:normal;color:var(--rojo);margin-right:4px}
+  .chip{display:flex;align-items:center;gap:7px;border-radius:999px;padding:6px 12px 6px 6px;font-size:13px;color:var(--texto)}
+  .chip i{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:12px;font-weight:800;color:#fff}
+  .chip.ok{background:#E6F5EF} .chip.ok i{background:var(--verde)}
+  .chip.no{background:#FBE9ED} .chip.no i{background:var(--rojo)} .chip.no b{color:var(--rojo)}
+  .chip b{font-weight:800;color:var(--tinta)}
+  .vr .loop{margin-top:auto}
+  .vr .back{margin-bottom:auto}
+  .retl{position:relative;margin:14px 60px 12px 60px;height:34px}
+  .rline{position:absolute;left:0;right:0;top:0;height:28px;border:2.5px dashed var(--rojo);border-top:none;border-radius:0 0 14px 14px}
+  .rline:before{content:"";position:absolute;left:-8.5px;top:-10px;border-bottom:11px solid var(--rojo);border-left:7px solid transparent;border-right:7px solid transparent}
+  .rlab{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:#fff;padding:0 10px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--rojo);white-space:nowrap}
+  .gnote{width:100%;font-size:12px;color:var(--gris);margin-top:2px}
+  .mfun{display:flex;flex-direction:column;gap:10px;margin:4px 0 14px;flex-shrink:0}
+  .mrowf{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center;border:1.5px solid var(--borde);border-radius:14px;padding:7px 10px 7px 16px}
+  .mrowf.hl{border-color:var(--violeta)}
+  .mlab b{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta)}
+  .mlab span{display:block;font-size:11px;color:var(--gris2);margin-top:2px}
+  .mrowf.hl .mlab b{color:var(--violeta)}
+  .fun.sm .fstep{padding:9px 8px 9px 22px}
+  .fun.sm .fstep:first-child{padding-left:12px}
+  .fun.sm .fstep span{font-size:9.5px;margin-bottom:3px;letter-spacing:.03em;white-space:nowrap}
+  .fun.sm .fstep b{font-size:28px}
+  .fun.sm .fstep em{font-size:11px;white-space:nowrap}
+  .fun.sm .fstep em i{font-style:normal;color:var(--rojo);font-weight:700}
+  .fstep.pend{background:#EEEEF3;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,14px 50%);border-radius:0 10px 10px 0;margin-right:0}
+  .fstep.pend b{color:var(--gris2)}
+  .flowx{display:grid;grid-template-columns:170px 1fr 210px 1fr 170px;align-items:center;gap:8px;margin:34px 0 16px;flex-shrink:0}
+  .fnode{border-radius:14px;padding:24px 16px;text-align:center}
+  .fnode span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .fnode b{display:block;font-size:24px;font-weight:800;margin:2px 0}
+  .fnode em{display:block;font-style:normal;font-size:11.5px;line-height:1.35}
+  .fnode.meta{background:var(--tinta);color:#fff} .fnode.meta span{color:var(--lila2)} .fnode.meta em{color:#CFC8E6}
+  .fnode.hs{background:var(--lila);color:var(--tinta)} .fnode.hs span{color:var(--violeta)} .fnode.hs em{color:var(--gris)}
+  .fnode.win{background:var(--verde);color:#fff} .fnode.win span,.fnode.win em{color:#fff}
+  .farr{text-align:center;padding:0 4px}
+  .fnum{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--violeta);color:#fff;font-size:12px;font-weight:800}
+  .fnum.r{background:var(--rojo)}
+  .ftl{font-size:14px;font-weight:800;color:var(--tinta);margin-top:4px}
+  .fline{height:3px;background:var(--tinta);position:relative;margin:8px 8px}
+  .fline:after{content:"";position:absolute;right:-2px;top:-5px;border-left:10px solid var(--tinta);border-top:6.5px solid transparent;border-bottom:6.5px solid transparent}
+  .fdet{font-size:12px;color:var(--gris);line-height:1.45} .fdet b{color:var(--tinta)} .fdet .g{color:var(--gris2)}
+  .fok{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--tinta);background:#E6F5EF;border-radius:999px;padding:3px 10px}
+  .fret{position:relative;border:2.5px dashed var(--rojo);border-radius:16px;padding:20px 22px;margin:18px 0 24px;flex-shrink:0;display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:center}
+  .fretl b{display:block;font-size:16px;font-weight:800;color:var(--tinta);margin:6px 0 6px;line-height:1.3}
+  .fno{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--rojo);border-radius:999px;padding:3px 10px}
+  .fcmp{display:grid;grid-template-columns:1.3fr 1fr 1fr;column-gap:16px;row-gap:2px;align-items:center}
+  .fh3{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--violeta);padding-bottom:4px;border-bottom:1.5px solid var(--borde)}
+  .fl3{font-size:15px;color:var(--texto);padding:7px 0}
+  .fv{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:var(--tinta)}
+  .fv.r{color:var(--rojo)} .fv.mut{color:var(--gris2);font-weight:500}
+  .fv em{font-style:normal;font-size:12px;font-weight:500;color:var(--gris)}
+  .fv i{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:12px;font-weight:800;color:#fff;flex-shrink:0}
+  .fv i.ok{background:var(--verde)} .fv i.no{background:var(--rojo)}
+  .mcs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:2px 0 8px;flex-shrink:0}
+  .mc{border:1.5px solid var(--borde);border-radius:14px;padding:10px 16px 8px}
+  .mc.hl{border:2px solid var(--violeta);background:linear-gradient(var(--lila),var(--lila)) top/100% 0 no-repeat}
+  .mcamp{font-size:11px;color:var(--gris2);margin:-3px 0 6px}
+  .mch{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta);margin-bottom:4px}
+  .mc.hl .mch{color:var(--violeta)}
+  .mr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"l v" "c d";column-gap:8px;padding:4px 0;border-top:1px solid var(--borde)}
+  .mr span{grid-area:l;font-size:12px;color:var(--gris);align-self:center}
+  .mr b{grid-area:v;font-size:20px;font-weight:800;color:var(--tinta);text-align:right;line-height:1.15}
+  .mc.hl .mr b{color:var(--violeta)}
+  .mr em{grid-area:c;font-style:normal;font-size:11.5px;color:var(--gris2)}
+  .mr em.vd{color:var(--rojo);font-weight:700} .mr em.win{color:var(--verde);font-weight:700} .mr em.mut{color:var(--gris2)}
+  .mr small{grid-area:d;font-size:11.5px;font-weight:800;text-align:right}
+  .mr em i{font-style:normal;display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:6px}
+  .mr em i.pu{background:var(--rojo);color:#fff}
+  .mr em i.pd{background:#E6F5EF;color:var(--tinta)}
+  .mr small.vd,.mr small.vu,.mr small.vg{font-size:11px}
+  .fun.sm .fstep em i{font-style:normal;display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 6px;margin-left:3px}
+  .pu{background:var(--rojo);color:#fff!important;font-style:normal;font-weight:800;border-radius:999px}
+  .pd{background:#E6F5EF;color:var(--tinta)!important;font-style:normal;font-weight:800;border-radius:999px}
+  .mleg{font-size:11px;color:var(--gris);margin:-6px 0 8px;flex-shrink:0} .mleg b{color:var(--tinta)}
+  .mleg i{display:inline-block;font-size:10.5px;padding:1px 6px;margin-right:2px}
+  .mlab span{line-height:1.3}
+  /* filas por mes: flechas claras y legibles */
+  .fun.sm .fstep:nth-child(1){background:#F6F6F9} .fun.sm .fstep:nth-child(2){background:#F1F1F5} .fun.sm .fstep:nth-child(3){background:#ECECF2}
+  .fun.sm .fstep:nth-child(4){background:#E7E7EE} .fun.sm .fstep:nth-child(5){background:#E2E2EA}
+  .mrowf.hl .fun.sm .fstep:not(.win){background:#fff}
+  .mrowf.hl .fun.sm .fstep:not(.win) b{color:var(--violeta)!important}
+  .fun.sm .fstep span{color:#5E5778!important}
+  .fun.sm .fstep b{color:var(--tinta)!important}
+  .fun.sm .fstep em{color:var(--tinta)!important;font-weight:600}
+  .fun.sm .fstep.win span,.fun.sm .fstep.win em,.fun.sm .fstep.win b{color:#fff!important}
+  .fun.sm .fstep.pend b{color:var(--gris2)!important}
+  .mrowf{border:none!important;border-radius:14px;padding:6px 8px 6px 14px!important}
+  .mrowf.hl{background:#E4DCFD;outline:none}
+  .mlab span.tc{margin-top:5px;font-size:10.5px;color:var(--tinta);line-height:1.3} .mlab span.tc b{font-size:10.5px;letter-spacing:0;text-transform:none;display:inline;color:var(--tinta)}
+  .fn1{display:inline-block;white-space:nowrap;font-size:10.5px}
+  .mrowf.tot{margin-bottom:12px;background:#fff;border:1.5px solid var(--borde)!important;padding:8px 10px 8px 16px!important}
+  .tcells{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .tcells div{padding-left:10px;border-left:1.5px solid var(--borde)}
+  .tcells span{display:block;font-size:9.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#5E5778}
+  .tcells b{font-size:20px;font-weight:800;color:var(--tinta);margin-right:6px}
+  .tcells em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--tinta)}
+  .tcells .tw b{color:var(--verde)}
+  .mtot{font-size:13px;color:var(--texto);background:var(--lila);border-radius:10px;padding:7px 14px;margin-bottom:6px;flex-shrink:0}
+  .mtot b{color:var(--violeta)} .mtot .gw{color:var(--verde);font-weight:800}
+  .mdef{font-size:11.5px;color:var(--gris);line-height:1.4;margin-bottom:10px;flex-shrink:0} .mdef b{color:var(--tinta)}
+  .nvt{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris2);margin-bottom:6px}
+  .camps{display:flex;flex-direction:column;margin-bottom:12px}
+  .ch,.cr{display:grid;grid-template-columns:1.6fr .8fr .9fr 1.1fr .8fr 1fr;gap:10px;align-items:center;padding:7px 14px}
+  .ch{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris2);border-bottom:1.5px solid var(--borde)}
+  .cr{font-size:16px;color:var(--texto);border-bottom:1px solid var(--borde)}
+  .cr span:first-child{font-weight:700;color:var(--tinta)}
+  .cr i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:9px;vertical-align:-1px}
+  .cr em{font-style:normal;font-size:12px;color:var(--gris2);margin-left:4px}
+  .cr b{font-size:19px;font-weight:800;color:var(--violeta)}
+  .cr.web{background:#E3F4EC;border-radius:10px;border-bottom:none}
+  .cr.web b{color:var(--tinta)}
+  .sum{border:1.5px solid var(--borde);border-radius:14px;padding:12px 20px 14px;margin-bottom:16px}
+  .sumt{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris2);margin-bottom:8px}
+  .sumg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .si{display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--lila2);padding-left:12px}
+  .si b{font-size:26px;font-weight:800;color:var(--violeta);line-height:1.1}
+  .si span{font-size:12.5px;color:var(--gris);line-height:1.35}
+  .main1{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;flex:1;min-height:0}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .kpibox{background:var(--fondo);border-radius:12px;padding:14px 16px}
+  .kpibox .k{font-size:12px;color:var(--gris2);font-weight:600;line-height:1.3}
+  .kpibox .v{font-size:36px;font-weight:800;color:var(--violeta);line-height:1.1}
+  .kpibox .s{font-size:12.5px;color:var(--gris)}
+  .trend{display:flex;align-items:flex-end;gap:18px;height:170px;padding-top:6px}
+  .trend .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+  .trend .colbar{width:100%;border-radius:8px 8px 4px 4px;background:var(--lila2)}
+  .trend .colbar.last{background:var(--violeta)}
+  .trend .lbl{font-size:12.5px;color:var(--gris);font-weight:600}
+  .trend .val{font-size:16px;font-weight:800;color:var(--tinta)}
+  /* arquitectura */
+  .levels{display:flex;flex-direction:column;gap:12px;flex:1}
+  .level{display:grid;grid-template-columns:190px 1fr;gap:20px;border-radius:16px;padding:16px 22px;align-items:center}
+  .level .who{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .level .ttl{font-size:19px;font-weight:800;line-height:1.2;margin-top:4px}
+  .level ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:13.5px;line-height:1.4}
+  .level li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px;background:currentColor;opacity:.7}
+  .level li.wide{grid-column:1 / -1}
+  .l1{background:var(--lila);color:var(--tinta)} .l1 .who{color:var(--violeta)}
+  .l2{background:var(--violeta);color:#fff} .l2 .who{color:#EBECFE}
+  .l3{background:var(--tinta);color:#fff} .l3 .who{color:var(--lila2)}
+  .arrow{text-align:center;color:var(--gris2);font-size:12px;font-weight:600;margin:-5px 0}
+  /* plan */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;flex:1;min-height:0}
+  .step{border:1.5px solid var(--borde);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+  .step .n{width:36px;height:36px;border-radius:50%;background:var(--violeta);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .step h3{font-size:19px;font-weight:700;color:var(--tinta);line-height:1.25}
+  .step ul{list-style:none;font-size:15px;color:var(--gris);line-height:1.45;display:flex;flex-direction:column;gap:11px}
+  .step ul li::before{content:"→ ";color:var(--violeta);font-weight:700}
+  .step.k{background:var(--tinta);border-color:var(--tinta)}
+  .step.k h3{color:#fff} .step.k .n{background:var(--lila2);color:var(--tinta)}
+  .kpi{background:rgba(255,255,255,.08);border-radius:10px;padding:9px 11px}
+  .kpi .kn{font-size:12.5px;color:#D9DBE9;line-height:1.3}
+  .kpi .kv{font-size:20px;font-weight:800;color:#fff}
+  .kpi .kb{font-size:11.5px;color:var(--lila2)}
+  @media print{
+    @page{size:1280px 720px;margin:0}
+    body{padding:0;background:#fff}
+    .deck{gap:0;max-width:none}
+    .slide{border:none;border-radius:0;width:1280px;height:720px;aspect-ratio:auto;page-break-after:always;break-after:page}
+  }
+  @media (max-width:900px){
+    .slide{aspect-ratio:auto;padding:36px 20px 24px}
+    .slide::before{left:20px}
+    .num{right:20px;top:28px}
+    h1{font-size:24px}
+    .grid3,.grid4,.steps,.main1,.kpis,.sumg,.split,.months,.rowc,.slow,.ch,.cr,.fun,.ctxr,.attr,.circ,.v1,.loop,.mcs,.mrowf,.flowx,.fret,.fcmp{grid-template-columns:1fr}
+    .ct{display:block;overflow-x:auto}
+    .grid4{grid-template-rows:none}
+    .level{grid-template-columns:1fr}
+    .level ul{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<main class="deck">
+
+<!-- 0 -->
+<section class="slide">
+  <div class="tag">Punto de partida · Meta Ads, noviembre 2026</div>
+  <div class="months">
+    <div class="mtitle">Toda la cuenta por mes · septiembre a noviembre 2026</div>
+    <div class="mcell"><span>Septiembre</span><div class="mrow"><div><b>$22,001</b><em>invertidos</em></div><div><b>33</b><em>registros</em></div><div><b>$667</b><em>por registro</em></div></div></div>
+    <div class="mcell"><span>Octubre</span><div class="mrow"><div><b>$27,491</b><em>invertidos</em></div><div><b>52</b><em>registros</em></div><div><b>$529</b><em>por registro</em></div></div></div>
+    <div class="mcell hl"><span>Noviembre</span><div class="mrow"><div><b>$48,880</b><em>invertidos</em></div><div><b>219</b><em>registros</em></div><div><b>$223</b><em>por registro</em></div></div></div>
+  </div>
+  <div class="nvt">Noviembre · de dónde vienen los registros</div>
+  <div class="share">
+    <div class="sp" style="width:22.4%">Producto · 22%</div>
+    <div class="sw" style="width:77.6%">Seminario web gratuito · 78% de los registros</div>
+  </div>
+  <div class="rowc prod">
+    <div class="rname"><b>Producto</b><span>96% de la inversión · <strong>27 días</strong> con anuncios activos</span></div>
+    <div class="rinv"><span>Invertido</span><b>$46,819</b></div>
+    <div class="rarr">→</div>
+    <div class="rres"><span>Costo por registro</span><b>$955</b><em>49 registros · <strong>1.8 al día</strong></em></div>
+  </div>
+  <div class="rowc web">
+    <div class="rname"><b>Seminario web gratuito</b><span>4% de la inversión · <strong>7 días</strong> activo (24 al 30 nov)</span></div>
+    <div class="rinv"><span>Invertido</span><b>$2,061</b></div>
+    <div class="rarr">→</div>
+    <div class="rres"><span>Costo por registro</span><b>$12.12</b><em>170 registros · <strong>24.3 al día</strong></em></div>
+  </div>
+  <div class="slow">
+    <div class="sbig">170 <small>en 7 días</small> <i>vs.</i> 49 <small>producto, 27 días</small></div>
+    <dl class="dha">
+      <dt class="h">Hallazgo</dt><dd>Producto <b>va lento</b>: <b>44 registros del 1 al 18 nov</b> y solo <b>5 del 19 al 30</b>.<br><span class="nota">3 días sin anunciar (21 al 23 nov) por límite de gasto ($35,000).</span></dd>
+      <dt class="a">Acción</dt><dd><b>Separar y analizar el verdadero costo por registro</b> de cada tipo de campaña.</dd>
+    </dl>
+  </div>
+  <div class="foot"><span class="fn1"><b>Nota:</b> registro = evento «Lead» del píxel de Meta. Días activos = días con gasto (del 21 al 23 nov no hubo gasto).</span><br><span class="fn1">Arriba, toda la cuenta por mes (septiembre incluye $756 de «Vacantes talentos», reclutamiento, 0 registros). Abajo, noviembre: producto = P1, AI Course Builder y TaaS.</span><br><span class="fn1">Fuente: Meta Ads, cuenta «Lernit - Lapzo», septiembre a noviembre 2026.</span></div>
+</section>
+
+<!-- 1 -->
+<section class="slide">
+  <div class="num">1 / 7</div>
+  <div class="tag">Campañas de producto por mes · septiembre a noviembre 2026</div>
+  <div class="mfun">
+    <div class="mrowf">
+      <div class="mlab"><b>Septiembre</b><span>P1 · P1 copia · P1 remarketing</span></div>
+      <div class="fun sm">
+        <div class="fstep"><span>Invertido</span><b>$21,245</b><em>en Meta</em></div>
+        <div class="fstep"><span>Registros de producto</span><b>33</b><em>$644 c/u</em></div>
+        <div class="fstep"><span>Contactos reales</span><b>27</b><em>$787 c/u</em></div>
+        <div class="fstep"><span>Demos</span><b>2</b><em>$10,623 c/u</em></div>
+        <div class="fstep"><span>SQL</span><b>2</b><em>$10,623 c/u</em></div>
+        <div class="fstep pend"><span>Cliente ganado</span><b>0</b><em>2 abiertos</em></div>
+      </div>
+    </div>
+    <div class="mrowf">
+      <div class="mlab"><b>Octubre</b><span>P1 · TaaS · AI Course Builder</span></div>
+      <div class="fun sm">
+        <div class="fstep"><span>Invertido</span><b>$27,491</b><em>en Meta · +29%</em></div>
+        <div class="fstep"><span>Registros de producto</span><b>52</b><em>$529 c/u <i class="pd">▼ 18%</i></em></div>
+        <div class="fstep"><span>Contactos reales</span><b>21</b><em>$1,309 c/u <i class="pu">▲ 66%</i></em></div>
+        <div class="fstep"><span>Demos</span><b>4</b><em>$6,873 c/u <i class="pd">▼ 35%</i></em></div>
+        <div class="fstep"><span>SQL</span><b>4</b><em>$6,873 c/u <i class="pd">▼ 35%</i></em></div>
+        <div class="fstep pend"><span>Cliente ganado</span><b>0</b><em>4 abiertos</em></div>
+      </div>
+    </div>
+    <div class="mrowf hl">
+      <div class="mlab"><b>Noviembre</b><span>P1 · AI Course Builder · TaaS</span></div>
+      <div class="fun sm">
+        <div class="fstep"><span>Invertido</span><b>$46,819</b><em>en Meta · +70%</em></div>
+        <div class="fstep"><span>Registros de producto</span><b>49</b><em>$955 c/u <i class="pu">▲ 81%</i></em></div>
+        <div class="fstep"><span>Contactos reales</span><b>26</b><em>$1,801 c/u <i class="pu">▲ 38%</i></em></div>
+        <div class="fstep"><span>Demos</span><b>5</b><em>$9,364 c/u <i class="pu">▲ 36%</i></em></div>
+        <div class="fstep"><span>SQL</span><b>4</b><em>$11,705 c/u <i class="pu">▲ 70%</i></em></div>
+        <div class="fstep win"><span>Cliente ganado</span><b>$60,000</b><em>Fellows · 1 venta</em></div>
+      </div>
+    </div>
+    </div>
+  <div class="mrowf tot">
+      <div class="mlab"><b>Total</b><span>producto, sep–nov</span></div>
+      <div class="tcells">
+        <div><span>Invertido</span><b>$95,555</b></div>
+        <div><span>Registros</span><b>134</b><em>$713 c/u</em></div>
+        <div><span>Contactos reales</span><b>74</b><em>$1,291 c/u</em></div>
+        <div><span>Demos</span><b>11</b><em>$8,687 c/u</em></div>
+        <div><span>SQL</span><b>10</b><em>$9,556 c/u</em></div>
+        <div class="tw"><span>Cliente ganado</span><b>1</b><em>$60,000</em></div>
+      </div>
+    </div>
+  
+  <div class="slow">
+    <div class="sbig"><small style="display:block;margin-bottom:4px">Costo por contacto real</small>$787 → $1,801<small style="display:block;margin-top:6px"><i class="pu" style="font-size:12px;padding:2px 8px">▲ 129%</i> más del doble (sep → nov)</small></div>
+    <dl class="dha">
+      <dt class="h">Hallazgo</dt><dd>Meta <b>sí cierra ventas</b>, pero cada contacto real cuesta más cada mes. <b>Octubre</b> fue el más barato por SQL: <b>$6,873</b>.</dd>
+      <dt class="a">Acción</dt><dd><b>Reestructurar Meta Ads de principio a fin</b> para bajar el costo por contacto real. Por qué sube: siguiente diapositiva.</dd>
+    </dl>
+  </div>
+  <div class="foot"><span class="fn1"><b>Nota:</b> <b>contactos reales</b> = registros que sí aparecen en HubSpot como contacto nuevo. <b>Demos</b> y <b>SQL</b> = negocios que llegaron a esa etapa, aunque hoy estén más adelante.</span><br><span class="fn1"><b>No se cuentan</b> (no son de producto): «Vacantes talentos» (sep, reclutamiento, $756, 0 registros) y el seminario web «RC_Webinar1dic» (nov, $2,061, 170 registros, ni sus contactos).</span><br><span class="fn1">Fuente: Meta Ads (gasto y registros) y HubSpot (contactos nuevos de redes sociales pagadas y sus negocios), sep–nov 2026. «Abiertos» = en SQL, propuesta o negociación.</span></div>
+</section>
+
+<!-- 1b -->
+<section class="slide">
+  <div class="num">2 / 7</div>
+  <div class="tag">Cómo se alimenta Meta · Meta y HubSpot, noviembre 2026</div>
+  <div class="flowx">
+    <div class="fnode meta"><span>Meta</span><b>Anuncios</b><em>muestra el anuncio a la lista de sugerencias</em></div>
+    <div class="farr">
+      <div class="fnum">1</div>
+      <div class="ftl">Le manda personas</div>
+      <div class="fline"></div>
+      <div class="fdet"><b>49 registros</b> (cuenta el píxel)<br>33 confirmados · <span class="g">16 sin vínculo</span></div>
+      <div class="fok">✓ Funciona, con fugas</div>
+    </div>
+    <div class="fnode hs"><span>HubSpot</span><b>26 contactos</b><em>con fuente, campaña y huella del clic (102 de 106)</em></div>
+    <div class="farr">
+      <div class="fnum">2</div>
+      <div class="ftl">Ventas los trabaja</div>
+      <div class="fline"></div>
+      <div class="fdet"><b>5</b> demostraciones · <b>4</b> lead calificados</div>
+      <div class="fok">✓ Funciona</div>
+    </div>
+    <div class="fnode win"><span>Venta</span><b>1 cliente</b><em>Fellows · $60,000</em></div>
+  </div>
+  <div class="fret">
+    <div class="fretl"><div class="fnum r">3</div><b>HubSpot le avisa a Meta quién sirvió</b><span class="fno">✕ Aquí se rompe</span></div>
+    <div class="fcmp">
+      <div class="fh3"></div><div class="fh3">A Meta</div><div class="fh3">A Google</div>
+      <div class="fl3">Visitó la página</div><div class="fv"><i class="ok">✓</i>82,342 <em>en 7 días</em></div><div class="fv mut">—</div>
+      <div class="fl3">Se volvió lead calificado</div><div class="fv r"><i class="no">✕</i>0 <em>de 20 desde junio</em></div><div class="fv"><i class="ok">✓</i>9 <em>en 7 días</em></div>
+      <div class="fl3">Se volvió cliente</div><div class="fv r"><i class="no">✕</i>0 <em>Fellows no llegó</em></div><div class="fv"><i class="ok">✓</i>1 <em>27 nov</em></div>
+    </div>
+  </div>
+  <div class="slow">
+    <div class="sbig">0 de 20<small style="display:block;margin-top:4px">lead calificados se le avisaron a Meta</small></div>
+    <dl class="dha">
+      <dt class="h">Hallazgo</dt><dd>Meta <b>solo aprende de formularios</b>: no sabe quién calificó ni quién compró, así que busca más gente que llena formularios.</dd>
+      <dt class="a">Acción</dt><dd><b>Reparar los avisos de lead calificado y cliente hacia Meta.</b></dd>
+    </dl>
+  </div>
+  <div class="foot">Fuente: Meta Ads (registros del píxel, nov 2026) y HubSpot → Anuncios → Eventos de conversión (cuenta Lernit - Lapzo), consultado el 1 dic 2026. 20 = lead calificados de redes pagadas con huella de clic de Facebook, jun–nov. Avisos a Google: 9 lead calificados en 7 días; cliente, último envío el 27 nov.</div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="num">3 / 7</div>
+  <div class="tag">Auditoría de noviembre</div>
+  <h1>Fugas críticas en Meta Ads (por qué subió el costo)</h1>
+  <div class="grid4">
+    <div class="card">
+      <h3>1 · Ubicaciones de baja intención: apps de terceros (Audience Network)</h3>
+      <dl class="dha">
+        <dt class="d">Dato</dt><dd>TaaS gastó <b>$3,522</b> ahí: <b>751 clics</b> (76% de sus clics) y <b>0 registros</b>.</dd>
+        <dt class="h">Hallazgo</dt><dd>Por eso TaaS tiene el porcentaje de clics más alto (1.82%) y el peor costo por registro ($1,477): muchos clics, ninguno se convierte en registro.</dd>
+        <dt class="a">Acción</dt><dd>Quitar las apps de terceros de los 10 conjuntos activos (cerca de $4,000 al mes).</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>2 · Edades sin filtro y sin exclusiones en TaaS</h3>
+      <dl class="dha">
+        <dt class="d">Dato</dt><dd><b>6 de 10</b> registros de TaaS tienen menos de 35 años; <b>4 de 10</b> son de 18 a 24 años ($174.88 cada uno). La segmentación es de 18 a 65 años.</dd>
+        <dt class="h">Hallazgo</dt><dd>Son registros baratos de personas sin poder de decisión en la compra empresarial. <b>0 de 3</b> conjuntos excluyen a clientes actuales.</dd>
+        <dt class="a">Acción</dt><dd>Edad mínima de 25 años y exclusión de clientes de HubSpot.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>3 · Anuncios en cero y formatos que no avanzan</h3>
+      <dl class="dha">
+        <dt class="d">Dato</dt><dd><b>27 anuncios activos</b> gastaron <b>$8,845</b> en 30 días <b>sin un solo registro</b>.</dd>
+        <dt class="h">Hallazgo</dt><dd>De septiembre a noviembre, <b>todos</b> los negocios que avanzaron vinieron de <b>imágenes estáticas</b>. Videos y carrusel no llevaron a nadie a lead calificado.</dd>
+        <dt class="a">Acción</dt><dd>Apagar los 27 anuncios y pasar el dinero a las imágenes ganadoras.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>4 · Brecha de medición y páginas nuevas</h3>
+      <dl class="dha">
+        <dt class="d">Dato</dt><dd>Meta reporta <b>49 registros</b> de producto; HubSpot recibe <b>26</b> (53%). <b>24 de 26</b> contactos no tienen los campos de campaña. La API de Conversiones solo envía <b>vistas de página</b>.</dd>
+        <dt class="h">Hallazgo</dt><dd>Faltan etiquetas de rastreo estandarizadas, y el registro y la demostración no se envían desde el servidor. Las páginas nuevas de TaaS: <b>60 visitas, 0 registros</b> (cerca de $4,700).</dd>
+        <dt class="a">Acción</dt><dd>Estandarizar las etiquetas, enviar registro y demostración por la API de Conversiones y validar las páginas de TaaS.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="foot">Fuente: auditoría Meta Ads × HubSpot (1–30 nov 2026); edades: desglose por edad de la campaña TaaS en Meta Ads, 1–30 nov; API de Conversiones: estadísticas del píxel «Lernit Pixel» por origen (servidor), 10 nov–1 dic; formatos: tercera capa (sep–nov). Los 27 anuncios en cero salen de la extracción de anuncios de la auditoría (últimos 30 días, activos, gasto mayor a cero y ningún registro).</div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="num">4 / 7</div>
+  <div class="tag">Historial de ventas 2022–2026</div>
+  <h1>Oportunidades ocultas: lo que sí vende en Meta y hoy está apagado</h1>
+  <div class="grid3">
+    <div class="card tinta">
+      <h3>Evaluaciones por Competencias: sin campaña activa</h3>
+      <div class="big">7 de 11</div>
+      <div class="small">ventas ganadas de Meta con la fuente en el nombre</div>
+      <dl class="dha">
+        <dt class="d">Dato</dt><dd><b>$834,420</b> ganados entre ago 2024 y sep 2026. La última: INFASA, $162,000 (17 sep 2026).</dd>
+        <dt class="h">Hallazgo</dt><dd>Es la línea que más vendió en Meta y hoy no tiene ninguna campaña activa.</dd>
+        <dt class="a">Acción</dt><dd>Lanzar una prueba de Evaluaciones por Competencias.</dd>
+      </dl>
+    </div>
+    <div class="card lila">
+      <h3>Seguimiento a visitantes web (remarketing): apagado</h3>
+      <div class="big">$2,051</div>
+      <div class="small">por negocio avanzado: el costo más bajo de toda la cuenta</div>
+      <dl class="dha">
+        <dt class="d">Dato</dt><dd>Con $4,102 trajo <b>Abramex</b> (negociación, $96,000) y <b>SyD</b> (lead calificado, $48,000). Antes ganó <b>$484,000</b>, incluida G-Global por $324,000, la venta más grande de Meta.</dd>
+        <dt class="h">Hallazgo</dt><dd>Apagado desde el <b>3 de septiembre</b>.</dd>
+        <dt class="a">Acción</dt><dd>Reactivarlo de inmediato.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Anuncios ganadores y perfil ideal</h3>
+      <div class="bars">
+        <div class="small"><b style="color:var(--tinta)">«Capacitación Uni 2»</b> (imagen): Fellows ganado ($60,000)</div>
+        <div class="bar meta" style="width:55%">$378,000 abiertos</div>
+        <div class="small"><b style="color:var(--tinta)">«Elige Quién Enseña»</b> (imagen): Danone</div>
+        <div class="bar meta" style="width:100%">$691,600 en propuesta</div>
+        <div class="small"><b style="color:var(--tinta)">«Crea Cursos en Minutos»</b> (imagen)</div>
+        <div class="bar lila" style="width:55%">$380,368 · 3 negocios</div>
+      </div>
+      <dl class="dha">
+        <dt class="h">Perfil</dt><dd><b>64%</b> de las empresas que avanzan tienen <b>100 colaboradores o más</b> (7 de 11); en los descalificados, 38%.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="foot">Fuente: tercera capa, bloques 2, 3 y 5 (exportación de negocios de HubSpot y Meta Ads, 1 sep–30 nov 2026). Las ventas históricas solo cuentan negocios con la fuente en el nombre. «Capacitación Uni 2» suma todas sus versiones: Consultoría Integra $138,000, Abramex $96,000, Atheneo $96,000 y SyD $48,000 abiertos; Reil se perdió con $97,747.</div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="num">5 / 7</div>
+  <div class="tag">Propuesta</div>
+  <h1>Nueva arquitectura de Meta Ads de principio a fin: 3 frentes que no compiten entre sí</h1>
+  <div class="levels">
+    <div class="level l1">
+      <div><div class="who">Frente 1</div><div class="ttl">Reconocimiento y tráfico calificado</div></div>
+      <ul>
+        <li>Campañas dedicadas para dar a conocer Lapzo</li>
+        <li>Presupuesto separado de la venta directa</li>
+        <li>Alimenta públicos limpios para los frentes 2 y 3</li>
+        <li>Incluye el webinar (registros a $12)</li>
+      </ul>
+    </div>
+    <div class="arrow">↓ alimenta públicos</div>
+    <div class="level l2">
+      <div><div class="who">Frente 2</div><div class="ttl">Captación de prospectos nuevos (producto)</div></div>
+      <ul>
+        <li>Presupuesto a nivel campaña (consolidado)</li>
+        <li>Edades de 25 a 55 años</li>
+        <li>Prioridad: P1, AI Course Builder en intereses de RR. HH. y Evaluaciones por Competencias</li>
+        <li>Exclusión dinámica de clientes de HubSpot</li>
+        <li>Sin apps de terceros (Audience Network)</li>
+        <li>Sin listas repetidas entre conjuntos</li>
+        <li class="wide">Estados de WhatsApp en revisión por campaña: activos en P1 (trajeron a Atheneo, $96,000) y apagados en TaaS ($997 sin registros)</li>
+      </ul>
+    </div>
+    <div class="arrow">↓ quien visitó y no compró</div>
+    <div class="level l3">
+      <div><div class="who">Frente 3</div><div class="ttl">Venta cruzada y seguimiento comercial</div></div>
+      <ul>
+        <li>Reactivar el seguimiento a visitantes de P1 y de AI Course Builder</li>
+        <li>Público similar a los registrados al webinar</li>
+        <li class="wide">Secuencia comercial para los 9 contactos corporativos del webinar tras el 8 de diciembre</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">Base (auditoría de noviembre): 9 de 11 conjuntos en aprendizaje limitado; AI Course Builder y TaaS con presupuesto por conjunto; apps de terceros encendidas en los 10 conjuntos activos; las mismas listas de similares en 3 conjuntos. Atheneo llegó por estados de WhatsApp de un anuncio de P1 (primera página vista en HubSpot).</div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="num">6 / 7</div>
+  <div class="tag">Operación</div>
+  <h1>Optimización por calidad (señal real) y alineación con Ventas en HubSpot</h1>
+  <div class="grid3">
+    <div class="card">
+      <h3>1 · Señal de conversión correcta</h3>
+      <div class="big">0.7 días</div>
+      <div class="small">tarda (mediana) un contacto de Meta en agendar demostración</div>
+      <dl class="dha">
+        <dt class="d">Dato</dt><dd>Hoy Meta optimiza con el registro del formulario, que deja pasar correos falsos y perfiles que no son de empresa.</dd>
+        <dt class="h">Hallazgo</dt><dd>«Demostración agendada» llega en menos de 24 horas: cabe en los 7 días que Meta usa para atribuir.</dd>
+        <dt class="a">Acción</dt><dd>Enviar «Demostración agendada» desde HubSpot a Meta como evento principal de optimización.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>2 · Calidad en formularios y en el CRM</h3>
+      <dl class="dha">
+        <dt class="d">Dato</dt><dd>Entraron <b>«gmail.com.com»</b> y <b>«nombre@empresa.com»</b>. Cargo e industria están vacíos en casi todos los contactos. Los <b>77 registros del webinar</b> entran como «Oportunidad calificada».</dd>
+        <dt class="h">Hallazgo</dt><dd>Cuando Ventas renombra un negocio se pierde de qué campaña vino: solo el <b>24%</b> conserva la fuente.</dd>
+        <dt class="a">Acción</dt><dd>Bloquear correos inválidos, pedir cargo e industria, corregir la etapa automática del webinar y guardar la fuente en una propiedad fija del negocio.</dd>
+      </dl>
+    </div>
+    <div class="card lila">
+      <h3>3 · Velocidad de atención comercial</h3>
+      <div class="big">46.8 h</div>
+      <div class="small">promedio hasta el primer contacto de Ventas (mediana 41.2 h) en los 9 contactos de Meta que no se presentaron o siguen sin avanzar</div>
+      <dl class="dha">
+        <dt class="d">Dato</dt><dd>4 de los 9 esperaron casi 3 días o más; 2 correos rebotaron; 1 sigue sin contacto.</dd>
+        <dt class="a">Acción</dt><dd>Acordar con Ventas un tiempo máximo de primer contacto para que la demostración no se enfríe.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="foot">Fuente: segunda capa (velocidad del embudo con el historial de etapas de cada negocio) y tercera capa (motivos de descalificación, primer contacto y correos), HubSpot, noviembre 2026.</div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="num">7 / 7</div>
+  <div class="tag">Primeros 7 días</div>
+  <h1>Plan de ejecución de los primeros 7 días y tablero comercial</h1>
+  <div class="steps">
+    <div class="step">
+      <div class="n">1</div>
+      <h3>Cerrar fugas</h3>
+      <ul>
+        <li>Apagar las apps de terceros: cerca de $4,000 al mes liberados</li>
+        <li>Apagar los 27 anuncios activos sin registros ($8,845 en 30 días)</li>
+      </ul>
+    </div>
+    <div class="step">
+      <div class="n">2</div>
+      <h3>Reactivar y estandarizar etiquetas de rastreo</h3>
+      <ul>
+        <li>Reactivar el seguimiento a visitantes de P1 y de AI Course Builder</li>
+        <li>Una sola forma de etiquetar los enlaces hacia HubSpot</li>
+        <li>Enviar registro y demostración por la API de Conversiones</li>
+      </ul>
+    </div>
+    <div class="step">
+      <div class="n">3</div>
+      <h3>Reestructurar campañas</h3>
+      <ul>
+        <li>Presupuesto a nivel campaña</li>
+        <li>Edades de 25 a 55 y exclusión dinámica de clientes</li>
+        <li>Prueba de Evaluaciones por Competencias</li>
+        <li>Validación técnica de las páginas nuevas de TaaS</li>
+      </ul>
+    </div>
+    <div class="step k">
+      <div class="n">4</div>
+      <h3>Tablero semanal con Ventas</h3>
+      <div class="kpi"><div class="kn">Costo por demostración agendada</div><div class="kv">$9,364</div><div class="kb">hoy en Meta (noviembre)</div></div>
+      <div class="kpi"><div class="kn">Costo por oportunidad calificada de venta</div><div class="kv">$11,705</div><div class="kb">hoy: por negocio que llegó a lead calificado</div></div>
+      <div class="kpi"><div class="kn">Tasa de cierre real en HubSpot</div><div class="kv">7.9%</div><div class="kb">historial de redes pagadas</div></div>
+    </div>
+  </div>
+  <div class="foot">Puntos de partida del tablero: noviembre 2026 en Meta producto (5 negocios que llegaron a demostración y 4 que llegaron a lead calificado, sobre $46,819) y la tasa de cierre histórica de la exportación de negocios de HubSpot.</div>
+</section>
+
+</main>
+</body>
+</html>

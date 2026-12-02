@@ -1,0 +1,64 @@
+# Pendientes · Propuesta de administración completa de Meta Ads
+
+Trabajo en curso (2 dic 2026). **No se ha subido nada a `main`.** Todo está en la rama de trabajo `claude/determined-mayer-heeujj` del repo Marketing-Reports, carpeta `meta-ads/2026-11/`.
+
+## Archivos
+
+- `propuesta-ejecutiva-meta-ads.html`: la presentación (diapositiva 0 sin número + 7 diapositivas).
+- `guia-respaldo-propuesta-meta-ads.md`: de dónde sale cada cifra (falta actualizarla, ver abajo).
+- `auditoria-meta-hubspot-2026-12-01.md`, `profundizacion-google-meta-hubspot-2026-12-01.md`, `tercera-capa-meta-google-hubspot-2026-12-01.md`: las tres capas de la auditoría.
+
+## Estado de las diapositivas
+
+| # | Diapositiva | Estado |
+|---|---|---|
+| 0 | Punto de partida (toda la cuenta por mes, producto vs. seminario web) | Lista. Pie: nota, qué se ve, fuente al final. |
+| 1/7 | Campañas de producto por mes (sep, oct, nov en flechas; fila de total; ▲/▼ en %) | Diseño casi listo. **Falta reescribir hallazgo y acción.** |
+| 2/7 | Cómo se alimenta Meta (Meta → HubSpot → Ventas → avisos a Meta) | Hay que trabajarla más (pulir contenido y diseño). Todavía dice «lead calificado»: decidir si pasa a «SQL». |
+| 3/7 | Fugas críticas | Por revisar. |
+| 4/7 | Oportunidades ocultas | Por revisar. |
+| 5/7 | Nueva arquitectura (3 frentes) | Por revisar. |
+| 6/7 | Optimización por calidad | Por revisar. |
+| 7/7 | Plan de ejecución | Por revisar. Todavía dice «lead calificado». |
+| — | **Adicional de Google** | Al final, cuando todo lo demás esté pulido. |
+
+## Para mañana, en este orden
+
+1. **Verificar en HubSpot que solo hubo 1 cliente ganado** de las campañas de producto (sep–nov). Lo que ya se sabe:
+   - Ganado: «Fellows - 50-99 Usuarios - SMB», $60,000, cierre 27 nov, etapa «Ganado». Su contacto llegó por `p1_lapzo_leads_lal`.
+   - Hay un segundo negocio «CS - Fellows - 50-99 Usuarios - SMB» ($60,000, etapa «Passdown-Sin activar», creado 27 nov): es el traspaso a Customer Success del mismo cliente, **no es otra venta**.
+   - Septiembre: 0 ganados, 2 abiertos (Consultoría Integra, propuesta $138,000; Abramex, negociación $96,000).
+   - Octubre: 0 ganados, 4 abiertos (Danone, propuesta $691,600; Conectmedu, SQL $48,000; SyD, SQL $48,000; Imagen Creativa, SQL $120,000). Reil Internacional se perdió ($97,747).
+   - Cómo revisarlo a mano: HubSpot → Negocios → filtro «Etapa del negocio» = Ganado y «Fecha de cierre» sep–nov 2026 → revisar que el contacto asociado tenga «Fuente original» = Redes sociales pagadas.
+2. **Reescribir hallazgo y acción de la diapositiva 1/7.**
+3. **Trabajar la diapositiva 2/7** (cómo se alimenta Meta con HubSpot).
+4. Seguir con 3/7 a 7/7 (fugas críticas, oportunidades ocultas, nueva arquitectura, optimización por calidad, plan de ejecución).
+5. Al final: diapositiva adicional de Google.
+6. Actualizar la guía de respaldo con: cifras de demos y SQL de sep y oct, campañas que no se cuentan, la diapositiva 2/7 y el costo por SQL.
+
+## Costo por SQL (dato que mencionó Santiago: «alrededor de $4,000»)
+
+No se pudo confirmar. La etapa SQL en HubSpot solo tiene datos desde junio 2026. Junio a noviembre:
+
+| Mes | Solo Meta (producto ÷ SQL redes pagadas) | Solo Google | Todo junto (Meta + Google ÷ todos los SQL) |
+|---|---|---|---|
+| Jun | $23,472 (3) | $14,252 (13) | $9,835 (26) |
+| Jul | $28,345 (2) | $12,000 (19) | $5,694 (50) |
+| Ago | $8,805 (3) | $9,079 (28) | $5,727 (49) |
+| Sep | $7,082 (3) | $11,607 (23) | $5,897 (49) |
+| Oct | $6,873 (4) | $12,226 (17) | $6,537 (36) |
+| Nov | $9,364 (5) | $12,690 (16) | $6,144 (41) |
+
+Gasto de Meta en producto por mes 2026: ene $40,386 · feb $38,758 · mar $31,160 · abr $26,522 · may $30,006 · jun $70,417 · jul $56,691 · ago $26,414 · sep $21,245 · oct $27,491 · nov $46,819.
+
+**Pendiente:** preguntar a Santiago qué gasto divide, entre qué SQL y de qué meses.
+
+## Hallazgos de la revisión de HubSpot → Meta (1 dic 2026)
+
+- HubSpot sí está conectado a Meta (Anuncios → Eventos de conversión), pero solo envía «Page view» (82,342 en 7 días).
+- «HubSpot - SQL» (Meta) existe desde nov 2023, solo contactos que interactuaron con anuncios, y nunca ha enviado nada, aunque hubo 20 SQL de Meta con huella de clic de jun a nov.
+- «HubSpot - Lead» y «HubSpot - Cliente» (Meta): nunca han enviado.
+- «HubSpot - Demo Agendada» (Meta): último envío 31 ago; la etapa del contacto «Demo Agendada» casi no se usa (3 contactos, todos en agosto).
+- A Google sí le llegan Lead (395 en 7 días), SQL (9) y Cliente (1).
+- «ID de clic de Facebook»: 102 de 106 contactos de redes pagadas en noviembre lo tienen. «MKT Account ID»: vacío (0).
+- «4 problemas» del panel: método de pago de «Lapzo Tests» (cuenta de pruebas) y cuentas de LinkedIn inactivas. La cuenta Lernit - Lapzo no tiene problemas.
