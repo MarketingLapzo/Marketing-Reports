@@ -48,6 +48,24 @@
   li ul{border-left:2px solid var(--borde);padding-left:14px;margin-left:2px}
   li ul li{list-style:none;color:#3A3352;font-size:10.5pt}
   li ul li::before{content:"– ";color:var(--gris)}
+  .form{border:2px solid var(--violeta);border-radius:10px;padding:10px 14px;margin:8px 0 14px;break-inside:avoid}
+  .form>b{display:block;color:var(--violeta);margin-bottom:4px}
+  .fr{font-size:10.5pt;padding:2px 0} .fr span{display:inline-block;width:130px;font-weight:700}
+  .ex{border:1.5px solid var(--borde);border-radius:10px;margin:12px 0;overflow:hidden;break-inside:avoid}
+  .exh{background:var(--tinta);color:#fff;padding:6px 12px;font-weight:700;font-size:11pt}
+  .exh span{display:inline-block;background:var(--violeta);border-radius:5px;padding:0 8px;margin-right:8px;font-size:9.5pt}
+  .exb{display:grid;grid-template-columns:190px 1fr;gap:14px;padding:10px 12px}
+  .dat{background:var(--lila);border-radius:8px;padding:8px 10px}
+  .dat>b,.sol>b{display:block;font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-bottom:4px}
+  .dat table{margin:0;font-size:9.5pt} .dat td{border:none;padding:2px 0;background:none!important} .dat td:last-child{text-align:right;font-weight:700}
+  .sp{display:grid;grid-template-columns:22px 150px 1fr;align-items:center;padding:4px 0;border-bottom:1px dashed var(--borde);font-size:10.5pt}
+  .sn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--violeta);color:#fff;font-size:8.5pt;font-weight:700}
+  .sl{color:var(--gris)} .se{font-family:'Courier New',monospace;font-size:10.5pt}
+  .se b{font-family:Poppins,Arial,sans-serif}
+  .res{margin-top:8px;background:#F6F6F9;border-left:4px solid var(--violeta);padding:6px 10px;font-size:10.5pt;border-radius:0 6px 6px 0}
+  .rr{color:var(--rojo)} .vv{color:var(--verde)}
+  .nota{background:#FFF7E8;border-top:1px solid #F1DDB0;padding:7px 12px;font-size:9.5pt}
+  .nota b{display:inline-block;background:#F2A93B;color:#fff;border-radius:4px;padding:0 6px;margin-right:6px;font-size:8.5pt;text-transform:uppercase;letter-spacing:.05em}
   .foot{margin-top:24px;font-size:9pt;color:var(--gris);border-top:1px solid var(--borde);padding-top:8px}
   @page{size:letter;margin:14mm}
   @media print{.page{padding:0;max-width:none} h2{break-before:auto} .pb{break-before:page}}
@@ -246,9 +264,49 @@
 <tr><td>Costo por peso de ingreso nuevo</td><td>gasto ÷ nMRR</td><td>por calcular</td><td>por definir</td></tr>
 <tr><td>Frecuencia</td><td>impresiones ÷ personas alcanzadas</td><td>por medir</td><td>≤ 3 prospección · ≤ 6 remarketing</td></tr>
 </table>
-<h3>La cuenta de la meta (mismo gasto: $46,819 → 49 registros)</h3>
-<div class="box m">Hoy:       49 × 53% = 26 contactos × 19% = 5 demos × 80% = 4 SQL → $46,819 ÷ 4  = $11,705 por SQL<br>Paso 1:    49 × 70% = 34 contactos × 19% = 6.5 demos × 80% = 5.2 SQL → ≈ $9,000 por SQL<br>Paso 1+2:  49 × 70% = 34 contactos × 25% = 8.6 demos × 80% = 6.9 SQL → ≈ $6,800 por SQL</div>
-<div class="box k"><b class="t">Conclusión</b><mark>No hace falta más presupuesto</mark> para llegar a ≤ $7,000 por SQL. Hace falta que 7 de cada 10 registros sean contactos reales y que 1 de cada 4 llegue a demo.</div>
+<h3>Las cuentas, paso a paso (como en clase de matemáticas)</h3>
+<div class="form">
+  <b>Fórmulas que se usan en todos los ejemplos</b>
+  <div class="fr"><span>Contactos</span>= Registros × % que llegan como contacto real</div>
+  <div class="fr"><span>Demos</span>= Contactos × % que llegan a demo</div>
+  <div class="fr"><span>SQL</span>= Demos × % que llegan a SQL</div>
+  <div class="fr"><span>Costo por SQL</span>= Gasto ÷ SQL</div>
+</div>
+<div class="ex">
+  <div class="exh"><span>Ejemplo 1</span>¿Cuánto cuesta un SQL hoy?</div>
+  <div class="exb">
+    <div class="dat"><b>Datos</b><table><tr><td>Gasto</td><td>$46,819</td></tr><tr><td>Registros</td><td>49</td></tr><tr><td>% a SQL</td><td>80%</td></tr><tr><td>% contacto real</td><td>53%</td></tr><tr><td>% a demo</td><td>19%</td></tr></table></div>
+    <div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">Contactos</span><span class="se">49 × 0.53 = <b>26</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Demos</span><span class="se">26 × 0.19 = 4.9 ≈ <b>5</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">SQL</span><span class="se">5 × 0.80 = <b>4</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">Costo por SQL</span><span class="se">$46,819 ÷ 4 = <b>$11,705</b></span></div><div class="res">Resultado: <b>4 SQL</b> a <b class="rr">$11,705</b> cada uno</div></div>
+  </div><div class="nota"><b>Recuerda</b>Con esta regla (SQL que vienen de negocios) son 4. Contando la etapa SQL del contacto son 5 y el costo baja a $9,364. Lo importante es comparar siempre con la misma regla.</div>
+</div>
+<div class="ex">
+  <div class="exh"><span>Ejemplo 2</span>¿Qué pasa si mejora la calidad del registro?</div>
+  <div class="exb">
+    <div class="dat"><b>Datos</b><table><tr><td>Gasto</td><td>$46,819</td></tr><tr><td>Registros</td><td>49</td></tr><tr><td>% a SQL</td><td>80%</td></tr><tr><td>% contacto real</td><td><mark>70%</mark></td></tr><tr><td>% a demo</td><td>19%</td></tr></table></div>
+    <div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">Contactos</span><span class="se">49 × 0.70 = <b>34.3</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Demos</span><span class="se">34.3 × 0.19 = <b>6.5</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">SQL</span><span class="se">6.5 × 0.80 = <b>5.2</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">Costo por SQL</span><span class="se">$46,819 ÷ 5.2 = <b>$9,003</b></span></div><div class="res">Resultado: <b>5.2 SQL</b> a <b>≈ $9,000</b> cada uno (−23%)</div></div>
+  </div><div class="nota"><b>Recuerda</b>Cómo se sube de 53% a 70%: excluir a los clientes, usar la misma regla de conteo en todas las campañas y pausar los conjuntos con muchos registros y pocos contactos.</div>
+</div>
+<div class="ex">
+  <div class="exh"><span>Ejemplo 3</span>Calidad del registro + más demos</div>
+  <div class="exb">
+    <div class="dat"><b>Datos</b><table><tr><td>Gasto</td><td>$46,819</td></tr><tr><td>Registros</td><td>49</td></tr><tr><td>% a SQL</td><td>80%</td></tr><tr><td>% contacto real</td><td><mark>70%</mark></td></tr><tr><td>% a demo</td><td><mark>25%</mark></td></tr></table></div>
+    <div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">Contactos</span><span class="se">49 × 0.70 = <b>34.3</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Demos</span><span class="se">34.3 × 0.25 = <b>8.6</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">SQL</span><span class="se">8.6 × 0.80 = <b>6.9</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">Costo por SQL</span><span class="se">$46,819 ÷ 6.9 = <b>$6,825</b></span></div><div class="res">Resultado: <b>6.9 SQL</b> a <b class="vv">≈ $6,800</b> cada uno (−42%) · <b>meta cumplida</b></div></div>
+  </div><div class="nota"><b>Recuerda</b>Cómo se sube de 19% a 25%: remarketing con casos de éxito y demo grabada a los registrados que aún no agendan.</div>
+</div>
+<div class="ex">
+  <div class="exh"><span>Ejemplo 4</span>Ejercicio inverso: ¿bastaría con mejorar solo la calidad?</div>
+  <div class="exb">
+    <div class="dat"><b>Datos</b><table><tr><td>Meta de costo por SQL</td><td>$7,000</td></tr><tr><td>Gasto</td><td>$46,819</td></tr><tr><td>% a demo (sin cambio)</td><td>19%</td></tr><tr><td>% a SQL</td><td>80%</td></tr><tr><td>Registros</td><td>49</td></tr></table></div>
+    <div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">SQL necesarios</span><span class="se">$46,819 ÷ $7,000 = <b>6.7</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Demos necesarias</span><span class="se">6.7 ÷ 0.80 = <b>8.4</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">Contactos necesarios</span><span class="se">8.4 ÷ 0.19 = <b>44</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">% contacto necesario</span><span class="se">44 ÷ 49 = <b>90%</b></span></div><div class="res">Resultado: haría falta que <b class="rr">9 de cada 10</b> registros fueran contactos reales. <b>No es realista</b></div></div>
+  </div><div class="nota"><b>Recuerda</b>Por eso se mueven <b>las dos palancas</b>: calidad del registro (70%) y paso a demo (25%). Con 25% a demo bastan 8.4 ÷ 0.25 = 34 contactos = 34 ÷ 49 = 69%.</div>
+</div>
+<div class="ex">
+  <div class="exh"><span>Ejemplo 5</span>¿Por qué Meta no termina de aprender?</div>
+  <div class="exb">
+    <div class="dat"><b>Datos</b><table><tr><td>Registros al mes</td><td>49</td></tr><tr><td>Conjuntos de producto</td><td>9</td></tr><tr><td>Semanas en el mes</td><td>4.3</td></tr><tr><td>Lo que pide Meta</td><td>~50 por semana por conjunto</td></tr></table></div>
+    <div class="sol"><b>Solución</b><div class="sp"><span class="sn">1</span><span class="sl">Registros por conjunto al mes</span><span class="se">49 ÷ 9 = <b>5.4</b></span></div><div class="sp"><span class="sn">2</span><span class="sl">Por semana</span><span class="se">5.4 ÷ 4.3 = <b>1.3</b></span></div><div class="sp"><span class="sn">3</span><span class="sl">Qué tanto de lo necesario</span><span class="se">1.3 ÷ 50 = <b>2.6%</b></span></div><div class="sp"><span class="sn">4</span><span class="sl">Con 4 conjuntos (propuesta)</span><span class="se">42 ÷ 4 ÷ 4.3 = <b>2.4</b> por semana</span></div><div class="res">Resultado: hoy cada conjunto recibe <b class="rr">1.3</b> registros por semana. Con la propuesta, <b class="vv">casi el doble</b></div></div>
+  </div><div class="nota"><b>Recuerda</b>Aun con la propuesta no se llega a 50. Por eso además se le manda a Meta la señal de «registro calificado», SQL y cliente: que aprenda con calidad, no solo con cantidad.</div>
+</div>
 
 <h2><span class="n">10</span>Calendario (6 semanas)</h2>
 <ul>
