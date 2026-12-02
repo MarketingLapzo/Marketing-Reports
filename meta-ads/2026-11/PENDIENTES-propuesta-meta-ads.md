@@ -141,3 +141,33 @@ Alguien del equipo compartió esta tabla (noviembre, MXN): Google $203k · 37 le
   - Cruce de los 91 negocios abiertos con HubSpot (solo lectura, 2 dic): 88 tienen contactos; 3 sin contacto (Ryder, Tingo, Santander). **111 contactos** (110 con correo; 2 con correo personal). Etapa de esos contactos: SQL u «Oportunidad calificada».
   - Ojo: en HubSpot hay 1,466 contactos en etapa SQL y **30,632** en «Oportunidad calificada» → la etapa no sirve para armar la exclusión; usar «contactos con negocio abierto».
   - Clientes activos: cruzar por nombre es poco confiable (nombres de plataforma). Mejor pedir a Ventas/CS los correos de los usuarios administradores de las 244 cuentas, o marcar las empresas en HubSpot.
+
+## Audiencias nuevas desde cero (acordado 2 dic 2026) · reemplaza las 4 listas de la propuesta
+
+No se usan las audiencias existentes. Todas nuevas (reglas a validar con quien administra HubSpot; crearlas sí modifica HubSpot):
+
+| # | Nombre | Quiénes | Tamaño aprox. | Uso |
+|---|---|---|---|---|
+| 1 | AUD · Clientes activos | Contactos de las 244 empresas que pagan hoy (correos de Ventas/CS o propiedad «Cliente activo = Sí») | ~500 | Excluir de venta · semilla de parecidos |
+| 2 | AUD · Negocios abiertos | Contactos ligados a negocio abierto (lead calificado, prospección, propuesta, negociación, cierre, hot deal, nurturing) | ~111 | Excluir de venta |
+| 3 | AUD · Exclientes | Contactos de empresas que fueron clientes y no están en las 244 | ~1,000 empresas | Recuperación (fase 2) |
+| 4 | AUD · Negocios perdidos 12 meses | Contactos con negocio «Perdido» en 12 meses (sin descalificados) | por calcular | Remarketing con otro producto (fase 2) |
+| 5 | AUD · SQL recientes 12 meses | Contactos cuyo negocio llegó a SQL o más en 12 meses | por calcular | Semilla de parecidos junto con la 1 (reemplaza «Lista Dinámica SQLs») |
+
+Uso por frente: Prospección incluye abierto + parecidos a 1 y 5, excluye 1, 2 y registrados 30 días · Remarketing incluye visitantes del sitio (píxel 180 días) y registrados sin avanzar, excluye 1 y 2 · Contenido excluye 1 · Recuperación incluye 3 y 4, excluye 1 y 2. Google: 1 y 2 como exclusión.
+
+Se retiran (archivar a las 2 semanas): todas las audiencias actuales de HubSpot y las listas subidas a mano en Meta. Cambiar semillas reinicia el aprendizaje: todo junto en la semana 1.
+
+## Destino de las piezas por frente
+
+- Prospección: página web con formulario (como hoy; mejor medición).
+- Remarketing: página «agenda tu demo»; prueba de WhatsApp 4 semanas con ~15% del presupuesto de remarketing (~$1,700/mes), comparando % que llega a demo. Condición: respuesta de Ventas en menos de 1 h y cada conversación registrada en HubSpot.
+- Contenido: página de registro al seminario o guía.
+- Mensaje directo (IG/Messenger) y formulario de Facebook (Lead Ads): no como destino principal; solo pruebas.
+
+## Campaña «Lo nuevo de Lapzo» (fase 2, venta cruzada y recuperación)
+
+- Conjunto A · Clientes activos (lista 1): «Ya usas Lapzo, suma AI Course Builder». Mide productos agregados. Destino: página del producto o su ejecutivo de cuenta. Presupuesto chico ($2,000–$3,000/mes), cuidar frecuencia.
+- Conjunto B · Exclientes (lista 3): «Lapzo cambió: mira lo nuevo». Mide regresos a demo. Destino: página de demo.
+- Separados por mensaje, medición y presupuesto. Los clientes siguen excluidos de los demás frentes.
+- Complemento de CS, correo y avisos en la plataforma; coordinar con Ventas y CS. Ideal para lanzamientos.
