@@ -116,3 +116,15 @@ Alguien del equipo compartió esta tabla (noviembre, MXN): Google $203k · 37 le
   - Dónde va: diapositiva de «Fugas críticas» o de «Optimización por calidad».
   - Mensaje: «Cada campaña cuenta registros con una regla distinta; TaaS se ve mejor de lo que es (5 registros → 1 contacto en RRHH). Propuesta: misma regla para todas, sin "solo ver"».
   - Respaldo: tabla en `guia-respaldo-propuesta-meta-ads.md`.
+
+- **Por qué excluir a los SQL de los anuncios de venta** (para la diapositiva de audiencias o de nueva arquitectura):
+  - Un SQL ya está en proceso con Ventas: pagar por mostrarle «Solicita una demo» no trae a nadie nuevo.
+  - Si vuelve a llenar el formulario, Meta lo cuenta como registro nuevo y en HubSpot no es contacto nuevo (es parte de por qué 49 registros = 26 contactos).
+  - Ver «agenda tu demo» después de hablar con Ventas se siente desordenado.
+  - Excluir no es dejarlos sin anuncios: se les puede mostrar casos de éxito o testimonios en un frente aparte (opcional) que apoye a Ventas.
+
+- **Búsqueda pagada vs Meta, noviembre** (corrige la hoja 6 de la guía):
+  - HubSpot junta Google y Microsoft en «búsqueda pagada»: los 16 SQL son de los dos buscadores.
+  - Google $203,037 (03_Evaluacion $75,136 · 02_Aprendizaje $60,102 · A_Aprendizaje 2.0 $36,625 · A_Marca $21,172 · ACB Search $10,002). Microsoft $23,953 (A_Lapzo_Evaluaciones $12,339 · A_Aprendizaje 2.0 $11,614). Ninguno tiene campaña de seminario.
+  - Búsqueda pagada: $226,990 ÷ 16 SQL = $14,187. Meta producto: $46,819 ÷ 5 = $9,364.
+  - $3,055 por SQL de Meta sale de la tabla de BigQuery (16 SQL), no de HubSpot.
