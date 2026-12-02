@@ -40,10 +40,26 @@
   tr.pj td{color:var(--gris);font-style:italic}
   .ar{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;white-space:nowrap}
   .ar.g{background:#E6F5EF;color:var(--down)} .ar.r{background:var(--up);color:#fff} .ar.n{background:var(--grid);color:var(--gris)}
+  .qg{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+  .qr{display:grid;grid-template-columns:78px repeat(6,1fr);border:1.5px solid var(--borde);border-radius:10px;overflow:hidden}
+  .qr.hl{border-color:var(--meta)}
+  .qh{background:var(--lila);padding:7px 10px;display:flex;flex-direction:column;justify-content:center}
+  .qh b{font-size:15px;font-weight:800;color:var(--meta);line-height:1.1} .qh span{font-size:10px;color:var(--gris);line-height:1.25}
+  .qc{padding:6px 10px;border-left:1px solid var(--borde);display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+  .qc span{font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gris)}
+  .qc b{font-size:17px;font-weight:800;line-height:1.15}
+  .qc.win b{color:var(--down)}
+  .qc em{font-style:normal;font-size:10.5px;color:var(--gris);line-height:1.3}
+  .qc em.pc{color:var(--tinta);font-weight:600}
+  .ch{font-style:normal;font-size:10px;font-weight:800;border-radius:999px;padding:0 6px;margin:1px 0}
+  .ch.g{background:#E6F5EF;color:var(--down)} .ch.r{background:var(--up);color:#fff} .ch.n{background:var(--grid);color:var(--gris)}
+  .pline{font-size:12.5px;border:1.5px dashed var(--borde);border-radius:10px;padding:7px 12px;margin:6px 0}
+  .tot{font-size:11.5px;color:var(--gris)}
+  @media (max-width:760px){.qr{grid-template-columns:1fr 1fr 1fr}.qh{grid-column:1/-1}}
   .msg{background:var(--lila);border-radius:12px;padding:11px 15px;font-size:13.5px;margin:10px 0}
   .msg b{color:var(--meta)}
   .note{background:var(--amar);border-left:4px solid var(--amarb);border-radius:0 10px 10px 0;padding:9px 13px;font-size:12.5px;margin:10px 0}
-  .bars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;height:200px;margin:8px 0 4px;padding:0 6px;border-bottom:1.5px solid var(--borde)}
+  .bars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;height:170px;margin:8px 0 4px;padding:0 6px;border-bottom:1.5px solid var(--borde)}
   .bc{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
   .bc .v{font-size:13px;font-weight:800;margin-bottom:4px}
   .bc .b{width:56px;background:var(--meta);border-radius:6px 6px 0 0}
@@ -78,22 +94,16 @@
     <div class="card">
       <h3>Del dinero a la venta, por trimestre</h3>
       <div class="ds">Flechas: cambio contra el trimestre anterior. Q4 (oct–nov) se compara por promedio mensual.</div>
-      <table>
-        <thead><tr><th></th><th class="r">Inversión</th><th class="r">Registros (Meta)</th><th class="r">Contactos reales</th><th class="r">Demos</th><th class="r">SQL</th><th class="r">% contactos → SQL</th><th class="r">Costo por SQL</th><th class="r">Ventas</th></tr></thead>
-        <tbody>
-          <tr><td><b>Q1</b> ene–mar</td><td class="r">$110,304</td><td class="r">72</td><td class="r">73</td><td class="r">4</td><td class="r">1</td><td class="r">1%</td><td class="r">$110,304</td><td class="r">1 · Gustinos</td></tr>
-          <tr><td><b>Q2</b> abr–jun</td><td class="r">$126,945</td><td class="r">113</td><td class="r">93 <span class="ar g">▲ +27%</span></td><td class="r">7 <span class="ar g">▲ +75%</span></td><td class="r">1 <span class="ar n">=</span></td><td class="r">1%</td><td class="r">$126,945</td><td class="r">0</td></tr>
-          <tr><td><b>Q3</b> jul–sep</td><td class="r">$104,350</td><td class="r">152</td><td class="r">77 <span class="ar r">▼ −17%</span></td><td class="r">9 <span class="ar g">▲ +29%</span></td><td class="r">5 <span class="ar g">▲ +400%</span></td><td class="r">6%</td><td class="r">$20,870</td><td class="r">0</td></tr>
-          <tr class="q4"><td><b>Q4</b> oct–nov</td><td class="r">$74,310</td><td class="r">101</td><td class="r">47 <span class="ar r">▼ −8%/mes</span></td><td class="r">9 <span class="ar g">▲ +50%/mes</span></td><td class="r"><b>8</b> <span class="ar g">▲ +140%/mes</span></td><td class="r"><b>17%</b></td><td class="r"><b>$9,289</b></td><td class="r">1 · Fellows</td></tr>
-        </tbody>
-      </table>
+      <div class="qg"><div class="qr"><div class="qh"><b>Q1</b><span>Ene–mar</span></div><div class="qc "><span>Inversión</span><b>$110,304</b></div><div class="qc "><span>Registros</span><b>72</b><em>$1,532 c/u</em></div><div class="qc "><span>Contactos reales</span><b>73</b><em class="pc">101% de registros</em><em>$1,511 c/u</em></div><div class="qc "><span>Demos</span><b>4</b><em class="pc">5% de contactos</em><em>$27,576 c/u</em></div><div class="qc "><span>SQL</span><b>1</b><em class="pc">1% de contactos</em><em>$110,304 c/u</em></div><div class="qc win"><span>Ventas</span><b>1</b><em>Gustinos</em></div></div><div class="qr"><div class="qh"><b>Q2</b><span>Abr–jun</span></div><div class="qc "><span>Inversión</span><b>$126,945</b><i class="ch n">▲ +15%</i></div><div class="qc "><span>Registros</span><b>113</b><i class="ch g">▲ +57%</i><em>$1,123 c/u</em></div><div class="qc "><span>Contactos reales</span><b>93</b><i class="ch g">▲ +27%</i><em class="pc">82% de registros</em><em>$1,365 c/u</em></div><div class="qc "><span>Demos</span><b>7</b><i class="ch g">▲ +75%</i><em class="pc">8% de contactos</em><em>$18,135 c/u</em></div><div class="qc "><span>SQL</span><b>1</b><i class="ch n">= igual</i><em class="pc">1% de contactos</em><em>$126,945 c/u</em></div><div class="qc "><span>Ventas</span><b>0</b><i class="ch r">▼ −1</i></div></div><div class="qr"><div class="qh"><b>Q3</b><span>Jul–sep</span></div><div class="qc "><span>Inversión</span><b>$104,350</b><i class="ch n">▼ −18%</i></div><div class="qc "><span>Registros</span><b>152</b><i class="ch g">▲ +35%</i><em>$687 c/u</em></div><div class="qc "><span>Contactos reales</span><b>77</b><i class="ch r">▼ −17%</i><em class="pc">51% de registros</em><em>$1,355 c/u</em></div><div class="qc "><span>Demos</span><b>9</b><i class="ch g">▲ +29%</i><em class="pc">12% de contactos</em><em>$11,594 c/u</em></div><div class="qc "><span>SQL</span><b>5</b><i class="ch g">▲ +400%</i><em class="pc">6% de contactos</em><em>$20,870 c/u</em></div><div class="qc "><span>Ventas</span><b>0</b><i class="ch n">= igual</i></div></div><div class="qr hl"><div class="qh"><b>Q4</b><span>Oct–nov</span></div><div class="qc "><span>Inversión</span><b>$74,310</b><i class="ch n">▲ +7%</i></div><div class="qc "><span>Registros</span><b>101</b><i class="ch n">= igual</i><em>$736 c/u</em></div><div class="qc "><span>Contactos reales</span><b>47</b><i class="ch r">▼ −8%</i><em class="pc">47% de registros</em><em>$1,581 c/u</em></div><div class="qc "><span>Demos</span><b>9</b><i class="ch g">▲ +50%</i><em class="pc">19% de contactos</em><em>$8,257 c/u</em></div><div class="qc "><span>SQL</span><b>8</b><i class="ch g">▲ +140%</i><em class="pc">17% de contactos</em><em>$9,289 c/u</em></div><div class="qc win"><span>Ventas</span><b>1</b><i class="ch g">▲ +1</i><em>Fellows</em></div></div></div>
+      <div class="pline"><b>Si diciembre sigue igual que oct–nov:</b> Q4 cerraría con <b>~$111,000 invertidos y ~12 SQL</b> (contra 5 en Q3), con el mismo costo por SQL de <b>$9,289</b>.</div>
+      <div class="tot"><b>Total ene–nov:</b> $415,909 → 438 registros → 290 contactos reales ($1,434 c/u) → 29 demos → 15 SQL ($27,727 c/u) → 2 ventas</div>
       <div class="msg"><b>Lo importante:</b> el costo por contacto casi no cambió en el año (~$1,350–$1,580), pero el % de contactos que llega a SQL pasó de <b>1% a 17%</b>. Meta no se abarató trayendo más gente: mejoró porque la gente que trae avanza más.</div>
-      <div class="ds" style="margin-top:10px">Costo por SQL de Meta producto, por trimestre (la barra rayada es Q4 proyectado al cierre de diciembre)</div>
+      <div class="ds" style="margin-top:10px">Costo por SQL de Meta producto, por trimestre (Q4 = oct–nov)</div>
       <div class="bars">
         <div class="bc"><div class="v">$110,304</div><div class="b" style="height:150px"></div></div>
         <div class="bc"><div class="v">$126,945</div><div class="b" style="height:172px"></div></div>
         <div class="bc"><div class="v">$20,870</div><div class="b" style="height:28px"></div></div>
-        <div class="bc"><div class="v">$9,289</div><div class="b pj" style="height:13px"></div></div>
+        <div class="bc"><div class="v">$9,289</div><div class="b" style="height:13px"></div></div>
       </div>
       <div class="bl"><div>Q1</div><div>Q2</div><div>Q3</div><div>Q4</div></div>
     </div>
