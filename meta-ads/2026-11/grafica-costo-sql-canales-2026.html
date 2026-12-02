@@ -61,6 +61,15 @@
   .pjust{font-size:12px;line-height:1.5;border:1.5px dashed var(--borde);border-radius:10px;padding:8px 12px;margin:6px 0 4px;color:var(--tinta)} .pjust ul{margin:3px 0 0 18px;padding:0}
   .extra{border-top:3px solid var(--borde);padding:18px 0 6px;margin:32px 0 10px;font-size:13px;color:var(--gris)} .extra span{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gris2)} .extra b{display:block;font-size:20px;font-weight:800;color:var(--tinta);margin:2px 0 4px}
   .pline{font-size:13px;border:1.5px dashed var(--borde);border-radius:10px;padding:8px 14px;margin:-2px 0 10px;color:var(--tinta)}
+  .ft{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 10px}
+  .ft th{text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--borde);color:var(--gris);font-weight:600}
+  .ft td{padding:6px 8px;border-bottom:1px solid var(--borde);vertical-align:top}
+  .ft td,.ft th{text-align:left!important}
+  #fugas .ft td:nth-child(n+2):nth-child(-n+5),#fugas .ft th:nth-child(n+2):nth-child(-n+5){text-align:right!important}
+  .ft td.ctr{font-weight:800}
+  .tg{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px}
+  .tg.r{background:var(--up);color:#fff} .tg.g{background:#E6F5EF;color:var(--down)}
+  .fl{margin:6px 0 4px 18px;padding:0;font-size:13px;line-height:1.55}
   .warn{border:2px solid #F2A93B;background:#FFF7E8;border-radius:12px;padding:12px 16px;margin:28px 0 16px;font-size:13px;line-height:1.5}
   .warn b{display:block;font-size:15px;margin-bottom:2px;color:var(--tinta)}
   *{box-sizing:border-box}
@@ -122,6 +131,51 @@
         <li><b>Contactos reales</b> = contactos nuevos de redes sociales pagadas en HubSpot (sin seminario web).</li>
 
       </ul></div>
+  </div>
+
+  <div class="extra"><span>Sección adicional</span><b>Meta Ads · puntos de fuga</b>Dónde se pierde el dinero entre el anuncio y la venta, por qué un buen CTR no basta y cómo medir mejor.</div>
+
+  <div class="card" id="fugas">
+    <h2>Un buen CTR no significa buenos prospectos</h2>
+    <div class="ds">Noviembre 2026, conjuntos de producto ordenados de mayor a menor CTR (% de personas que dieron clic al ver el anuncio). Contactos según HubSpot, primera interacción con anuncio.</div>
+    <table class="ft"><thead><tr><th>Conjunto</th><th>CTR</th><th>Registros (Meta)</th><th>Contactos reales</th><th>Costo por contacto</th><th>Resultado</th></tr></thead><tbody><tr><td>TaaS · Advantage+ (abierto)</td><td class="ctr">2.07%</td><td>3</td><td>3</td><td>$1,771</td><td></td></tr><tr><td>TaaS · parecidos a C-level</td><td class="ctr">1.78%</td><td>2</td><td>0</td><td>—</td><td><span class="tg r">pocos o 0 contactos</span></td></tr><tr><td>TaaS · parecidos a RRHH</td><td class="ctr">1.54%</td><td>5</td><td>1</td><td>$4,724</td><td><span class="tg r">pocos o 0 contactos</span></td></tr><tr><td>P1 · Core Audience (abierto)</td><td class="ctr">1.37%</td><td>4</td><td>3</td><td>$703</td><td><span class="tg g">contacto barato</span></td></tr><tr><td>ACB · intereses RH</td><td class="ctr">1.28%</td><td>8</td><td>2</td><td>$2,154</td><td></td></tr><tr><td>ACB · Advantage+ (abierto)</td><td class="ctr">1.12%</td><td>7</td><td>5</td><td>$1,423</td><td><span class="tg g">contacto barato</span></td></tr><tr><td>ACB · parecidos a SQL</td><td class="ctr">1.00%</td><td>2</td><td>3</td><td>$1,918</td><td></td></tr><tr><td>P1 · LAL&amp;RMKT Mayo 2026</td><td class="ctr">0.86%</td><td>17</td><td>4</td><td>$2,948</td><td><span class="tg g">la única venta (Fellows)</span></td></tr></tbody></table>
+    <div class="sread"><b>Qué se ve:</b> los dos conjuntos con <b>mejor CTR</b> (TaaS, 2.07% y 1.78%) trajeron 3 y 0 contactos. El de <b>peor CTR</b> (P1 LAL&amp;RMKT, 0.86%) trajo la <b>única venta</b> del mes. El CTR mide si el anuncio llama la atención, no si la persona encaja con Lapzo.</div>
+  </div>
+
+  <div class="card">
+    <h2>Por qué un CTR alto puede engañar</h2>
+    <ul class="fl">
+      <li><b>Mide curiosidad, no intención:</b> un anuncio llamativo atrae clics de gente que no decide en RH (estudiantes, buscadores de empleo, otras áreas).</li>
+      <li><b>Ubicaciones automáticas:</b> en red de audiencias, Threads o notificaciones hay muchos clics accidentales o de poca calidad.</li>
+      <li><b>Edades fuera del perfil:</b> TaaS empieza en 18 años; 18–24 da los registros más baratos ($258) pero no es quien compra.</li>
+      <li><b>Meta optimiza lo que le pedimos:</b> busca clics y formularios baratos, y nunca se entera de quién llegó a SQL.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Los puntos de fuga, del anuncio a la venta</h2>
+    <table class="ft"><thead><tr><th>#</th><th>Punto de fuga</th><th>Dato</th><th>Qué se pierde</th></tr></thead><tbody>
+      <tr><td>1</td><td>Registro → contacto real</td><td>49 registros → 26 contactos (<b>53%</b>) en noviembre</td><td>Casi la mitad de lo que Meta cuenta no es una persona nueva</td></tr>
+      <tr><td>2</td><td>Contacto → demo</td><td>26 → 5 (<b>19%</b>)</td><td>8 de cada 10 contactos no llegan a demo. En la auditoría, 4 de 9 esperaron casi 3 días a que Ventas los contactara</td></tr>
+      <tr><td>3</td><td>HubSpot no avisa a Meta</td><td><b>0 de 20</b> SQL avisados desde junio</td><td>Meta no aprende quién sí sirve</td></tr>
+      <tr><td>4</td><td>Clientes sin excluir</td><td>La exclusión tiene <b>15 contactos</b> para 244 clientes activos; TaaS no excluye a nadie</td><td>Se paga por mostrar anuncios de venta a quien ya compró</td></tr>
+      <tr><td>5</td><td>Conjuntos que no aprenden</td><td>9 conjuntos con <b>1.3 registros por semana</b> cada uno (Meta pide ~50)</td><td>Meta reparte el dinero casi al azar</td></tr>
+      <tr><td>6</td><td>Reglas de conteo distintas</td><td>TaaS cuenta a quien <b>solo vio</b> el anuncio</td><td>TaaS se ve mejor de lo que es (5 registros → 1 contacto en RRHH)</td></tr>
+      <tr><td>7</td><td>Interrupciones</td><td>Sin anuncios del 21 al 23 nov por límite de gasto; 44 registros del 1 al 18 y <b>5</b> del 19 al 30</td><td>Cada pausa reinicia parte del aprendizaje</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="card">
+    <h2>Cómo medir mejor</h2>
+    <table class="ft"><thead><tr><th>Hoy se mira</th><th>Mejor mirar</th><th>Por qué</th></tr></thead><tbody>
+      <tr><td>CTR</td><td><b>Costo por contacto real</b> (HubSpot)</td><td>Cuenta solo personas nuevas que sí llegaron</td></tr>
+      <tr><td>Costo por registro (Meta)</td><td><b>Costo por SQL</b></td><td>Es lo que se acerca a una venta</td></tr>
+      <tr><td>Registros totales</td><td><b>% de registros que son contacto real</b> (meta ≥ 70%)</td><td>Detecta registros repetidos, clientes y datos falsos</td></tr>
+      <tr><td>—</td><td><b>% de contactos que llegan a demo</b> (meta ≥ 25%)</td><td>Mide la calidad del prospecto y la rapidez de Ventas</td></tr>
+      <tr><td>—</td><td><b>% con correo de empresa y 50+ colaboradores</b></td><td>Señal temprana de calidad, antes de la demo</td></tr>
+      <tr><td>Resultados por campaña</td><td><b>Resultados por conjunto y por ubicación</b></td><td>Encuentra dónde se va el dinero sin contactos</td></tr>
+    </tbody></table>
+    <div class="note">Para lograrlo: misma regla de conteo en todas las campañas (sin «solo ver»), avisos de SQL y cliente de HubSpot a Meta, lista activa de clientes como exclusión y un tablero semanal con estos indicadores.</div>
   </div>
 
   <div class="extra"><span>Sección adicional</span><b>Meta comparado con búsqueda pagada (Google + Microsoft)</b>Contexto para ver a Meta junto a los otros canales. HubSpot junta Google y Microsoft en «búsqueda pagada», así que sus SQL no se pueden separar.</div>
