@@ -217,8 +217,8 @@
   .fun.sm .fstep em i{font-style:normal;color:var(--rojo);font-weight:700}
   .fstep.pend{background:#EEEEF3;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,14px 50%);border-radius:0 10px 10px 0;margin-right:0}
   .fstep.pend b{color:var(--gris2)}
-  .flowx{display:grid;grid-template-columns:170px 1fr 210px 1fr 170px;align-items:center;gap:8px;margin:34px 0 16px;flex-shrink:0}
-  .fnode{border-radius:14px;padding:24px 16px;text-align:center}
+  .flowx{display:grid;grid-template-columns:170px 1fr 210px 1fr 170px;align-items:center;gap:8px;margin:14px 0 10px;flex-shrink:0}
+  .fnode{border-radius:14px;padding:18px 14px;text-align:center}
   .fnode span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
   .fnode b{display:block;font-size:24px;font-weight:800;margin:2px 0}
   .fnode em{display:block;font-style:normal;font-size:11.5px;line-height:1.35}
@@ -233,7 +233,7 @@
   .fline:after{content:"";position:absolute;right:-2px;top:-5px;border-left:10px solid var(--tinta);border-top:6.5px solid transparent;border-bottom:6.5px solid transparent}
   .fdet{font-size:12px;color:var(--gris);line-height:1.45} .fdet b{color:var(--tinta)} .fdet .g{color:var(--gris2)}
   .fok{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--tinta);background:#E6F5EF;border-radius:999px;padding:3px 10px}
-  .fret{position:relative;border:2.5px dashed var(--rojo);border-radius:16px;padding:20px 22px;margin:18px 0 24px;flex-shrink:0;display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:center}
+  .fret{position:relative;border:2.5px dashed var(--rojo);border-radius:16px;padding:12px 20px;margin:12px 0 14px;flex-shrink:0;display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:center}
   .fretl b{display:block;font-size:16px;font-weight:800;color:var(--tinta);margin:6px 0 6px;line-height:1.3}
   .fno{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--rojo);border-radius:999px;padding:3px 10px}
   .fcmp{display:grid;grid-template-columns:1.3fr 1fr 1fr;column-gap:16px;row-gap:2px;align-items:center}
@@ -288,6 +288,11 @@
   .tcells b{font-size:20px;font-weight:800;color:var(--tinta);margin-right:6px}
   .tcells em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--tinta)}
   .tcells .tw b{color:var(--verde)}
+  .regx{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;background:#FFF7E8;border-radius:14px;padding:12px 18px;margin:6px 0 0;flex-shrink:0}
+  .rxl span{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gris2)}
+  .rxl b{display:block;font-size:22px;font-weight:800;color:var(--tinta)}
+  .rxt{font-size:13px;color:var(--texto);line-height:1.4}
+  .rxt b{color:var(--tinta)}
   .mtot{font-size:13px;color:var(--texto);background:var(--lila);border-radius:10px;padding:7px 14px;margin-bottom:6px;flex-shrink:0}
   .mtot b{color:var(--violeta)} .mtot .gw{color:var(--verde);font-weight:800}
   .mdef{font-size:11.5px;color:var(--gris);line-height:1.4;margin-bottom:10px;flex-shrink:0} .mdef b{color:var(--tinta)}
@@ -356,7 +361,7 @@
     .slide::before{left:20px}
     .num{right:20px;top:28px}
     h1{font-size:24px}
-    .grid3,.grid4,.steps,.main1,.kpis,.sumg,.split,.months,.rowc,.slow,.ch,.cr,.fun,.ctxr,.attr,.circ,.v1,.loop,.mcs,.mrowf,.flowx,.fret,.fcmp{grid-template-columns:1fr}
+    .grid3,.grid4,.steps,.main1,.kpis,.sumg,.split,.months,.rowc,.slow,.ch,.cr,.fun,.ctxr,.attr,.circ,.v1,.loop,.mcs,.regx,.mrowf,.flowx,.fret,.fcmp{grid-template-columns:1fr}
     .ct{display:block;overflow-x:auto}
     .grid4{grid-template-rows:none}
     .level{grid-template-columns:1fr}
@@ -486,6 +491,13 @@
       <div class="fok">✓ Funciona</div>
     </div>
     <div class="fnode win"><span>Venta</span><b>1 cliente</b><em>Fellows · $60,000</em></div>
+  </div>
+  <div class="regx">
+    <div class="rxl"><span>¿Registro = contacto nuevo?</span><b>No siempre</b></div>
+    <div class="rxm">
+      <div class="attbar"><i style="width:53.1%;background:var(--violeta)">26 nuevos</i><i style="width:10.2%;background:#A996FF">5</i><i style="width:4.1%;background:var(--lila2)">2</i><i class="nolink" style="width:32.7%">16 sin vínculo</i></div>
+      <div class="rxt">De <b>49 registros</b> que cuenta Meta, solo <b>26 fueron contactos nuevos</b> ligados a los anuncios. Los otros 23: <b>5 ya existían</b>, <b>2 llegaron por otro canal</b> y <b>16 sin vínculo</b> (repetidos, gente que solo vio el anuncio o datos que no sirven).</div>
+    </div>
   </div>
   <div class="fret">
     <div class="fretl"><div class="fnum r">3</div><b>HubSpot le avisa a Meta quién sirvió</b><span class="fno">✕ Aquí se rompe</span></div>
