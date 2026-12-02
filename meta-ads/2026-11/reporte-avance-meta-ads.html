@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avance Meta Ads</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--tinta:#211435;--gris:#5E5778;--gris2:#8A85A0;--borde:#E4E1EE;--grid:#EFEDF5;--fondo:#ffffff;--lila:#EBECFE;
+        --meta:#7D4DE5;--google:#1F6FA8;--ms:#7EB6D9;--up:#D93A5B;--down:#019B63;--amar:#FFF7E8;--amarb:#F2A93B}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tinta:#F2F0F8;--gris:#B9B4CC;--gris2:#8F89A6;--borde:#332B47;--grid:#2A2340;--fondo:#17111F;--lila:#2A2340;--meta:#A88BF0;--google:#5AA3D6;--amar:#2B2418}}
+  :root[data-theme="dark"]{--tinta:#F2F0F8;--gris:#B9B4CC;--gris2:#8F89A6;--borde:#332B47;--grid:#2A2340;--fondo:#17111F;--lila:#2A2340;--meta:#A88BF0;--google:#5AA3D6;--amar:#2B2418}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Poppins,Arial,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.5}
+  .page{max-width:1040px;margin:0 auto;padding:28px 16px 48px}
+  .tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--meta)}
+  h1{font-size:28px;margin:4px 0;font-weight:800;line-height:1.2}
+  .sub{color:var(--gris);font-size:14px;margin-bottom:18px}
+  .idx{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .idx a{font-size:12.5px;text-decoration:none;color:var(--tinta);border:1.5px solid var(--borde);border-radius:999px;padding:4px 12px}
+  .idx a:hover{border-color:var(--meta);color:var(--meta)}
+  section{margin:0 0 28px}
+  .sh{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+  .sh .n{font-size:13px;font-weight:800;color:#fff;background:var(--meta);border-radius:8px;padding:2px 9px}
+  .sh h2{font-size:20px;margin:0;font-weight:800}
+  .card{border:1.5px solid var(--borde);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .card h3{font-size:15px;margin:0 0 4px;font-weight:800}
+  .ds{font-size:12.5px;color:var(--gris);margin-bottom:8px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+  .kpi{border:1.5px solid var(--borde);border-radius:12px;padding:10px 14px}
+  .kpi span{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+  .kpi b{display:block;font-size:24px;font-weight:800}
+  .kpi em{font-style:normal;font-size:12px;color:var(--gris)}
+  .kpi.hl{background:var(--lila);border-color:transparent} .kpi.hl b{color:var(--meta)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--borde);color:var(--gris);font-weight:600;font-size:12px}
+  td{padding:7px 8px;border-bottom:1px solid var(--borde);vertical-align:top}
+  td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+  tr.q4 td{background:var(--lila)}
+  tr.pj td{color:var(--gris);font-style:italic}
+  .ar{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;white-space:nowrap}
+  .ar.g{background:#E6F5EF;color:var(--down)} .ar.r{background:var(--up);color:#fff} .ar.n{background:var(--grid);color:var(--gris)}
+  .msg{background:var(--lila);border-radius:12px;padding:11px 15px;font-size:13.5px;margin:10px 0}
+  .msg b{color:var(--meta)}
+  .note{background:var(--amar);border-left:4px solid var(--amarb);border-radius:0 10px 10px 0;padding:9px 13px;font-size:12.5px;margin:10px 0}
+  .bars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;height:200px;margin:8px 0 4px;padding:0 6px;border-bottom:1.5px solid var(--borde)}
+  .bc{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+  .bc .v{font-size:13px;font-weight:800;margin-bottom:4px}
+  .bc .b{width:56px;background:var(--meta);border-radius:6px 6px 0 0}
+  .bc .b.pj{background:repeating-linear-gradient(45deg,var(--meta),var(--meta) 5px,#A88BF0 5px,#A88BF0 10px);opacity:.6}
+  .bl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center;font-size:12px;color:var(--gris);padding:6px 6px 0}
+  .flow{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:center;margin:10px 0}
+  .fx{border-radius:10px;padding:10px;text-align:center;font-size:12.5px}
+  .fx b{display:block;font-size:14px}
+  .fx.ig{background:var(--meta);color:#fff} .fx.go{background:var(--google);color:#fff} .fx.sq{background:var(--lila)}
+  .fa{text-align:center;font-weight:800;color:var(--gris)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ok{border:2px solid var(--down)} .bad{border:2px solid var(--up)}
+  .lbl{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .ok .lbl{color:var(--down)} .bad .lbl{color:var(--up)}
+  .chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;margin:1px 2px}
+  .chip.ex{background:#FBE9ED;color:var(--up)} .chip.in{background:#E6F5EF;color:var(--down)} .chip.sd{background:var(--lila);color:var(--meta)}
+  ul{margin:4px 0 4px 18px;padding:0;font-size:13px}
+  li{margin:3px 0}
+  .foot{font-size:11.5px;color:var(--gris);border-top:1px solid var(--borde);padding-top:10px;margin-top:24px}
+  @media (max-width:760px){.kpis,.two{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.fa{transform:rotate(90deg)}}
+  @media print{.idx{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body><div class="page">
+  <div class="tag">Meta Ads · avance de la auditoría</div>
+  <h1>Cómo vamos con Meta producto y qué proponemos</h1>
+  <div class="sub">Enero a noviembre 2026. Meta = solo campañas de producto (P1, AI Course Builder, TaaS); sin seminario web ni reclutamiento. Contactos, demos, SQL y ventas salen de HubSpot.</div>
+  <nav class="idx"><a href="#q">1 · Por trimestre</a><a href="#q4">2 · Cómo cerraría Q4</a><a href="#y25">3 · Contra 2025</a><a href="#fugas">4 · Fugas</a><a href="#doble">5 · Doble conteo</a><a href="#canal">6 · Dividir Marketing</a><a href="#aud">7 · Audiencias</a><a href="#sig">8 · Siguientes pasos</a></nav>
+
+  <section id="q">
+    <div class="sh"><span class="n">1</span><h2>Comparación por trimestre</h2></div>
+    <div class="card">
+      <h3>Del dinero a la venta, por trimestre</h3>
+      <div class="ds">Flechas: cambio contra el trimestre anterior. Q4 (oct–nov) se compara por promedio mensual.</div>
+      <table>
+        <thead><tr><th></th><th class="r">Inversión</th><th class="r">Registros (Meta)</th><th class="r">Contactos reales</th><th class="r">Demos</th><th class="r">SQL</th><th class="r">% contactos → SQL</th><th class="r">Costo por SQL</th><th class="r">Ventas</th></tr></thead>
+        <tbody>
+          <tr><td><b>Q1</b> ene–mar</td><td class="r">$110,304</td><td class="r">72</td><td class="r">73</td><td class="r">4</td><td class="r">1</td><td class="r">1%</td><td class="r">$110,304</td><td class="r">1 · Gustinos</td></tr>
+          <tr><td><b>Q2</b> abr–jun</td><td class="r">$126,945</td><td class="r">113</td><td class="r">93 <span class="ar g">▲ +27%</span></td><td class="r">7 <span class="ar g">▲ +75%</span></td><td class="r">1 <span class="ar n">=</span></td><td class="r">1%</td><td class="r">$126,945</td><td class="r">0</td></tr>
+          <tr><td><b>Q3</b> jul–sep</td><td class="r">$104,350</td><td class="r">152</td><td class="r">77 <span class="ar r">▼ −17%</span></td><td class="r">9 <span class="ar g">▲ +29%</span></td><td class="r">5 <span class="ar g">▲ +400%</span></td><td class="r">6%</td><td class="r">$20,870</td><td class="r">0</td></tr>
+          <tr class="q4"><td><b>Q4</b> oct–nov</td><td class="r">$74,310</td><td class="r">101</td><td class="r">47 <span class="ar r">▼ −8%/mes</span></td><td class="r">9 <span class="ar g">▲ +50%/mes</span></td><td class="r"><b>8</b> <span class="ar g">▲ +140%/mes</span></td><td class="r"><b>17%</b></td><td class="r"><b>$9,289</b></td><td class="r">1 · Fellows</td></tr>
+        </tbody>
+      </table>
+      <div class="msg"><b>Lo importante:</b> el costo por contacto casi no cambió en el año (~$1,350–$1,580), pero el % de contactos que llega a SQL pasó de <b>1% a 17%</b>. Meta no se abarató trayendo más gente: mejoró porque la gente que trae avanza más.</div>
+      <div class="ds" style="margin-top:10px">Costo por SQL de Meta producto, por trimestre (la barra rayada es Q4 proyectado al cierre de diciembre)</div>
+      <div class="bars">
+        <div class="bc"><div class="v">$110,304</div><div class="b" style="height:150px"></div></div>
+        <div class="bc"><div class="v">$126,945</div><div class="b" style="height:172px"></div></div>
+        <div class="bc"><div class="v">$20,870</div><div class="b" style="height:28px"></div></div>
+        <div class="bc"><div class="v">$9,289</div><div class="b pj" style="height:13px"></div></div>
+      </div>
+      <div class="bl"><div>Q1</div><div>Q2</div><div>Q3</div><div>Q4</div></div>
+    </div>
+  </section>
+
+  <section id="q4">
+    <div class="sh"><span class="n">2</span><h2>Cómo cerraría Q4</h2></div>
+    <div class="kpis">
+      <div class="kpi"><span>Inversión proyectada</span><b>~$111,000</b><em>▲ +7% vs Q3</em></div>
+      <div class="kpi hl"><span>SQL proyectados</span><b>~12</b><em>contra 5 en Q3</em></div>
+      <div class="kpi"><span>Costo por SQL</span><b>$9,289</b><em>no cambia con la proyección</em></div>
+      <div class="kpi"><span>Ventas</span><b>1</b><em>Fellows · $60,000</em></div>
+    </div>
+    <div class="note"><b>Supuesto:</b> diciembre igual al promedio de octubre y noviembre. Es optimista: diciembre suele bajar y la segunda mitad de noviembre ya cayó (44 registros del 1 al 18 contra 5 del 19 al 30). Sirve para comparar con Q3, no como meta.</div>
+  </section>
+
+  <section id="y25">
+    <div class="sh"><span class="n">3</span><h2>Comparación con 2025</h2></div>
+    <div class="kpis">
+      <div class="kpi"><span>2025 · pipeline total</span><b>$9.99 M</b><em>todos los canales</em></div>
+      <div class="kpi"><span>2025 · SQL</span><b>765</b><em>ticket promedio $12,926</em></div>
+      <div class="kpi hl"><span>2025 · costo por SQL</span><b>$3,302</b><em>$2,526,278 ÷ 765 · todos los canales</em></div>
+      <div class="kpi"><span>2026 · Meta producto Q4</span><b>$9,289</b><em>solo Meta</em></div>
+    </div>
+    <div class="note"><b>No son la misma cuenta.</b> Los $3,302 de 2025 dividen toda la inversión entre <b>todos</b> los SQL (incluye outbound y referidos, que no cuestan anuncios). Los $9,289 son solo de Meta. Ese «~$4,000 por SQL» que se recordaba es el de 2025, todos los canales. <b>Para comparar 2026 con 2025 falta:</b> la inversión total de 2026 de todos los canales y los SQL totales de 2026 de la misma fuente que los 765.</div>
+  </section>
+
+  <section id="fugas">
+    <div class="sh"><span class="n">4</span><h2>Puntos de fuga</h2></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>#</th><th>Fuga</th><th>Dato</th><th>Acción</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Registro → contacto real</td><td>49 → 26 en noviembre (<b>53%</b>)</td><td>Excluir clientes y negocios abiertos; misma regla de conteo</td></tr>
+          <tr><td>2</td><td>Contacto → demo</td><td>26 → 5 (<b>19%</b>); hubo esperas de casi 3 días</td><td>Remarketing con casos de éxito; respuesta de Ventas en menos de 1 hora</td></tr>
+          <tr><td>3</td><td>HubSpot no avisa a Meta</td><td><b>0 de 20</b> SQL avisados desde junio</td><td>Activar avisos de registro calificado, SQL y cliente</td></tr>
+          <tr><td>4</td><td>Exclusión de clientes mal armada</td><td><b>15 contactos</b> para 244 clientes; puede incluir exclientes; TaaS no excluye a nadie</td><td>Lista desde Vitally (clientes activos) en todas las campañas</td></tr>
+          <tr><td>5</td><td>SQL ven anuncios de venta</td><td>~111 contactos en 91 negocios abiertos</td><td>Lista «Negocios abiertos · Excluir»</td></tr>
+          <tr><td>6</td><td>Conjuntos que no aprenden</td><td>9 conjuntos con <b>1.3 registros por semana</b> (Meta pide ~50)</td><td>Pasar a 5 conjuntos. Revisar «Aprendizaje limitado»</td></tr>
+          <tr><td>7</td><td>Buen CTR, malos prospectos</td><td>TaaS: mejor CTR (1.54–2.07%), <b>0 demos y 0 SQL</b></td><td>Medir por contacto real y SQL; pausar TaaS C-level</td></tr>
+          <tr><td>8</td><td>Reglas de conteo distintas</td><td>TaaS cuenta a quien <b>solo vio</b> el anuncio</td><td>Todas: 7 días clic + 1 día interacción, sin «solo ver»</td></tr>
+          <tr><td>9</td><td>Interrupciones</td><td>Sin anuncios del 21 al 23 nov por límite de gasto</td><td>Revisar límite de gasto antes de cada mes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="doble">
+    <div class="sh"><span class="n">5</span><h2>El doble conteo: un SQL, dos canales</h2></div>
+    <div class="card">
+      <div class="ds">Ejemplo: alguien conoce a Lapzo en Instagram y días después nos busca en Google.</div>
+      <div class="flow">
+        <div class="fx ig"><b>1 · Instagram</b>ve el anuncio y da clic</div><div class="fa">→</div>
+        <div class="fx go"><b>2 · Google</b>días después busca «Lapzo»</div><div class="fa">→</div>
+        <div class="fx sq"><b>3 · SQL</b>se registra y Ventas lo califica</div>
+      </div>
+      <div class="two">
+        <div class="card bad"><span class="lbl">Hoy · «todas las interacciones»</span><br>El SQL se cuenta para <b>Meta y para Google</b>: 2 veces. Por eso la suma por canal da 36 SQL de anuncios en noviembre, cuando el total real del mes fue 31. En HubSpot, con esta regla Meta tiene 117 contactos; con primera interacción, 96.</div>
+        <div class="card ok"><span class="lbl">Propuesta · «primera interacción»</span><br>El SQL se cuenta <b>solo para Instagram (Meta)</b>, el canal que trajo a la persona la primera vez. Cada SQL en un solo canal: la suma por canal siempre da el total real.</div>
+      </div>
+      <div class="note">En Meta pasa algo parecido: con «1-day view» (TaaS), Meta se anota el registro aunque la persona solo haya visto el anuncio y llegara después por Google. Por eso Meta y Google pueden contar el mismo registro.</div>
+    </div>
+  </section>
+
+  <section id="canal">
+    <div class="sh"><span class="n">6</span><h2>Dividir «Marketing» por canal</h2></div>
+    <div class="card">
+      <div class="ds">Hoy Ventas anota «Channel Demand = Marketing» en ~56 de los 91 negocios abiertos, sin decir de qué canal. Propuesta: un campo nuevo, «Canal de Marketing», de una sola opción.</div>
+      <table>
+        <thead><tr><th>Channel Demand (hoy)</th><th>Canal de Marketing (nuevo)</th><th>Cómo se llena</th></tr></thead>
+        <tbody>
+          <tr><td>Marketing</td><td><b style="color:var(--meta)">Mkt · Meta</b></td><td rowspan="5">Automático desde la <b>fuente original</b> del contacto en HubSpot (primera interacción). Ventas solo corrige si la persona dice otra cosa.</td></tr>
+          <tr><td>Marketing</td><td><b style="color:var(--google)">Mkt · Google</b></td></tr>
+          <tr><td>Marketing</td><td>Mkt · Microsoft</td></tr>
+          <tr><td>Marketing</td><td>Mkt · Seminario web</td></tr>
+          <tr><td>Marketing</td><td>Mkt · Orgánico / sitio</td></tr>
+        </tbody>
+      </table>
+      <div class="msg"><b>Para qué:</b> tener el conteo de Ventas por canal (hoy HubSpot da 5 SQL de Meta en noviembre y la tabla de BigQuery 16) y que cada SQL cuente en un solo canal. Lo aprueba Fer; lo crea quien administra HubSpot.</div>
+    </div>
+  </section>
+
+  <section id="aud">
+    <div class="sh"><span class="n">7</span><h2>Audiencias nuevas y cómo se usa cada una</h2></div>
+    <div class="card">
+      <div class="ds">Todas nuevas y activas (se actualizan solas). Las listas viejas se archivan a las 2 semanas.</div>
+      <table>
+        <thead><tr><th>Lista</th><th>Quiénes</th><th class="r">Tamaño aprox.</th><th>Uso</th></tr></thead>
+        <tbody>
+          <tr><td><b>1 · Clientes activos</b></td><td>Contactos de las 244 empresas activas, <b>desde Vitally</b> (no la etapa «Cliente» de HubSpot, que tiene 1,268 empresas con exclientes)</td><td class="r">~500</td><td><span class="chip ex">Excluir de venta</span><span class="chip sd">Semilla de parecidos</span><span class="chip in">«Lo nuevo de Lapzo»</span></td></tr>
+          <tr><td><b>2 · Negocios abiertos</b></td><td>Contactos con negocio en SQL, propuesta, negociación, cierre, nurturing</td><td class="r">~111</td><td><span class="chip ex">Excluir de venta</span></td></tr>
+          <tr><td><b>3 · Exclientes</b></td><td>Empresas que fueron clientes y no están en Vitally</td><td class="r">por calcular</td><td><span class="chip in">Recuperación (fase 2)</span></td></tr>
+          <tr><td><b>4 · Negocios perdidos 12 meses</b></td><td>Negocio «Perdido» en el último año</td><td class="r">por calcular</td><td><span class="chip in">Remarketing con otro producto (fase 2)</span></td></tr>
+          <tr><td><b>5 · SQL recientes 12 meses</b></td><td>Negocio que llegó a SQL o más en el último año</td><td class="r">por calcular</td><td><span class="chip sd">Semilla de parecidos</span></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px"><table>
+        <thead><tr><th>Frente de Meta</th><th>Incluye</th><th>Excluye</th><th>Destino</th></tr></thead>
+        <tbody>
+          <tr><td><b>Prospección</b> (60%)</td><td>Público abierto + parecidos a 1 y 5</td><td>1 · 2 · registrados 30 días</td><td>Página con formulario</td></tr>
+          <tr><td><b>Remarketing</b> (25%)</td><td>Visitantes del sitio · registrados sin avanzar</td><td>1 · 2</td><td>Agenda tu demo · prueba de WhatsApp</td></tr>
+          <tr><td><b>Contenido</b> (15%)</td><td>Público abierto</td><td>1</td><td>Registro al seminario</td></tr>
+          <tr><td><b>Lo nuevo de Lapzo</b> (fase 2)</td><td>1 (venta cruzada) · 3 (recuperación), en conjuntos separados</td><td>2</td><td>Página del producto / demo</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="sig">
+    <div class="sh"><span class="n">8</span><h2>Siguientes pasos</h2></div>
+    <div class="card">
+      <ul>
+        <li><b>Revisar «Aprendizaje limitado»</b> de cada conjunto de producto (columna «Entrega» en Meta).</li>
+        <li><b>Preguntas a Fer:</b> 244 o 260 clientes; correos de administradores de cuentas activas; qué pasó con Ixsteam y Atheneo; si cambian la etapa del contacto; qué cuentan como SQL; subcanal de Marketing; tiempo de respuesta.</li>
+        <li><b>Para comparar con 2025:</b> inversión total 2026 de todos los canales y SQL totales 2026 de la misma fuente que los 765.</li>
+        <li><b>Conectar Vitally con HubSpot</b> para que «Cliente activo» se actualice solo.</li>
+        <li><b>Pasar todo a la presentación</b> con un hallazgo y una acción por diapositiva, y el plan de mejora al final.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="foot">Fuentes: Meta Ads (inversión y registros), HubSpot (contactos, negocios, Anuncios y Audiencias; solo consultas de lectura), listas de Ventas (clientes activos y SQL activos, dic 2026) y cifras 2025 compartidas por la usuaria. Borrador del 2 de diciembre de 2026.</div>
+</div></body></html>
