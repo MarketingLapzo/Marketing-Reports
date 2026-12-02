@@ -106,3 +106,13 @@ Alguien del equipo compartió esta tabla (noviembre, MXN): Google $203k · 37 le
 - Caros o nulos: TaaS parecidos a RRHH $4,724 (5 registros → 1 contacto), TaaS parecidos a C-level $4,730 sin contactos, ACB intereses RH 8 registros → 2 contactos.
 - La única venta (Fellows) salió de «LAL&RMKT_SQL - ALL - Static_list_ Mayo_2026», que mezcla remarketing a SQL con públicos parecidos.
 - Acciones propuestas: pausar TaaS C-level, bajar TaaS RRHH, mover dinero a públicos abiertos, separar remarketing de parecidos, medir por contacto real y SQL. Confirmar con más semanas antes de cortar.
+
+## Para agregar a la presentación (después de leer la guía completa)
+
+- **Configuración de atribución distinta por campaña** (comprobado con capturas de Meta, 2 dic 2026):
+  - AI Course Builder: 7-day click (la más estricta).
+  - P1: 7-day click, 1-day engagement.
+  - TaaS: 7-day click, 1-day engagement, 1-day view (cuenta a quien solo vio el anuncio).
+  - Dónde va: diapositiva de «Fugas críticas» o de «Optimización por calidad».
+  - Mensaje: «Cada campaña cuenta registros con una regla distinta; TaaS se ve mejor de lo que es (5 registros → 1 contacto en RRHH). Propuesta: misma regla para todas, sin "solo ver"».
+  - Respaldo: tabla en `guia-respaldo-propuesta-meta-ads.md`.
