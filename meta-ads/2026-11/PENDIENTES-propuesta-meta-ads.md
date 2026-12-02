@@ -132,3 +132,9 @@ Alguien del equipo compartió esta tabla (noviembre, MXN): Google $203k · 37 le
 - **Separar remarketing de prospección** (hoja 7b de la guía): el conjunto «LAL&RMKT_SQL - ALL - Static_list_ Mayo_2026» de P1 junta 10 listas (SQL de mayo + públicos parecidos + expansión). $11,791 (25% de producto) → 17 registros → 4 contactos → 1 venta. El contacto de Fellows se creó el 12 nov, no podía estar en la lista de SQL de mayo (deducción: vino de parecidos o expansión). Para la diapositiva de nueva arquitectura.
 
 - **Dato de Fernando Nuñez (líder de Ventas), 2 dic 2026:** 260 clientes activos (empresas). HubSpot tiene 893 contactos en etapa «Cliente» (varias personas por empresa y posiblemente excliente sin actualizar). La lista de exclusión tiene 15 contactos. Pendiente: cuántos SQL vivos (en proceso comercial) hay hoy.
+
+- **Listas de Ventas (2 dic 2026):**
+  - «Clientes activos · Diciembre 2026»: 244 empresas «subscribed» (Fernando dijo 260). Nombres en formato de la plataforma (no de HubSpot); al menos un repetido (Regcheq). HubSpot tiene 1,268 empresas y 893 contactos en etapa «Cliente» → la etapa no sirve para excluir; usar esta lista (propiedad «Cliente activo = Sí» en HubSpot).
+  - «SQL activos · Diciembre 2026»: 91 negocios abiertos. Por etapa (aprox.): Propuesta enviada 35 · Nurturing 17 · Negociación 16 · Lead calificado 9 · Hot Deal 4 · Prospección 4 · Cierre 2 · Pendiente de aprobación 1. Por «Channel Demand»: Marketing ~56 · Outbound ~17 · OUT/SDE 6 · Recovered 2 · otros 3.
+  - De Meta (contacto de redes pagadas) en esa lista: Abramex, Consultoría Integra, Danone, Total Prevention, Cubica Industrial, ITM Group, Flexsteel (al menos 7). Ixsteam y Atheneo (SQL de nov) no aparecen: preguntar si se perdieron.
+  - «Channel Demand = Marketing» no separa Google / Meta / orgánico: proponer subcanal.
