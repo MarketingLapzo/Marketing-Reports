@@ -171,3 +171,31 @@ Se retiran (archivar a las 2 semanas): todas las audiencias actuales de HubSpot 
 - Conjunto B · Exclientes (lista 3): «Lapzo cambió: mira lo nuevo». Mide regresos a demo. Destino: página de demo.
 - Separados por mensaje, medición y presupuesto. Los clientes siguen excluidos de los demás frentes.
 - Complemento de CS, correo y avisos en la plataforma; coordinar con Ventas y CS. Ideal para lanzamientos.
+
+## Costo por SQL 2026 por canal (consultas de solo lectura, 2 dic 2026) · para diapositiva 1/7, Google y nueva arquitectura
+
+HubSpot junta Google y Microsoft en «búsqueda pagada»: se compara Búsqueda (Google + Microsoft) vs Meta producto.
+
+Gasto 2026 (ene–nov): Google $2,311,869 · Microsoft $282,492 · Búsqueda $2,594,261 (86% de anuncios) · Meta producto $415,909.
+
+| Mes | Búsqueda gasto | Meta gasto | Búsqueda SQL (B) | Costo B | Meta SQL (B) | Costo B | Búsqueda costo A | Meta costo A |
+|---|---|---|---|---|---|---|---|---|
+| Ene | $303,747 | $40,386 | 3 | $101,249 | 1 | $40,386 | — | — |
+| Feb | $239,260 | $38,758 | 5 | $47,852 | 1 | $38,758 | — | — |
+| Mar | $209,336 | $31,160 | 7 | $29,905 | 2 | $15,580 | — | — |
+| Abr | $167,183 | $26,522 | 3 | $55,728 | 0 | — | — | — |
+| May | $181,060 | $30,006 | 2 | $90,530 | 0 | — | — | — |
+| Jun | $204,122 | $70,417 | 7 | $29,160 | 2 | $35,209 | $15,702 | $23,472 |
+| Jul | $251,376 | $56,691 | 11 | $22,852 | 2 | $28,346 | $13,230 | $28,345 |
+| Ago | $279,915 | $26,414 | 7 | $39,988 | 0 | — | $9,997 | $8,805 |
+| Sep | $291,143 | $21,245 | 7 | $41,592 | 2 | $10,623 | $12,658 | $7,082 |
+| Oct | $240,129 | $27,491 | 14 | $17,152 | 10 | $2,749 | $14,125 | $6,873 |
+| Nov | $226,990 | $46,819 | 13 | $17,461 | 4 | $11,705 | $14,187 | $9,364 |
+| Ene–nov | $2,594,261 | $415,909 | 79 | $32,839 | 24 | $17,330 | | |
+
+- Forma A: contactos que pasaron a etapa SQL (solo desde junio). Forma B: negocios creados en el mes que hoy están en SQL o más (lead calificado, validación, hot deal, propuesta, negociación, pendiente de aprobación, ganado; sin «Passdown»).
+- Ventas ganadas ene–nov (por creación del negocio): Búsqueda 27 (~$96,000 c/u); Meta 4 (Tim Hortons, Gustinos, Prosesa, Fellows; ~$104,000 c/u).
+- Por campaña Meta: ene–may «andy» $166,832 → 1 SQL (Gustinos, TaaS RMKT). El remarketing de TaaS trajo Gustinos y Tim Hortons con poco presupuesto (argumento para el frente de remarketing). Jul: P1 LeadAds 44 registros → 4 contactos → 0 SQL (ejemplo de registros que no sirven). Jul total $56,691 → 1 SQL; ago $13,207.
+- No hubo un «antes» de $4,000: el mejor mes fue octubre ($2,749 B / $6,873 A).
+- Mensaje: «Meta da SQL más baratos que búsqueda desde septiembre; búsqueda da más volumen y más ventas. Por venta cuestan parecido (~$100,000). No es apagar uno: es darle a cada uno su papel».
+- Advertencias: forma B incluye contactos antiguos; redes pagadas puede incluir algo de LinkedIn; Microsoft no se separa en HubSpot; números chicos; negocios «Perdido» que pudieron pasar por SQL no contados.
