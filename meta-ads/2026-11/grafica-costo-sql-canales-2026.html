@@ -225,10 +225,12 @@ function quarters(){
   g+='</g>';
   Q.forEach((q,i)=>{
     const cx=P.l+gw*i+gw/2;
-    const cmp=(a,o,on)=>{const pc=Math.round((a-o)/o*100);return pc>0?`<span style="color:#FF8FA6;font-weight:700">▲ Cada SQL costó ${pc}% más que en ${on}</span>`:`<span style="color:#5FE0A8;font-weight:700">▼ Cada SQL costó ${Math.abs(pc)}% menos que en ${on}</span>`};
-    [[mc[i],'--meta',cx-bw-1,'Meta',ms_[i],mi[i],cmp(mc[i],bc[i],'Búsqueda')],[bc[i],'--google',cx+1,'Búsqueda',bs[i],bi[i],cmp(bc[i],mc[i],'Meta')]].forEach(([v,c,x0,n,sq,inv,cm])=>{
+    const line=(pc,txt)=>`<span style="color:${pc>0?'#FF8FA6':'#5FE0A8'};font-weight:700">${pc>0?'▲':'▼'} ${txt}</span>`;
+    const pb=Math.round((bc[i]-mc[i])/mc[i]*100), pm=Math.round((mc[i]-bc[i])/bc[i]*100);
+    const cmpB=line(pb,`Cada SQL costó ${Math.abs(pb)}% ${pb>0?'más':'menos'} que en Meta`)+'<br>'+line(pm,`Cada SQL de Meta costó ${Math.abs(pm)}% ${pm>0?'más':'menos'}`);
+    [[mc[i],'--meta',cx-bw-1,'Meta',ms_[i],mi[i],''],[bc[i],'--google',cx+1,'Búsqueda',bs[i],bi[i],cmpB]].forEach(([v,c,x0,n,sq,inv,cm])=>{
       const h=P.t+ih-y(v);
-      g+=`<path d="M${x0} ${P.t+ih} V${y(v)+4} Q${x0} ${y(v)} ${x0+4} ${y(v)} H${x0+bw-4} Q${x0+bw} ${y(v)} ${x0+bw} ${y(v)+4} V${P.t+ih} Z" fill="${css(c)}" data-t='${n} · ${q}<br>${cm}<br>SQL: ${sq}<br>Inversión: $${inv.toLocaleString("en-US")}'/>`;
+      g+=`<path d="M${x0} ${P.t+ih} V${y(v)+4} Q${x0} ${y(v)} ${x0+4} ${y(v)} H${x0+bw-4} Q${x0+bw} ${y(v)} ${x0+bw} ${y(v)+4} V${P.t+ih} Z" fill="${css(c)}" data-t='${n} · ${q}<br>${cm?cm+'<br>':''}SQL: ${sq}<br>Inversión: $${inv.toLocaleString("en-US")}'/>`;
       g+=`<text class="lbl" x="${x0+bw/2}" y="${y(v)-7}" text-anchor="middle" fill="${css('--tinta')}">${f(v)}</text>`;
     });
   });
