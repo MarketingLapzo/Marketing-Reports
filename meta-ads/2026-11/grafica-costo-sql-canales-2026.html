@@ -227,7 +227,7 @@ function quarters(){
     const cx=P.l+gw*i+gw/2;
     const line=(pc,txt)=>`<span style="color:${pc>0?'#FF8FA6':'#5FE0A8'};font-weight:700">${pc>0?'▲':'▼'} ${txt}</span>`;
     const pb=Math.round((bc[i]-mc[i])/mc[i]*100), pm=Math.round((mc[i]-bc[i])/bc[i]*100);
-    const cmpB=line(pb,`Cada SQL costó ${Math.abs(pb)}% ${pb>0?'más':'menos'} que en Meta`)+'<br>'+line(pm,`Cada SQL de Meta costó ${Math.abs(pm)}% ${pm>0?'más':'menos'}`);
+    const cmpB=line(pb,`${pb>0?'+':'−'}${Math.abs(pb)}% · cada SQL costó ${pb>0?'más':'menos'} que en Meta`)+'<br>'+line(pm,`${pm>0?'+':'−'}${Math.abs(pm)}% · cada SQL de Meta costó ${pm>0?'más':'menos'}`);
     [[mc[i],'--meta',cx-bw-1,'Meta',ms_[i],mi[i],''],[bc[i],'--google',cx+1,'Búsqueda',bs[i],bi[i],cmpB]].forEach(([v,c,x0,n,sq,inv,cm])=>{
       const h=P.t+ih-y(v);
       g+=`<path d="M${x0} ${P.t+ih} V${y(v)+4} Q${x0} ${y(v)} ${x0+4} ${y(v)} H${x0+bw-4} Q${x0+bw} ${y(v)} ${x0+bw} ${y(v)+4} V${P.t+ih} Z" fill="${css(c)}" data-t='${n} · ${q}<br>${cm?cm+'<br>':''}SQL: ${sq}<br>Inversión: $${inv.toLocaleString("en-US")}'/>`;
