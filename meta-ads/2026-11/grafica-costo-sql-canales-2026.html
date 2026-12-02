@@ -25,6 +25,15 @@
   .sg.meta{background:var(--meta)} .sg.goo{background:var(--google)} .sg.ms{background:var(--ms);color:var(--tinta)}
   .sread{font-size:12.5px;color:var(--tinta);background:var(--lila);border-radius:10px;padding:8px 12px;margin-top:6px}
   .sread b{color:var(--meta)}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:8px 0 10px}
+  .ph{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-bottom:6px}
+  .prow{display:grid;grid-template-columns:80px 1fr 48px;gap:10px;align-items:center;margin:8px 0}
+  .pn{font-size:13px;font-weight:600}
+  .pbar{height:26px;background:var(--grid);border-radius:4px;overflow:hidden}
+  .pbar i{display:block;height:100%;border-radius:0 4px 4px 0}
+  .prow b{font-size:22px;font-weight:800;text-align:right}
+  .pnote{font-size:12.5px;margin-top:4px} .pnote b{color:var(--meta)} .pnote .pu{color:var(--down)}
+  @media (max-width:760px){.pgrid{grid-template-columns:1fr}}
   *{box-sizing:border-box}
   body{margin:0;font-family:Poppins,Arial,sans-serif;background:var(--fondo);color:var(--tinta)}
   .page{max-width:1040px;margin:0 auto;padding:28px 16px 40px}
@@ -68,17 +77,21 @@
   <h1>Costo por SQL por canal, enero a noviembre</h1>
   <div class="sub"><b>Meta se mide solo con campañas de producto</b> (P1, AI Course Builder, TaaS y las campañas de producto de cada mes; sin seminario web ni reclutamiento). Búsqueda = Google + Microsoft: HubSpot los junta en «búsqueda pagada» y sus SQL no se pueden separar.</div>
 
-  <div class="card" id="share">
-    <h2>Qué pone cada canal y qué obtiene · enero a noviembre</h2>
-    <div class="ds">Porcentaje del total. Meta = solo campañas de producto. Los SQL y ventas de Microsoft no se pueden separar de Google: van juntos como «Búsqueda».</div>
-    <div class="leg"><span><i style="border-color:var(--meta)"></i>Meta</span><span><i style="border-color:var(--google)"></i>Google</span><span><i class="d" style="border-color:var(--ms)"></i>Microsoft</span><span><i style="border-color:var(--google)"></i>Búsqueda (Google + Microsoft)</span></div>
-    <div class="srow"><div class="sl"><b>Inversión</b><span>$3,010,170</span></div>
-      <div class="sb"><div class="sg meta" style="width:13.8%" data-t="Meta: $415,909 · 13.8%"><b>14%</b></div><div class="sg goo" style="width:76.8%" data-t="Google: $2,311,869 · 76.8%"><b>77%</b> Google</div><div class="sg ms" style="width:9.4%" data-t="Microsoft: $282,492 · 9.4%"><b>9%</b></div></div></div>
-    <div class="srow"><div class="sl"><b>SQL</b><span>103</span></div>
-      <div class="sb"><div class="sg meta" style="width:23.3%" data-t="Meta: 24 SQL · 23.3%"><b>23%</b> Meta · 24</div><div class="sg goo" style="width:76.7%" data-t="Búsqueda: 79 SQL · 76.7%"><b>77%</b> Búsqueda · 79</div></div></div>
-    <div class="srow"><div class="sl"><b>Ventas</b><span>31</span></div>
-      <div class="sb"><div class="sg meta" style="width:12.9%" data-t="Meta: 4 ventas · 12.9%"><b>13%</b></div><div class="sg goo" style="width:87.1%" data-t="Búsqueda: 27 ventas · 87.1%"><b>87%</b> Búsqueda · 27</div></div></div>
-    <div class="sread"><b>Cómo se lee:</b> Meta recibe el <b>14%</b> de la inversión y trae el <b>23%</b> de los SQL → rinde más de lo que cuesta en SQL. En ventas, búsqueda rinde un poco más que su parte (86% de la inversión → 87% de las ventas).</div>
+  <div class="card" id="per">
+    <h2>Por cada $100,000 invertidos, ¿qué obtiene cada canal?</h2>
+    <div class="ds">Enero a noviembre 2026. Meta = solo campañas de producto. Búsqueda = Google + Microsoft (Microsoft es el 9% de la inversión total; HubSpot no separa sus SQL).</div>
+    <div class="pgrid">
+      <div class="pcol"><div class="ph">SQL</div>
+        <div class="prow"><span class="pn">Meta</span><div class="pbar"><i style="width:100%;background:var(--meta)"></i></div><b>5.8</b></div>
+        <div class="prow"><span class="pn">Búsqueda</span><div class="pbar"><i style="width:52%;background:var(--google)"></i></div><b>3.0</b></div>
+        <div class="pnote"><span class="pu">▲</span> Meta trae <b>casi el doble</b> de SQL por peso</div></div>
+      <div class="pcol"><div class="ph">Ventas</div>
+        <div class="prow"><span class="pn">Meta</span><div class="pbar"><i style="width:92%;background:var(--meta)"></i></div><b>1.0</b></div>
+        <div class="prow"><span class="pn">Búsqueda</span><div class="pbar"><i style="width:100%;background:var(--google)"></i></div><b>1.0</b></div>
+        <div class="pnote"><span style="color:var(--gris)">=</span> En ventas los dos rinden <b>igual</b></div></div>
+    </div>
+    <div class="sread"><b>Qué significa:</b> Meta trae más prospectos calificados por peso, pero cierra al mismo ritmo que búsqueda. El reto de Meta no es traer gente, es que esos SQL se vuelvan venta.</div>
+    <div class="note">Cálculo: SQL ÷ inversión × 100,000. Meta: 24 SQL y 4 ventas con $415,909 (0.96 ventas). Búsqueda: 79 SQL y 27 ventas con $2,594,261 (1.04 ventas).</div>
   </div>
 
   <div class="card" id="q">
@@ -227,8 +240,9 @@ function quarters(){
     const cx=P.l+gw*i+gw/2;
     const line=(pc,txt)=>`<span style="color:${pc>0?'#FF8FA6':'#5FE0A8'};font-weight:700">${pc>0?'▲':'▼'} ${txt}</span>`;
     const pb=Math.round((bc[i]-mc[i])/mc[i]*100), pm=Math.round((mc[i]-bc[i])/bc[i]*100);
-    const cmpB=line(pb,`${pb>0?'+':'−'}${Math.abs(pb)}% · cada SQL costó ${pb>0?'más':'menos'} que en Meta`)+'<br>'+line(pm,`${pm>0?'+':'−'}${Math.abs(pm)}% · cada SQL de Meta costó ${pm>0?'más':'menos'}`);
-    [[mc[i],'--meta',cx-bw-1,'Meta',ms_[i],mi[i],''],[bc[i],'--google',cx+1,'Búsqueda',bs[i],bi[i],cmpB]].forEach(([v,c,x0,n,sq,inv,cm])=>{
+    const lb=line(pb,`${pb>0?'+':'−'}${Math.abs(pb)}% · cada SQL de búsqueda costó ${pb>0?'más':'menos'} que en Meta`), lm=line(pm,`${pm>0?'+':'−'}${Math.abs(pm)}% · cada SQL de Meta costó ${pm>0?'más':'menos'} que en búsqueda`);
+    const cmpB=lb+'<br>'+lm, cmpM=lm+'<br>'+lb;
+    [[mc[i],'--meta',cx-bw-1,'Meta',ms_[i],mi[i],cmpM],[bc[i],'--google',cx+1,'Búsqueda',bs[i],bi[i],cmpB]].forEach(([v,c,x0,n,sq,inv,cm])=>{
       const h=P.t+ih-y(v);
       g+=`<path d="M${x0} ${P.t+ih} V${y(v)+4} Q${x0} ${y(v)} ${x0+4} ${y(v)} H${x0+bw-4} Q${x0+bw} ${y(v)} ${x0+bw} ${y(v)+4} V${P.t+ih} Z" fill="${css(c)}" data-t='${n} · ${q}<br>${cm?cm+'<br>':''}SQL: ${sq}<br>Inversión: $${inv.toLocaleString("en-US")}'/>`;
       g+=`<text class="lbl" x="${x0+bw/2}" y="${y(v)-7}" text-anchor="middle" fill="${css('--tinta')}">${f(v)}</text>`;
@@ -249,7 +263,6 @@ function shareTips(){
     el.addEventListener('mouseleave',()=>tip.style.opacity=0);
   });
 }
-shareTips();
 function draw(){
   quarters();
   chart('c0',[{n:'Meta',v:metaC,c:'--meta',w:3.5,r:6}],{h:320,max:50000,ticks:[0,10000,20000,30000,40000,50000],aria:'Costo por SQL de Meta mes a mes con cambios',tipf:(se,i)=>`<br>Costo por SQL: <b>${f(metaC[i])}</b><br>SQL: ${metaS[i]}<br>Inversión: $${metaG[i].toLocaleString('en-US')}`});

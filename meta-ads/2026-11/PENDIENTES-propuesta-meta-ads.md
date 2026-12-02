@@ -199,3 +199,15 @@ Gasto 2026 (ene–nov): Google $2,311,869 · Microsoft $282,492 · Búsqueda $2,
 - No hubo un «antes» de $4,000: el mejor mes fue octubre ($2,749 B / $6,873 A).
 - Mensaje: «Meta da SQL más baratos que búsqueda desde septiembre; búsqueda da más volumen y más ventas. Por venta cuestan parecido (~$100,000). No es apagar uno: es darle a cada uno su papel».
 - Advertencias: forma B incluye contactos antiguos; redes pagadas puede incluir algo de LinkedIn; Microsoft no se separa en HubSpot; números chicos; negocios «Perdido» que pudieron pasar por SQL no contados.
+
+## Gráficas por canal (grafica-costo-sql-canales-2026.html) y presupuesto · para la presentación
+
+- Gráfica principal: «Por cada $100,000 invertidos» (ene–nov): SQL Meta 5.8 vs búsqueda 3.0 (casi el doble); ventas Meta 0.96 vs búsqueda 1.04 (igual). Mensaje: el reto de Meta no es traer gente, es que los SQL se vuelvan venta.
+- Apoyo: costo por SQL por trimestre — Meta $27,576 / $63,473 / $26,088 / $5,308; búsqueda $50,156 / $46,030 / $32,897 / $17,301 (ene–mar, abr–jun, jul–sep, oct–nov).
+- Detalle: Meta mes a mes con ▲/▼ y tabla.
+- Edad (sep–nov, producto): 18–24 $258 por registro (solo TaaS, que empieza en 18), 25–34 $469, 35–44 $664, 45–54 $941, 55–64 $937, 65+ $615 ($6,147 invertidos). HubSpot no tiene edad: no se puede cruzar con contactos o SQL. Acciones: rango 25–64, puesto/nivel en el formulario, prueba 30–55 vs 25–64.
+
+### Presupuesto propuesto (decide dirección)
+- Fase 1 (semanas 1–6): Meta igual (~$47,000, en 3 frentes 60/25/15) · Google −$20,000 (pausar campañas sin leads; en la semana 23–29 nov dos campañas gastaron $19,941 sin leads) · Microsoft igual (~$24,000) · ~$20,000/mes en reserva.
+- Fase 2 (desde semana 6, si Meta da SQL ≤ $7,000 y la prueba muestra que suma SQL): Meta a $60,000–$70,000 con la reserva, subiendo 20–30% cada 2 semanas. Google ~$183,000 (revisar sus campañas). Microsoft igual.
+- Cuenta: con 5.8 SQL por $100,000, +$20,000 ≈ +1.2 SQL/mes (≈ +3.8 con el costo de oct–nov). Advertencias: el siguiente peso suele rendir menos que el promedio; Meta cierra igual que búsqueda (necesita seguimiento rápido de Ventas y remarketing).
