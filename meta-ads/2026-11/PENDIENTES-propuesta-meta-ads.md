@@ -138,3 +138,6 @@ Alguien del equipo compartió esta tabla (noviembre, MXN): Google $203k · 37 le
   - «SQL activos · Diciembre 2026»: 91 negocios abiertos. Por etapa (aprox.): Propuesta enviada 35 · Nurturing 17 · Negociación 16 · Lead calificado 9 · Hot Deal 4 · Prospección 4 · Cierre 2 · Pendiente de aprobación 1. Por «Channel Demand»: Marketing ~56 · Outbound ~17 · OUT/SDE 6 · Recovered 2 · otros 3.
   - De Meta (contacto de redes pagadas) en esa lista: Abramex, Consultoría Integra, Danone, Total Prevention, Cubica Industrial, ITM Group, Flexsteel (al menos 7). Ixsteam y Atheneo (SQL de nov) no aparecen: preguntar si se perdieron.
   - «Channel Demand = Marketing» no separa Google / Meta / orgánico: proponer subcanal.
+  - Cruce de los 91 negocios abiertos con HubSpot (solo lectura, 2 dic): 88 tienen contactos; 3 sin contacto (Ryder, Tingo, Santander). **111 contactos** (110 con correo; 2 con correo personal). Etapa de esos contactos: SQL u «Oportunidad calificada».
+  - Ojo: en HubSpot hay 1,466 contactos en etapa SQL y **30,632** en «Oportunidad calificada» → la etapa no sirve para armar la exclusión; usar «contactos con negocio abierto».
+  - Clientes activos: cruzar por nombre es poco confiable (nombres de plataforma). Mejor pedir a Ventas/CS los correos de los usuarios administradores de las 244 cuentas, o marcar las empresas en HubSpot.
