@@ -74,3 +74,18 @@ Alguien del equipo compartió esta tabla (noviembre, MXN): Google $203k · 37 le
 - «Lead» = contacto con nombre y teléfono o correo. Con esa regla, HubSpot da 26–28 contactos de producto en noviembre (la vista dice 23).
 - Con la misma regla que Google, Meta producto en noviembre = $46,819 ÷ 5 = $9,364 por SQL → Google es ~1.4 veces más caro, no 4.
 - **Pendiente:** saber quién armó la vista y con qué regla asigna un SQL a Meta. No usar «4 veces más caro» en la presentación hasta confirmarlo.
+
+## Revisión en HubSpot → Anuncios (2 dic 2026)
+
+- Informe por conjunto de anuncios, noviembre, «Primera interacción con anuncio», cuenta Lernit - Lapzo:
+  - Clientes: 1 (Fellows, $60,000, conjunto «LAL&RMKT_SQL - ALL - Static_list_ Mayo_2026» de P1).
+  - «Leads calificados por ventas» (SQL estándar de HubSpot) = 0 en todos: HubSpot no ve la etapa SQL propia de Lapzo, así que este informe no da SQL por anuncio.
+  - «Oportunidades» = contactos con cualquier negocio (incluye no show y descalificados; el seminario web suma 74). Producto: 20 oportunidades → $2,341 c/u.
+  - «Coste por oportunidad calificada» del conjunto principal de P1 = **$3,930** → probable origen del «alrededor de $4,000» de Santiago. No es costo por SQL.
+  - Contactos de producto con primera interacción: 22 (la vista de BigQuery dice 23 leads).
+- Contactos atribuidos a Meta en noviembre (con seminario): 117 con «todas las interacciones», 96 con «primera interacción».
+- Ganados cerrados sep–nov cuyo contacto vino de Meta (fuente original redes pagadas): **2**
+  - INFASA, $162,000, cierre 17 sep (contacto de nov 2024, campaña vieja de evaluaciones por competencias).
+  - Fellows, $60,000, cierre 27 nov (contacto de nov 2026, P1).
+  - La diapositiva 1/7 cuenta por mes de llegada del contacto, por eso solo muestra Fellows. Decidir cómo presentarlo.
+- Ganados del mismo periodo por búsqueda pagada (Google): Gisnet, Grupo Thanos, Katcon, GIBRALTAR, Addiuva, QM Transports y, en parte, Gonac y Refaccionaria Mario García. Sirve para la diapositiva de Google.
