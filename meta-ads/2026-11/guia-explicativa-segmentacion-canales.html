@@ -78,6 +78,8 @@
   .ex{margin:10px 0} .exb{padding:8px 10px;gap:12px} .sp{padding:3px 0;font-size:10pt} .se{font-size:10pt} .res{margin-top:6px;padding:5px 10px;font-size:10pt} .nota{padding:6px 12px;font-size:9pt}
   .dat{padding:6px 10px} .dat table{font-size:9pt}
   @media screen{.hoja{border-bottom:3px dashed var(--borde);margin-bottom:24px}}
+  .mt{white-space:nowrap} .box.m{font-size:9.5pt}
+  .se{white-space:nowrap}
   .foot{margin-top:24px;font-size:9pt;color:var(--gris);border-top:1px solid var(--borde);padding-top:8px}
   @page{size:letter;margin:14mm}
   @media print{.page{padding:0;max-width:none} h2{break-before:auto} .pb{break-before:page}}
@@ -175,9 +177,14 @@
 <tr><td>Cliente ganado</td><td>1 (Fellows, $60,000)</td><td>$46,819</td><td>1 ÷ 4 = 25%</td></tr>
 </table>
 <ul>
-  <li><b>Costo por contacto real:</b> sep $787 → oct $1,309 → nov $1,801 = <span class="r">▲ 129% en dos meses</span> (1,801 ÷ 787 = 2.29).</li>
-  <li><b>¿Por qué 49 registros son solo 26 contactos?</b> De los 49: <mark>26 nuevos</mark>, 5 ya existían, 2 llegaron por otro canal y 16 sin vínculo (repetidos, gente que solo vio el anuncio o datos que no sirven).</li>
-  <li><b>Meta se califica a sí mismo:</b> mide registros a su favor. Por eso se juzga por contacto real y SQL en HubSpot.</li>
+  <li><b>Costo por contacto real: subió 129% en dos meses</b>
+    <ul><li><span class="mt">sep $787 → oct $1,309 → nov $1,801</span></li>
+        <li><span class="mt">$1,801 ÷ $787 = 2.29 → <span class="r">▲ 129%</span></span></li></ul></li>
+  <li><b>¿Por qué 49 registros son solo 26 contactos?</b>
+    <ul><li><span class="mt">49 = <mark>26 nuevos</mark> + 5 ya existían + 2 por otro canal + 16 sin vínculo</span></li>
+        <li>Sin vínculo = repetidos, gente que solo vio el anuncio o datos que no sirven.</li></ul></li>
+  <li><b>Meta se califica a sí mismo</b>
+    <ul><li>Mide registros a su favor. Por eso se juzga por contacto real y SQL en HubSpot.</li></ul></li>
 </ul>
 
 <h3>Lo que sí funciona</h3>
@@ -200,16 +207,18 @@
   
 <ul>
   <li><b>1. Demasiados conjuntos para el presupuesto</b>
-    <ul><li><b>Dato:</b> 49 registros ÷ 9 conjuntos ÷ 4.3 semanas = <mark>1.3 registros por conjunto por semana</mark>. Meta necesita ~50 → 2.6% de lo necesario.</li>
+    <ul><li><b>Dato:</b> <span class="mt">49 registros ÷ 9 conjuntos ÷ 4.3 semanas = <mark>1.3 por conjunto por semana</mark></span></li>
+        <li><b>Contra lo que pide Meta:</b> <span class="mt">1.3 ÷ 50 = <span class="r">2.6% de lo necesario</span></span></li>
         <li><b>Por qué importa:</b> ningún conjunto termina de aprender; Meta reparte el gasto casi al azar.</li></ul></li>
   <li><b>2. Meta optimiza por registro y nunca se entera de la calidad</b>
     <ul><li><b>Dato:</b> SQL avisados a Meta: <span class="r">0 de 20</span> desde junio. Clientes avisados: 0.</li>
         <li><b>Por qué importa:</b> Meta busca gente que llena formularios, no gente que compra.</li></ul></li>
   <li><b>3. Exclusión de clientes rota</b>
-    <ul><li><b>Dato:</b> la lista que excluye clientes tiene 15 de 893 = <span class="r">1.7%</span>. TaaS no excluye a nadie.</li>
+    <ul><li><b>Dato:</b> <span class="mt">15 de 893 clientes → 15 ÷ 893 = <span class="r">1.7%</span></span>. TaaS no excluye a nadie.</li>
         <li><b>Por qué importa:</b> se paga por mostrar anuncios a clientes; si llenan el formulario, cuentan como registro y Meta aprende de gente equivocada.</li></ul></li>
   <li><b>4. Públicos mezclados</b>
-    <ul><li><b>Dato:</b> el conjunto que más gasta (LAL&amp;RMKT, $11,791 = <mark>25% de producto</mark>) junta remarketing a SQL con públicos parecidos.</li>
+    <ul><li><b>Dato:</b> el conjunto que más gasta (LAL&amp;RMKT) junta remarketing a SQL con públicos parecidos.</li>
+        <li><b>Peso:</b> <span class="mt">$11,791 ÷ $46,819 = <mark>25% de producto</mark></span></li>
         <li><b>Por qué importa:</b> no se puede saber cuál de los dos trajo la venta.</li></ul></li>
   <li><b>5. Cada campaña cuenta distinto</b>
     <ul><li><b>Dato:</b> TaaS cuenta registros de gente que <b>solo vio</b> el anuncio → 5 registros, 1 contacto (20%).</li>
@@ -218,7 +227,8 @@
     <ul><li><b>Dato:</b> listas subidas a mano en sep 2025, may 2026 y oct 2025.</li>
         <li><b>Por qué importa:</b> Meta busca gente parecida a SQL y clientes de hace meses.</li></ul></li>
   <li><b>7. Interrupciones</b>
-    <ul><li><b>Dato:</b> 3 días sin anuncios (21–23 nov) por límite de gasto. 44 registros del 1 al 18 nov y <span class="r">solo 5 del 19 al 30</span>.</li>
+    <ul><li><b>Dato:</b> 3 días sin anuncios (21–23 nov) por límite de gasto.</li>
+        <li><b>Registros:</b> <span class="mt">1–18 nov = 44 · 19–30 nov = <span class="r">solo 5</span></span></li>
         <li><b>Por qué importa:</b> cada pausa reinicia parte del aprendizaje.</li></ul></li>
 </ul>
 
@@ -267,7 +277,7 @@
 <tr><td><b>2. Remarketing</b></td><td>1</td><td>Visitantes del sitio (incluye tráfico de Google) · registrados sin SQL · seminario con correo de empresa</td><td>Clientes · SQL abiertos</td><td>$11,700 (<mark>25%</mark>)</td></tr>
 <tr><td><b>3. Contenido</b></td><td>1</td><td>Abierto (seminarios, guías)</td><td>Clientes</td><td>$7,000 (<mark>15%</mark>)</td></tr>
 </table>
-<div class="box m">Hoy: 49 registros ÷ 9 conjuntos = 5.4 registros por conjunto al mes<br>Propuesta: ($39,700 ÷ $955 ≈ 42 registros) ÷ 4 conjuntos = 10.5 por conjunto al mes<br>→ casi el doble de datos por conjunto para que Meta aprenda</div>
+<div class="box m"><span class="mt">Hoy: 49 registros ÷ 9 conjuntos = 5.4 por conjunto al mes</span><br><span class="mt">Propuesta: $39,700 ÷ $955 = 42 registros ÷ 4 conjuntos = 10.5 por conjunto al mes</span><br>→ casi el doble de datos por conjunto para que Meta aprenda</div>
 <ul>
   <li><b>Por qué menos conjuntos:</b> concentrar el dinero da más resultados por conjunto y Meta aprende más rápido.</li>
   <li><b>Por qué público abierto:</b> en noviembre fue entre 17% y 67% más barato por contacto que el promedio.</li>
