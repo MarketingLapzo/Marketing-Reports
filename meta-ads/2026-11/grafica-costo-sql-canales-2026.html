@@ -44,6 +44,8 @@
   .qc b{display:block;font-size:20px;font-weight:800;line-height:1.15}
   .qc em{display:block;font-style:normal;font-size:11px;color:var(--gris)}
   .qc.win b{color:var(--down)}
+  .proy{margin-top:6px;border:1.5px dashed var(--borde);border-radius:8px;padding:5px 8px;background:var(--fondo)}
+  .proy span{font-size:9px!important} .proy b{font-size:15px!important;color:var(--gris)} .proy em{font-size:10px!important}
   .ar{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px;margin:3px 0 4px;white-space:nowrap}
   .ar.g{background:#E6F5EF;color:var(--down)} .ar.r{background:var(--up);color:#fff} .ar.n{background:var(--grid);color:var(--gris)}
   .qc em.pc{color:var(--tinta);font-weight:600}
@@ -321,7 +323,7 @@ function embudo(){
     const vn=EMB.vnom.slice(a,b).filter(Boolean).join(', ');
     h+=`<details class="qrow"${k===3?' open':''}><summary>
       <div class="qh"><b>${q}</b><span>${Q[k][3]} · ${b-a} meses</span><span>▸ ver meses</span></div>
-      <div class="qc"><span>Inversión</span><b>${money(inv)}</b>${arrow('inv',k)}</div>
+      <div class="qc"><span>Inversión</span><b>${money(inv)}</b>${arrow('inv',k)}${k===3?`<div class="proy"><span>Proyección al cierre de dic</span><b>~${money(inv/2*3)}</b><em>si diciembre se invierte igual que el promedio de oct–nov (${money(inv/2)}) · ~+7% vs Q3</em></div>`:''}</div>
       <div class="qc"><span>Registros (Meta)</span><b>${reg}</b>${arrow('reg',k)}<em>${cu(inv,reg)}</em></div>
       <div class="qc"><span>Contactos reales</span><b>${con}</b>${arrow('con',k)}<em class="pc">${pct(con,reg)} de los registros</em><em>${cu(inv,con)}</em></div>
       <div class="qc"><span>Demos</span><b>${dem}</b>${arrow('dem',k)}<em class="pc">${pct(dem,con)} de los contactos</em><em>${cu(inv,dem)}</em></div>
