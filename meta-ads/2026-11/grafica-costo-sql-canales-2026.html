@@ -58,6 +58,7 @@
   .qm td.cv{color:var(--gris)}
   .qarrow{font-size:10px;color:var(--gris);margin-top:2px}
   @media (max-width:760px){.qrow summary{grid-template-columns:1fr 1fr 1fr}.qh{grid-column:1/-1}}
+  .pjust{font-size:12px;line-height:1.5;border:1.5px dashed var(--borde);border-radius:10px;padding:8px 12px;margin:6px 0 4px;color:var(--tinta)} .pjust ul{margin:3px 0 0 18px;padding:0}
   .warn{border:2px solid #F2A93B;background:#FFF7E8;border-radius:12px;padding:12px 16px;margin:28px 0 16px;font-size:13px;line-height:1.5}
   .warn b{display:block;font-size:15px;margin-bottom:2px;color:var(--tinta)}
   *{box-sizing:border-box}
@@ -106,6 +107,10 @@
   <div class="card" id="emb">
     <h2>Meta producto · por trimestre</h2>
     <div class="ds">Q4 va de oct a nov (2 meses), así que se compara por promedio mensual.</div>
+    <div class="pjust"><b>¿Por qué proyectar Q4?</b> Q4 todavía no termina, y comparar 2 meses contra 3 hace que todo se vea más bajo. La proyección (recuadros punteados en Q4) completa el trimestre con un supuesto simple: <b>diciembre igual al promedio de octubre y noviembre</b> (promedio × 3).
+      <ul><li><b>El costo por SQL no cambia</b> con la proyección: inversión y SQL crecen igual.</li>
+      <li><b>Es un escenario optimista:</b> diciembre suele bajar por vacaciones y la segunda mitad de noviembre ya cayó (44 registros del 1 al 18 contra 5 del 19 al 30).</li>
+      <li>Sirve para comparar con Q3, no como meta ni pronóstico.</li></ul></div>
     <div id="embq"></div>
     <div class="hsnote"><b>Nota:</b> los contactos reales, demos, SQL y ventas salen de <b>HubSpot</b>, no de Meta. Son personas que llegaron por un anuncio de Meta y que Ventas trabajó y calificó. <b>En Meta no aparece ningún SQL</b>: HubSpot nunca le avisa «esta persona se volvió SQL», así que Meta no sabe cuáles de sus registros sí sirvieron y no puede aprender de ellos para buscar a más gente como esa.</div>
     <div class="hsnote"><b>¿Por qué hay menos contactos reales que registros?</b>
@@ -333,17 +338,18 @@ function embudo(){
     if(d===0||(pc!==null&&pc===0)) return '<i class="ar n">= igual</i>';
     return `<i class="ar ${cls}">${up?'▲ +':'▼ −'}${num}${same?'':'/mes'}${pctTxt}</i>`;
   };
+  const pj=(key,a,b,extra)=>{const n=Math.round(sum(key,a,b)/(b-a)*3*10)/10;const v=key==='inv'?money(n):(n%1?n.toFixed(1):n);const q3=sum(key,6,9);const pc=q3?Math.round((n-q3)/q3*100):null;return `<div class="proy"><span>Proyección al cierre de dic</span><b>~${v}</b><em>${extra||''}${pc===null?'':(pc>0?'▲ +':pc<0?'▼ ':'= ')+pc+'% vs Q3'}</em></div>`};
   Q.forEach(([q,a,b],k)=>{
     const inv=sum('inv',a,b),reg=sum('reg',a,b),con=sum('con',a,b),dem=sum('dem',a,b),sq=sum('sql',a,b),ven=sum('ven',a,b);
     const vn=EMB.vnom.slice(a,b).filter(Boolean).join(', ');
     h+=`<details class="qrow"${k===3?' open':''}><summary>
       <div class="qh"><b>${q}</b><span>${Q[k][3]} · ${b-a} meses</span><span>▸ ver meses</span></div>
-      <div class="qc"><span>Inversión</span><b>${money(inv)}</b>${arrow('inv',k)}${k===3?`<div class="proy"><span>Proyección al cierre de dic</span><b>~${money(inv/2*3)}</b><em>si diciembre se invierte igual que el promedio de oct–nov (${money(inv/2)}) · ~+7% vs Q3</em></div>`:''}</div>
-      <div class="qc"><span>Registros (Meta)</span><b>${reg}</b>${arrow('reg',k)}<em>${cu(inv,reg)}</em></div>
-      <div class="qc"><span>Contactos reales</span><b>${con}</b>${arrow('con',k)}<em class="pc">${pct(con,reg)} de los registros</em><em>${cu(inv,con)}</em></div>
-      <div class="qc"><span>Demos</span><b>${dem}</b>${arrow('dem',k)}<em class="pc">${pct(dem,con)} de los contactos</em><em>${cu(inv,dem)}</em></div>
-      <div class="qc"><span>SQL</span><b>${sq}</b>${arrow('sql',k)}<em class="pc">${pct(sq,con)} de los contactos</em><em>${cu(inv,sq)}</em></div>
-      <div class="qc${ven?' win':''}"><span>Ventas</span><b>${ven}</b>${arrow('ven',k)}<em>${vn||'—'}</em></div>
+      <div class="qc"><span>Inversión</span><b>${money(inv)}</b>${arrow('inv',k)}${k===3?pj('inv',a,b,''):''}</div>
+      <div class="qc"><span>Registros (Meta)</span><b>${reg}</b>${arrow('reg',k)}<em>${cu(inv,reg)}</em>${k===3?pj('reg',a,b):''}</div>
+      <div class="qc"><span>Contactos reales</span><b>${con}</b>${arrow('con',k)}<em class="pc">${pct(con,reg)} de los registros</em><em>${cu(inv,con)}</em>${k===3?pj('con',a,b):''}</div>
+      <div class="qc"><span>Demos</span><b>${dem}</b>${arrow('dem',k)}<em class="pc">${pct(dem,con)} de los contactos</em><em>${cu(inv,dem)}</em>${k===3?pj('dem',a,b):''}</div>
+      <div class="qc"><span>SQL</span><b>${sq}</b>${arrow('sql',k)}<em class="pc">${pct(sq,con)} de los contactos</em><em>${cu(inv,sq)}</em>${k===3?pj('sql',a,b,'costo por SQL igual: '+cu(inv,sq)+' · '):''}</div>
+      <div class="qc${ven?' win':''}"><span>Ventas</span><b>${ven}</b>${arrow('ven',k)}<em>${vn||'—'}</em>${k===3?pj('ven',a,b):''}</div>
     </summary>`;
     for(let i=a;i<b;i++){
       h+=`<div class="qmr"><div>${EMB.meses[i]}</div><div>${money(EMB.inv[i])}</div><div>${EMB.reg[i]} <span class="cv">· ${cu(EMB.inv[i],EMB.reg[i])}</span></div><div>${EMB.con[i]} <span class="cv">· ${cu(EMB.inv[i],EMB.con[i])}</span></div><div>${EMB.dem[i]} <span class="cv">· ${cu(EMB.inv[i],EMB.dem[i])}</span></div><div>${EMB.sql[i]} <span class="cv">· ${cu(EMB.inv[i],EMB.sql[i])}</span></div><div>${EMB.ven[i]}${EMB.vnom[i]?' · '+EMB.vnom[i]:''}</div></div>`;
