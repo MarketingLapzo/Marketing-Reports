@@ -122,15 +122,9 @@
     <div class="chart"></div><div class="tip"></div>
   </div>
 
-  <div class="card" id="c0">
-    <h2>Meta (producto) · cómo subió y bajó el costo por SQL</h2>
-    <div class="ds">Debajo de cada mes: cambio contra el mes anterior con SQL. <span style="color:var(--up);font-weight:700">▲ rojo = más caro</span> · <span style="color:var(--down);font-weight:700">▼ verde = más barato</span> · un hueco = mes sin SQL.</div>
-    <div class="chart"></div><div class="tip"></div>
-  </div>
-
   <div class="card" id="emb">
-    <h2>Meta (producto) · del dinero a la venta, por trimestre</h2>
-    <div class="ds">Contactos nuevos que llegaron por Meta en cada periodo y hasta dónde llegaron sus negocios. Da clic en un trimestre para ver sus meses. Flechas: cambio contra el trimestre anterior (<span style="color:var(--down);font-weight:700">▲ verde = más</span>, <span style="color:var(--up);font-weight:700">▼ rojo = menos</span>; la inversión va en gris). Oct–nov tiene 2 meses, así que se compara por promedio mensual.</div>
+    <h2>Meta producto · por trimestre</h2>
+    <div class="ds">Contactos nuevos que llegaron por Meta en cada periodo y hasta dónde llegaron sus negocios. Da clic en un trimestre para ver sus meses. Flechas: cambio contra el trimestre anterior (<span style="color:var(--down);font-weight:700">▲ verde = más</span>, <span style="color:var(--up);font-weight:700">▼ rojo = menos</span>; la inversión va en gris). Q4 va de oct a nov (2 meses), así que se compara por promedio mensual.</div>
     <div id="embq"></div>
     <div class="note">Inversión y registros: Meta Ads (solo campañas de producto). Contactos reales: contactos nuevos de redes sociales pagadas en HubSpot (sin seminario web). Demos, SQL y ventas: negocios de esos contactos que llegaron a esa etapa (demo incluye «no show / reagendar»). En enero–abril HubSpot registra más contactos que Meta registros: parte llegó por formularios que el píxel no contó. Esta vista solo cuenta lo que trajo cada periodo: no incluye SQL o ventas de contactos que llegaron antes (por ejemplo Tim Hortons y Prosesa, que llegaron en 2025), por eso suma 15 SQL y 2 ventas, y no 24 y 4.</div>
   </div>
@@ -301,7 +295,7 @@ const EMB={meses:['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','N
  ven:[0,1,0,0,0,0,0,0,0,0,1],
  vnom:['','Gustinos','','','','','','','','','Fellows']};
 function embudo(){
-  const Q=[['Ene–mar',0,3],['Abr–jun',3,6],['Jul–sep',6,9],['Oct–nov',9,11]];
+  const Q=[['Q1',0,3,'Ene–mar'],['Q2',3,6,'Abr–jun'],['Q3',6,9,'Jul–sep'],['Q4',9,11,'Oct–nov']];
   const sum=(k,a,b)=>EMB[k].slice(a,b).reduce((x,y)=>x+y,0);
   const money=v=>'$'+Math.round(v).toLocaleString('en-US');
   const cu=(inv,n)=>n?money(inv/n)+' c/u':'—';
@@ -326,7 +320,7 @@ function embudo(){
     const inv=sum('inv',a,b),reg=sum('reg',a,b),con=sum('con',a,b),dem=sum('dem',a,b),sq=sum('sql',a,b),ven=sum('ven',a,b);
     const vn=EMB.vnom.slice(a,b).filter(Boolean).join(', ');
     h+=`<details class="qrow"${k===3?' open':''}><summary>
-      <div class="qh"><b>${q}</b><span>${b-a} meses</span><span>▸ ver meses</span></div>
+      <div class="qh"><b>${q}</b><span>${Q[k][3]} · ${b-a} meses</span><span>▸ ver meses</span></div>
       <div class="qc"><span>Inversión</span><b>${money(inv)}</b>${arrow('inv',k)}</div>
       <div class="qc"><span>Registros (Meta)</span><b>${reg}</b>${arrow('reg',k)}<em>${cu(inv,reg)}</em></div>
       <div class="qc"><span>Contactos reales</span><b>${con}</b>${arrow('con',k)}<em class="pc">${pct(con,reg)} de los registros</em><em>${cu(inv,con)}</em></div>
@@ -347,8 +341,7 @@ function embudo(){
 embudo();
 function draw(){
   quarters();
-  chart('c0',[{n:'Meta',v:metaC,c:'--meta',w:3.5,r:6}],{h:320,max:50000,ticks:[0,10000,20000,30000,40000,50000],aria:'Costo por SQL de Meta mes a mes con cambios',tipf:(se,i)=>`<br>Costo por SQL: <b>${f(metaC[i])}</b><br>SQL: ${metaS[i]}<br>Inversión: $${metaG[i].toLocaleString('en-US')}`});
-  badges();
+
   chart('c1',[
     {n:'Búsqueda',v:busC,c:'--google',w:2,r:4,labels:[0,10],lo:-12},
     {n:'Meta',v:metaC,c:'--meta',w:3.5,r:5.5,labels:[[9,-14],[10,18]]},
