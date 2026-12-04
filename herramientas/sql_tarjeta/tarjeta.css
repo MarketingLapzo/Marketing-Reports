@@ -1,0 +1,34 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: transparent; font-family: "Poppins", sans-serif; }
+.card { position: relative; width: 2000px; height: 1125px; border-radius: 48px; overflow: hidden;
+  background: #15152b; color: #fff; }
+.glow { position: absolute; border-radius: 50%; filter: blur(120px); }
+.g1 { width: 1400px; height: 1000px; right: -420px; top: -380px; background: #0d4f5c; opacity: .9; }
+.g2 { width: 900px; height: 700px; left: -380px; bottom: -480px; background: #3b2a7a; opacity: .85; }
+.g3 { width: 900px; height: 500px; right: 200px; top: 250px; background: #0f3a4a; opacity: .5; }
+.lapzo { position: absolute; left: 80px; top: 80px; width: 260px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 50%, #000 75%, transparent 100%); }
+.badge { position: absolute; right: 94px; top: 82px; height: 94px; padding: 0 56px;
+  border-radius: 47px; background: #0a9aa2; display: flex; align-items: center;
+  font-weight: 700; font-size: 44px; letter-spacing: .5px; }
+.tile { position: absolute; left: 94px; top: 282px; width: 262px; height: 262px; border-radius: 40px;
+  background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.tile img { max-width: 72%; max-height: 72%; object-fit: contain; }
+.tile .ini { font-family: "Archivo Black", sans-serif; font-size: 104px; color: #6c4ce6; }
+.prospecto { position: absolute; left: 420px; top: 268px; font-weight: 600; font-size: 34px;
+  letter-spacing: 7px; color: #a6a3c4; }
+.empresa { position: absolute; left: 414px; top: 330px; max-width: 1100px; line-height: 1.12;
+  font-family: "Archivo Black", sans-serif; letter-spacing: -4px; white-space: nowrap; }
+.producto { position: absolute; left: 420px; top: 500px; font-size: 46px; color: #cfcde3; }
+.cohete { position: absolute; left: 1570px; top: 230px; width: 310px;
+  -webkit-mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 78%, transparent 100%); }
+.box { position: absolute; top: 750px; height: 210px; border-radius: 40px; background: rgba(255,255,255,.06);
+  padding: 38px 44px; }
+.b1 { left: 94px; width: 651px; background: linear-gradient(120deg, rgba(255,255,255,.05), rgba(120,90,200,.12)); }
+.b2 { left: 784px; width: 542px; }
+.b3 { left: 1364px; width: 542px; }
+.lbl { font-weight: 600; font-size: 32px; letter-spacing: 5px; color: #a6a3c4; }
+.lbl.nm { color: #5fd8de; }
+.val { margin-top: 14px; font-weight: 600; font-size: 50px; white-space: nowrap; }
+.val.big { font-weight: 700; font-size: 78px; margin-top: 4px; letter-spacing: 1px; }
+.fecha { position: absolute; right: 94px; top: 998px; font-size: 38px; color: #a6a3c4; }
