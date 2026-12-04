@@ -13,7 +13,7 @@ datos.json:
 Las menciones de Discord salen de discord_ids.json ({"Nombre": "id de usuario"});
 si una persona no está ahí, se escribe su nombre con @ sin etiquetar.
 """
-import base64, json, mimetypes, subprocess, sys, tempfile, urllib.request
+import base64, json, mimetypes, os, subprocess, sys, tempfile, urllib.request
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -113,6 +113,8 @@ def mensaje(d):
     """Texto como el de Fernando, etiquetando al SDR y al SDE."""
     ids_f = AQUI / "discord_ids.json"
     ids = json.loads(ids_f.read_text()) if ids_f.exists() else {}
+    if "--sin-etiquetas" in sys.argv:  # para pruebas: no avisa a nadie
+        ids = {}
     tag = lambda n: f"<@{ids[n]}>" if ids.get(n) else f"@{n}"
     texto = (f"Nueva SQL generada by {tag(d['generada_por'])} 💸\n\n"
              f"Prospecto: {d['empresa']}\nNMRR: {pesos(d['nmrr'])}\nProducto: {d['producto']}\n\n"
@@ -125,9 +127,10 @@ def a_discord(webhook, png, d):
     texto, usuarios = mensaje(d)
     payload = {"content": texto, "allowed_mentions": {"parse": [], "users": usuarios},
                "username": "Lapzo Growth Marketing"}
-    if (AQUI / "avatar.png").exists():  # foto pública desde el repo
+    if (AQUI / "avatar.png").exists():  # foto pública desde el repo (rama main)
+        rama = os.environ.get("RAMA_AVATAR", "main")
         payload["avatar_url"] = ("https://raw.githubusercontent.com/MarketingLapzo/Marketing-Reports/"
-                                 "main/herramientas/sql_tarjeta/avatar.png")
+                                 f"{rama}/herramientas/sql_tarjeta/avatar.png")
     limite = "----lapzoTarjetaSQL7f3a9c"
     cuerpo = (
         f"--{limite}\r\nContent-Disposition: form-data; name=\"payload_json\"\r\n"
