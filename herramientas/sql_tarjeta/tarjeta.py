@@ -123,7 +123,11 @@ def mensaje(d):
 
 def a_discord(webhook, png, d):
     texto, usuarios = mensaje(d)
-    payload = {"content": texto, "allowed_mentions": {"parse": [], "users": usuarios}}
+    payload = {"content": texto, "allowed_mentions": {"parse": [], "users": usuarios},
+               "username": "Lapzo Growth Marketing"}
+    if (AQUI / "avatar.png").exists():  # foto pública desde el repo
+        payload["avatar_url"] = ("https://raw.githubusercontent.com/MarketingLapzo/Marketing-Reports/"
+                                 "main/herramientas/sql_tarjeta/avatar.png")
     limite = "----lapzoTarjetaSQL7f3a9c"
     cuerpo = (
         f"--{limite}\r\nContent-Disposition: form-data; name=\"payload_json\"\r\n"
