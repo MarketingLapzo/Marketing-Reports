@@ -56,7 +56,7 @@ La usuaria ve los reportes en la página privada de Claude «Reportes de redes L
 
 ## Tarjeta de SQL de Julio en Discord (4 de diciembre de 2026)
 
-Cada SQL de Julio Herrera (Field Sales Pipeline → Lead Calificado) se publica en el canal win-sdr con la tarjeta de `herramientas/sql_tarjeta/` (plantilla de Claude Design) y un mensaje que etiqueta a Julio y al SDE. Lo hace una tarea programada cada hora, de lunes a viernes de 8 a 8 (hora de Ciudad de México). Cómo funciona, de dónde sale cada dato y cómo agregar el ID de Discord de un SDE nuevo: `herramientas/sql_tarjeta/LEEME.md`.
+Cada SQL de Julio Herrera (Field Sales Pipeline → Lead Calificado) se publica en el canal win-sdr con la tarjeta de `herramientas/sql_tarjeta/` (plantilla de Claude Design) y un mensaje que etiqueta a Julio y al SDE. Lo hace una tarea programada de lunes a viernes a la 1:07 pm y a las 5:07 pm (hora de Ciudad de México), y publica todas las SQL nuevas desde la revisión anterior. Los mensajes salen como «Lapzo Growth Marketing», con Lapzi de foto. Cómo funciona, de dónde sale cada dato y cómo agregar el ID de Discord de un SDE nuevo: `herramientas/sql_tarjeta/LEEME.md`.
 
 ## Chats de reportes con dos repos
 

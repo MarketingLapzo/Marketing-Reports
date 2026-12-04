@@ -25,8 +25,12 @@ Las etiquetas de Discord salen de `discord_ids.json`. Si falta alguien, va su no
 
 ## Revisión automática
 
-Tarea programada «SQL de Julio → Discord win-sdr»: cada hora a los :07, de lunes a viernes
-de 8:07 a 20:07 (Ciudad de México). Cada revisión toma lo que entró a Lead Calificado desde
-la revisión anterior (a las 8:07, desde las 20:07 del día hábil anterior).
+Tarea programada «SQL de Julio → Discord win-sdr»: dos veces al día, de lunes a viernes,
+a la 1:07 pm y a las 5:07 pm (Ciudad de México); decidido el 4 dic 2026 para gastar menos.
+Cada revisión publica todas las SQL que entraron a Lead Calificado desde la revisión anterior
+(la de 1:07 pm, desde las 5:07 pm del día hábil anterior; la de 5:07 pm, desde la 1:07 pm).
+
+Los mensajes salen como «Lapzo Growth Marketing», con Lapzi de MKT como foto (`avatar.png`,
+que Discord toma del repo en `main`). Para probar sin avisar a nadie: `--sin-etiquetas`.
 
 Publicadas a mano: Daonsa Implantes (4 dic 2026).
