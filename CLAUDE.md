@@ -54,6 +54,10 @@ El diseño aprobado está en el lienzo https://claude.ai/artifact/5Fgr9QjJrsWAwQ
 
 La usuaria ve los reportes en la página privada de Claude «Reportes de redes Lapzo»: https://claude.ai/artifact/3Uxd9Hrrx9rx6uH8DRXqkX. GitHub Pages no está activado en este repo, así que subir a `main` no cambia esa página. Cada vez que se regenera el sitio (al correr la semana, al cerrar el mes o al cambiar el diseño), además de subir a `main` se arma la versión para esa página con `SALIDA=<carpeta temporal> ARTIFACT=1 python3 herramientas/generar_rrss.py` y se vuelve a publicar en ese mismo link con todos sus archivos (`index.html` como página y las demás páginas como archivos). Si no se publica ahí, la usuaria sigue viendo la versión anterior.
 
+## Tarjeta de SQL de Julio en Discord (4 de diciembre de 2026)
+
+Cada SQL de Julio Herrera (Field Sales Pipeline → Lead Calificado) se publica en el canal win-sdr con la tarjeta de `herramientas/sql_tarjeta/` (plantilla de Claude Design) y un mensaje que etiqueta a Julio y al SDE. Lo hace una tarea programada cada hora, de lunes a viernes de 8 a 8 (hora de Ciudad de México). Cómo funciona, de dónde sale cada dato y cómo agregar el ID de Discord de un SDE nuevo: `herramientas/sql_tarjeta/LEEME.md`.
+
 ## Chats de reportes con dos repos
 
 En los chats de reportes se abren dos repos, los dos en su rama `main`:

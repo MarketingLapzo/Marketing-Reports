@@ -1,0 +1,32 @@
+# Tarjeta «Nueva SQL generada» (Discord · win-sdr)
+
+Acordado el 4 de diciembre de 2026. Cada SQL de **Julio Herrera** se publica en el canal
+win-sdr de Discord con una tarjeta (plantilla de Claude Design, `plantilla.html`) y un
+mensaje que etiqueta a Julio y al SDE.
+
+## Cuándo es una SQL
+
+Un negocio del **Field Sales Pipeline** (`113675439`) que entra a **Lead Calificado**
+(`202572575`) con «Nombre del SDR» (`nombre_del_sdr`) = Julio Herrera. La fecha de entrada
+es `hs_v2_date_entered_202572575`.
+
+## De dónde sale cada dato (HubSpot)
+
+| En la tarjeta | Campo |
+|---|---|
+| Prospecto y Producto | `dealname`, con `separar_negocio()`; si el nombre no trae producto, `producto_lapzo` («Producto de interés») |
+| Logo | `hs_logo_url` de la empresa asociada; si no hay, iniciales |
+| NMRR | `nmrr` |
+| Generada por | `nombre_del_sdr` |
+| SDE | dueño del negocio (`hubspot_owner_id`, nombres en `duenos_hubspot.json`) |
+| Fecha | día en que entró a Lead Calificado (hora de Ciudad de México) |
+
+Las etiquetas de Discord salen de `discord_ids.json`. Si falta alguien, va su nombre sin etiqueta.
+
+## Revisión automática
+
+Tarea programada «SQL de Julio → Discord win-sdr»: cada hora a los :07, de lunes a viernes
+de 8:07 a 20:07 (Ciudad de México). Cada revisión toma lo que entró a Lead Calificado desde
+la revisión anterior (a las 8:07, desde las 20:07 del día hábil anterior).
+
+Publicadas a mano: Daonsa Implantes (4 dic 2026).
