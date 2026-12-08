@@ -58,6 +58,10 @@ La usuaria ve los reportes en la página privada de Claude «Reportes de redes L
 
 Cada SQL de Julio Herrera (Field Sales Pipeline → Lead Calificado) se publica en el canal win-sdr con la tarjeta de `herramientas/sql_tarjeta/` (plantilla de Claude Design) y un mensaje que etiqueta a Julio y al SDE. Lo hace una tarea programada de lunes a viernes a la 1:07 pm y a las 5:07 pm (hora de Ciudad de México), y publica todas las SQL nuevas desde la revisión anterior. Los mensajes salen como «Lapzo Growth Marketing», con Lapzi de foto. Cómo funciona, de dónde sale cada dato y cómo agregar el ID de Discord de un SDE nuevo: `herramientas/sql_tarjeta/LEEME.md`.
 
+## Estatus de reuniones en HubSpot (8 de diciembre de 2026)
+
+Read AI no actualiza las reuniones a las que no entró, y se quedan como «Programada». Una tarea programada (lunes a viernes, 6:23 pm de Ciudad de México) las corrige con la grabación de Read AI, las duplicadas o la hoja de Julio «Cómo fue la semana | Demos», y pregunta en Discord las que no tienen resultado. Nunca se marca una reunión sin evidencia. Detalle: `herramientas/reuniones_status/LEEME.md`.
+
 ## Chats de reportes con dos repos
 
 En los chats de reportes se abren dos repos, los dos en su rama `main`:
